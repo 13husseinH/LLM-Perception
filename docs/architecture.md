@@ -1,0 +1,197 @@
+# Architecture
+
+Status: accepted design; implementation remains at the legacy classifier application until authorized milestones execute. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
+
+## Purpose and boundaries
+
+XAI-Vision measures model behavior under controlled visual interventions and produces inspectable reproducible results. It supports classifier and generative outputs without conflating them, shares one engine between CLI/API, preserves observations, and supports affordable CPU/mock development.
+
+Initial non-goals: exposing internal reasoning, training models, universal benchmarking, general chat, video/audio, unrestricted multi-turn interaction, distributed execution, multi-tenancy, and public paid inference. No direct VLMEvalKit runtime dependency.
+
+## Current application
+
+`frontend/src/App.jsx` calls `GET /models` and multipart `POST /analyze`. `backend/service.py` loads a torchvision bundle, preprocesses, masks, scores, renders PIL overlays, and returns base64 images. `models/zoo.py` supports ResNet18 and MobileNet V3 Small. `modules/` contains masking, scoring, and visualization.
+
+The service mixes execution, model lifecycle, rendering, and transport preparation. Current masking uses normalized tensors, clips negative effects, and has noise/heatmap limitations documented in methodology. M0 verifies the runtime; M1 performs the engine refactor and scientific corrections.
+
+## Target system
+
+```mermaid
+flowchart TD
+    CLI[CLI] --> Engine[Evaluation engine]
+    UI[React UI] --> API[FastAPI]
+    API --> Engine
+    Config[Validated experiment configuration] --> Engine
+    Samples[Dataset manifest and annotations] --> Engine
+    Engine --> Images[Image preparation and perturbations]
+    Images --> Adapters[Model adapters]
+    Adapters --> Observations[Typed observations and failures]
+    Observations --> Metrics[Versioned metrics]
+    Engine --> Store[Run artifacts and execution state]
+    Metrics --> Store
+    Store --> Reports[Reports and exports]
+    Store --> API
+```
+
+The engine does not import FastAPI, frontend code, or individual provider SDKs. Transport layers invoke it and never implement alternative scoring. Initial execution may be synchronous with bounded concurrency; durable jobs arrive only when needed.
+
+| Component | Responsibility |
+| --- | --- |
+| Contracts/config | Validated records, configuration and schema versions |
+| Engine | Plan, condition/request orchestration, status and metric scheduling |
+| Adapters | Model preparation, capabilities, inference, response/error translation |
+| Imaging | Safe decoding, canonical images, geometry, masks and perturbations |
+| Datasets | Provenance, annotations, manifests and loaders |
+| Metrics | Pure calculations over observations and annotations |
+| Storage | Atomic artifacts, identity, later transactional execution state |
+| Reporting | Readable views and privacy-aware exports |
+| API | Transport validation, safe errors and local job lifecycle |
+| Frontend | Configuration, progress, inspection and comparisons |
+| CLI | Reproducible noninteractive validation/execution |
+
+## Contracts and model integration
+
+| Record | Essential information |
+| --- | --- |
+| Sample | Stable ID, image/hash, task/question, answers, evidence and provenance |
+| Condition | Source sample, intervention/version/parameters/seed, support mask, condition answerability and expected answer |
+| ModelSpec | Adapter/provider/exact model ID, capabilities, requested settings |
+| ModelRequest | Content, effective settings, request fingerprint, observation identity |
+| ClassifierResponse | Label mapping, probabilities accessible by fixed target, optional logits, metadata |
+| GenerativeResponse | Raw returned content, finish status, usage, metadata |
+| NormalizedAnswer | Substantive answer, epistemic abstention, invalid output or distinct refusal category |
+| RequestFailure | Cause, attempts, retryability, safe diagnostics and uncertain-completion flag |
+| RunManifest | Schema/config versions, dataset/code identity, environment, times and policy |
+| MetricResult | ID/version, value, numerator/denominator, population, exclusions and uncertainty |
+
+Use a discriminated union for classifier/generative responses. Raw and normalized records are separate. Empty, truncated, refused, invalid, abstained, and operationally failed outcomes remain distinguishable. Do not manufacture a universal confidence field.
+
+Conceptual adapter operations are `describe()`, `validate(request/config)`, `infer(request)`, and `close()`. Exact signatures are resolved in M1. Capabilities cover modalities, image count/formats/limits, text-only support, structured output, probabilities/logprobs, generation controls, and execution constraints.
+
+A small registry maps explicit IDs to factories/metadata, rejects duplicate IDs, and lazily imports extras. Do not infer support from names or silently discard unsupported options/images. Official SDK adapters preserve provider semantics. OpenAI-compatible transport is independently tested, not presumed identical.
+
+Versioned task protocols own prompts. Adapters handle wire formats. A semantic prompt change becomes a recorded protocol variant.
+
+## Image preparation and perturbations
+
+1. Bound uploaded bytes and decoded resource usage.
+2. Decode allowed formats; apply documented EXIF orientation and color policy; reject unsupported multi-frame behavior.
+3. Preserve canonical image dimensions/hash.
+4. Apply declared geometry and intervention.
+5. Apply model-specific preprocessing.
+6. Record supplied/model-view images and coordinate mappings where observable.
+
+Pixel boxes are half-open: `[x1,x2) × [y1,y2)`. Support masks use canonical coordinates unless explicitly declared model-view coordinates. Preserve an identified classifier model-view compatibility mode during migration.
+
+Fill values have explicit domains. Ordinary interventions occur in pixel space before normalization; legacy normalized baselines are named and converted explicitly. Record actual changed-pixel support. Provider-internal crops may be unknown: record supplied images/settings without claiming knowledge of hidden transformations.
+
+## Datasets, protocols, and configuration
+
+Dataset identity is not its display alias or filename. Manifests record source/version, stable IDs, hashes, rights, selection/splits, answers, evidence and answerability. Task protocols specify prompts, allowed answers, normalization, conditions, metrics and comparison constraints. Keep ground truth out of inference payloads unless intentionally part of the task.
+
+Use versioned declarative JSON initially. Reject unknown fields, invalid ranges, executable configuration, and arbitrary import paths. Record resolved defaults. Separate scientific settings from operational timeouts/retries/concurrency/budgets. Resolve secrets only at entry points and never persist them.
+
+Loaders validate rather than execute data. Synthetic fixtures test machinery; real data is needed for empirical usefulness.
+
+## Execution flow
+
+1. Validate schemas, integrity, capabilities, safe paths and resource policy.
+2. Resolve configuration and deterministic execution plan.
+3. Estimate requests/cost bounds where available.
+4. Prepare images and conditions; resolve resume/cache policy.
+5. Execute bounded requests and record attempts/outcomes.
+6. Persist observations before deriving metrics.
+7. Normalize/score using recorded versions and report coverage/limitations.
+
+## Artifacts, state, caching, and compatibility
+
+M1 introduces JSON manifests, JSONL observations, image/mask artifacts, stable IDs, and atomic completed-file replacement. M5 introduces local SQLite for transactional run/request state and indexes. Portable artifacts must support independent metric recomputation; avoid two independently writable scientific sources of truth.
+
+Version schemas explicitly. Reject unknown major versions. Migrations preserve originals and produce explicit transformed artifacts. Metric versions and package versions are separate.
+
+Distinguish request fingerprint (effective inputs/settings), observation identity (run/sample/condition/replicate), and execution attempts (retries). Cache identity includes image bytes/hashes, adapter/version, safe endpoint identity, exact model ID, preprocessing, prompt, parameters and relevant protocol versions. Display aliases are not identities.
+
+Resume reuses the same observation; fresh repetitions create new observations. A cached answer cannot masquerade as independent replication. Transient failures are not successful cache entries. Record uncertain remote completion; exactly-once execution is not guaranteed without provider support.
+
+Run states: pending, running, cancelling, cancelled, completed, completed-with-errors, failed. Request states: pending, running, succeeded, failed, cancelled, uncertain. Scientific answer status is separate. A successful HTTP response can contain invalid output, and completed runs can have incomplete coverage. M5 makes state durable; M6 exposes it.
+
+## Metrics and comparisons
+
+Metrics consume stored contracts/annotations, never provider clients. Define population, denominator, missing-data rules, task validity, and version. Recompute without new inference.
+
+Comparison validation checks subset, conditions, prompts, normalization, effective settings, preprocessing policy and metric version. Incompatible runs may be inspected side by side but must not silently become a fair ranking. See [methodology](methodology.md).
+
+## API and frontend
+
+Preserve `/models` and `/analyze` through compatibility wrappers. Use `/api/v1` for new experiment endpoints when introduced; URL versioning does not replace scientific protocol versions.
+
+Do not block an async server event loop with model work. Use bounded execution; later isolation need not imply distributed queues. The frontend holds no provider secrets, treats model text as untrusted, and does not compute independent scientific metrics.
+
+## Errors, retries, and security
+
+Classify configuration/input, authentication/permission, rate-limit, transient transport/provider, invalid-response, and resource errors. Retry eligible failures only, with bounded attempts, jitter/delay, deadlines and Retry-After support. Coordinate SDK/engine retries to avoid multiplied attempts.
+
+Budgets include retries and in-flight reservations where needed. Unknown pricing/usage is unknown, not zero. Public errors are safe; internal records retain redacted useful diagnostics, never credentials or authentication headers.
+
+Image processing is an untrusted-input boundary; providers are an external data-transmission boundary; artifacts may be private. Restrict paths, sizes, frames, concurrency, duration and response size. No arbitrary URLs, unsafe deserialization, executable plugins or remote model code by default. TLS stays verified.
+
+Raw local preservation is not publication permission. Exports deliberately select/redact data and record omissions. Repository privacy does not authorize committing sensitive experiments. Security tooling should remain usable without paid private-repository features.
+
+## Extensibility and structure
+
+- Model: adapter, capabilities, factory and contract tests.
+- Perturbation: parameter schema, implementation and support invariants.
+- Metric: definition/version, implementation and known-outcome tests.
+- Benchmark: manifest/loader, rights/provenance, protocol and fixture.
+- Report: existing artifacts, no duplicate evaluation engine.
+
+Eventual layout (create components when needed):
+
+```text
+src/xai_vision/
+    contracts.py
+    config.py
+    engine.py
+    cli.py
+    adapters/
+    imaging/
+    datasets/
+    metrics/
+    storage/
+    reporting/
+    api/
+frontend/
+tests/{unit,contracts,integration,fixtures,e2e}/
+examples/
+docs/{architecture.md,methodology.md,decisions/}
+```
+
+## Deployment and reference lessons
+
+Accepted: shared engine, local-first CPU development, optional integrations, typed outcomes and versioned portable evidence. Deferred: embedded VLMs, Docker details, public hosting, remote databases, distributed workers and authentication. A public release means usable code/docs/evidence, not unrestricted hosted inference.
+
+VLMEvalKit engineering review used commit `68f427dda3424bbc68b77d6982d75d30642a3b5f`. Patterns are references, not imported implementations:
+
+| Reference path | Decision / destination |
+| --- | --- |
+| docs/en/Development.md | Adapt concrete extension guides into CONTRIBUTING as interfaces arrive |
+| docs/en/ConfigSystem.md | Adopt logical identity separate from output alias; M1/M5 |
+| api/adapters/base.py (under vlmeval/) | Adapt small registry/hooks; avoid broad api/__init__.py imports; M1–M3 |
+| .pre-commit-config.yaml and setup.cfg | Avoid conflicting 120/99-column settings and broad exclusions; one Ruff authority in M0 |
+| .github/workflows/lint.yml | Adapt shared local/CI checks, replace tag pins/unlocked installs; M0 |
+| .github/workflows/pr-run-test.yml | Defer specialized GPU infrastructure; use explicit live-validation jobs/runs |
+| .github/scripts/mock_chat_api.py and run_mock_api_tests.sh | Adapt local mock HTTP regression testing; M2 |
+| .github/scripts/compare_dirs.py | Adapt semantic artifact comparisons by stable IDs; M1/M5 |
+| .github/scripts/assert_score.py | Avoid tool errors returning success; justify numerical tolerances |
+| tests/test_inference_api.py | Adopt abrupt-exit/recovery scenarios when machinery exists; M5/M6 |
+| tests/test_litellm_api.py | Adapt contract cases; avoid coupled imports requiring module stubs |
+| .gitignore | Avoid ignoring /tests/ and all JSON; precise generated paths in M0 |
+| vlmeval/dataset/utils/repeat.py and docs/en/PassK.md | Adopt explicit sample/replicate IDs; do not average arbitrary numeric metrics |
+| vlmeval/inference_api.py | Adapt explicit states; keep immutable configuration separate from runtime state |
+| vlmeval/dataset/utils/judge_cache.py | Adapt atomic write/flush/replace; avoid pickle exchange files |
+| vlmeval/api/base.py | Avoid broad retries, failure strings as answers, and silent input reduction |
+| vlmeval/__init__.py | Avoid import-time environment overwrite and unverified HTTPS context |
+| README.md, setup.py, vlmeval/__init__.py, tags | Adapt compatibility/citation guidance; avoid inconsistent version sources |
+| docs/ and .github/ inventory | Defer Sphinx/translations; add a small PR template (none found in reviewed checkout) |
+
+The reference package's broad dependencies and model-specific compatibility requirements support optional/isolated integrations. Its goals/non-goals reinforce protocol transparency rather than promising exact reproduction of every original benchmark. Academic citations and license notices serve different obligations. Reuse follows ADR 0001 and file-level provenance review.
