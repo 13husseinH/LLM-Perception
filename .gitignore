@@ -9,3 +9,27 @@ venv_1/
 # Python build artifacts
 *.pyo
 *.pyd
+
+.venv/
+.tools/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+frontend/node_modules/
+frontend/coverage/
+.env
+.env.*
+!.env.example
+*.pt
+*.pth
+data/
+results/
+outputs/
+*.log

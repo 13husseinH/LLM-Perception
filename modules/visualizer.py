@@ -1,15 +1,18 @@
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 
+from modules.types import ScoredRegion
+
 
 class ImportanceVisualizer:
-
-    def _ranked_scores(self, scores):
+    def _ranked_scores(self, scores: list[ScoredRegion]) -> list[ScoredRegion]:
         return sorted(scores, key=lambda item: item["importance"], reverse=True)
 
-    def _positive_scores(self, scores):
+    def _positive_scores(self, scores: list[ScoredRegion]) -> list[ScoredRegion]:
         return [item for item in self._ranked_scores(scores) if item["importance"] > 0]
 
-    def render_box_overlay(self, image, scores, topk=5):
+    def render_box_overlay(
+        self, image: Image.Image, scores: list[ScoredRegion], topk: int = 5
+    ) -> Image.Image:
         base = image.convert("RGBA")
         overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
@@ -40,7 +43,7 @@ class ImportanceVisualizer:
 
         return Image.alpha_composite(base, overlay).convert("RGB")
 
-    def render_heatmap_overlay(self, image, scores):
+    def render_heatmap_overlay(self, image: Image.Image, scores: list[ScoredRegion]) -> Image.Image:
         base = image.convert("RGBA")
         positive = self._positive_scores(scores)
         if not positive:
