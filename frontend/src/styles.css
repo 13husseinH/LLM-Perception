@@ -20,7 +20,11 @@ body {
   font-family: Georgia, "Times New Roman", serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at top left, rgba(200, 76, 42, 0.16), transparent 30%),
+    radial-gradient(
+      circle at top left,
+      rgba(200, 76, 42, 0.16),
+      transparent 30%
+    ),
     linear-gradient(135deg, #f4efe5 0%, #ece4d6 100%);
 }
 

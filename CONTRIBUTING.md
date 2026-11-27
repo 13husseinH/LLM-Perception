@@ -1,74 +1,89 @@
 # Contributing to XAI-Vision
 
-XAI-Vision develops reproducible visual-evidence tests. Read [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [architecture](docs/architecture.md), and [methodology](docs/methodology.md) before changing scientific behavior. These are living documents; update the document that owns a behavior rather than duplicating policy.
+Read [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [architecture](docs/architecture.md), and [methodology](docs/methodology.md). These are living documents; keep behavior and documentation synchronized.
 
-## Availability and supported targets
+## Supported development environment
 
-This documentation phase does not implement M0 tooling. Current code has `requirements.txt`, the `backend.main:app` entry point, and frontend `dev`, `build`, and `preview` scripts. It has no configured project lint/type/test commands or experiment CLI.
+Use CPython 3.12, Node 22 (at least 22.12), and uv 0.13.10. Windows and Linux x86-64 are the initial targets. Exact local versions and validation are recorded in [M0 validation](docs/m0-validation.md); CI checks both operating systems. The committed uv lock uses official CPU PyTorch wheels on Windows/Linux. CUDA and other Python versions are not validated installation profiles yet.
 
-After M0, planned tools are pyproject/uv.lock, Ruff, mypy, pytest/coverage, pre-commit/Gitleaks, and frontend lint/format/test scripts. After M1, an installable `xai_vision` package and CLI are planned. Do not describe planned commands as available or verified.
-
-Initial development targets are CPython 3.12 and Node.js 22 on Windows/Linux. M0 must verify compatible patch versions and record the tested versions. Other versions/platforms are not verified. Use CPU PyTorch for routine tests; CUDA is optional and needs a matched torch/torchvision profile.
-
-## Current application commands (before M0)
-
-These commands match the current source; they are not a claim that runtime validation has already passed. The initial audit found no backend packages in the available system Python. Use a controlled environment, not an arbitrary `python` executable.
-
-Windows PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
-```
-
-Linux:
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m uvicorn backend.main:app --reload
-```
-
-In another terminal:
-
-```text
-cd frontend
-npm ci
-npm run dev
-```
-
-On Windows use `npm.cmd` if PowerShell blocks `npm.ps1`; do not weaken execution policy merely to run npm. First pretrained inference may download weights; this belongs to explicit local validation, never ordinary automated tests. Until M0 improves ignore rules, inspect the working tree carefully and never stage local environments or dependencies.
-
-## Planned setup and checks after M0
-
-M0 must implement and verify these commands, or update this guide to the verified alternatives. Install uv through its supported installation process. CPU dependency sources and optional CUDA setup must be documented during M0.
+Install uv using its [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
 
 ```text
 uv sync --locked --group dev
 uv run --locked pre-commit install
-uv run --locked uvicorn backend.main:app --reload
+```
+
+uv can obtain compatible CPython if absent. Activation is unnecessary: `uv run` selects the project environment. Initial hook setup needs network access and builds the pinned upstream Gitleaks Go hook; pre-commit manages its language environment. No commercial scanner service is required.
+
+From `frontend/`:
+
+```text
+npm ci
+```
+
+On Windows, use `npm.cmd` when PowerShell blocks `npm.ps1`; no execution-policy weakening is necessary. Do not use a system Python or mix pip installs into the locked environment. `requirements.txt` has been removed in favor of pyproject.toml/uv.lock.
+
+## Run locally
+
+Backend (repository root):
+
+```text
+uv run --locked uvicorn backend.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 8
+```
+
+Frontend (separate terminal, `frontend/`):
+
+```text
+npm run dev
+```
+
+Open http://localhost:5173. Both classifiers run locally; first use downloads official weights. No uploaded image goes to an external model provider. See [SECURITY.md](SECURITY.md) for upload limits and local-only deployment assumptions. Keep one server worker; contention returns 503. Restart after code changes, or use `--reload` for development only.
+
+Optional frontend configuration: copy `frontend/.env.example` to `.env.local` in that directory. `VITE_API_BASE_URL` is public browser configuration, never a place for secrets. Default CORS permits localhost/127.0.0.1 port 5173 only.
+
+## Quality checks (implemented)
+
+From the repository root:
+
+```text
 uv lock --check
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
-uv run --locked pytest
+uv run --locked python -m pytest
 uv run --locked pre-commit run --all-files
 ```
 
-Target paths, coverage settings, and thresholds belong in pyproject.toml. Formatting fixes use `ruff check --fix .` and `ruff format .` through `uv run --locked`; inspect the resulting diff and avoid unrelated changes.
+Python tests include branch coverage for all backend/models/modules files with an 85% floor. This is a regression floor, not a scientific-validity claim; M0 measures 100%. No application files are hidden from coverage. Type checking covers every application module; only torchvision's unavailable typing metadata is explicitly accommodated.
 
-Planned frontend checks, from `frontend/`:
+From `frontend/`:
 
 ```text
-npm ci
 npm run lint
 npm run format:check
 npm run test:run
 npm run build
 ```
 
-Keep `.env` local and examples placeholder-only. Frontend build variables are public and must never contain provider credentials.
+Frontend behavioral coverage targets App.jsx; bootstrap, CSS and configuration are validated by build/lint rather than artificially counted as component behavior. Thresholds: 85% lines/statements/functions and 80% branches. Tests mock network responses.
+
+Formatting fixes: `uv run --locked ruff check --fix .`, `uv run --locked ruff format .`, and frontend `npm run format`. Review the diff.
+
+Dependency review: `uv run --locked pip-audit` and frontend `npm audit`. Advisory services require network; locks and tests remain the reproducibility source. Inspect skipped packages: CPU PyTorch wheel versions need a separate matching upstream-release audit, described in [M0 validation](docs/m0-validation.md).
+
+## Opt-in real runtime check
+
+After both installs, from the root:
+
+```text
+uv run --locked python scripts/smoke_runtime.py --allow-downloads
+```
+
+This starts loopback Uvicorn/Vite on temporary ports, creates a synthetic image, tests invalid input and both official pretrained models, prints structural results, and shuts down its own processes. It may download weights. It is intentionally outside pytest/CI. Standard tests prohibit external sockets/weight downloads while allowing Windows asyncio's internal loopback socketpair.
+
+## Available versus future functionality
+
+Current commands above are implemented. The application remains the classifier occlusion viewer; normalized-noise, positive-only scoring and heatmap limitations are retained and documented for M1. The model-independent engine, experiment CLI, VLM adapters and benchmark system are planned, not available. No `xai-vision run` command exists yet.
 
 ## Tests and regression policy
 
@@ -80,11 +95,11 @@ Regression expectations must follow the specification. Review intentional behavi
 
 ## Dependencies and security checks
 
-After M0, Python dependencies belong in pyproject.toml with uv.lock; any requirements export must be generated and labeled. Frontend dependencies remain in package.json/package-lock.json. Do not add a competing package manager.
+Python dependencies belong in pyproject.toml with uv.lock; any requirements export must be generated and labeled. Frontend dependencies remain in package.json/package-lock.json. Do not add a competing package manager.
 
 Assess purpose, license, maintenance, transitive cost, and compatibility before adding dependencies. Keep provider SDKs and large model libraries optional with lazy imports and actionable missing-extra errors. Review updates and locks; do not blindly apply forced audit fixes.
 
-M0 adds staged Gitleaks scanning and one CI secret scan. Local hooks and CI cover different entry points; avoid redundant scanners doing the same work. Use redacted output and narrow documented false-positive exceptions. Review dependency advisories using the chosen package tooling; do not add multiple overlapping audit services without benefit.
+M0 provides staged Gitleaks scanning and one CI secret scan. Local hooks and CI cover different entry points; avoid redundant scanners doing the same work. Use redacted output and narrow documented false-positive exceptions. Review dependency advisories using the chosen package tooling; do not add multiple overlapping audit services without benefit.
 
 GitHub secret scanning, push protection, private vulnerability reporting, and rulesets depend on repository visibility/plan. Verify availability before recommending activation, and never change settings or incur fees without authorization. CI must work without paid security services. Do not expose secrets to untrusted PR code.
 
