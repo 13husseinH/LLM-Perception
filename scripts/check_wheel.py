@@ -26,7 +26,7 @@ def main() -> None:
             check=True,
         )
         env = dict(os.environ, PYTHONPATH=str(package))
-        code = "import xai_vision, pathlib; assert pathlib.Path(xai_vision.__file__).is_relative_to(pathlib.Path('package').resolve()); from xai_vision.cli import generate; generate(pathlib.Path('data'))"
+        code = "import xai_vision, pathlib; assert pathlib.Path(xai_vision.__file__).resolve().is_relative_to(pathlib.Path('package').resolve()); from xai_vision.cli import generate; generate(pathlib.Path('data'))"
         subprocess.run([sys.executable, "-c", code], cwd=folder, env=env, check=True)
         (folder / "config.json").write_text(
             '{"dataset":"data/manifest.json","output":"run","model":{"id":"mock-left-red"}}'

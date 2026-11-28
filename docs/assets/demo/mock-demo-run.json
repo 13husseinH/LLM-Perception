@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "4a15c45e-0504-49a0-84d8-55fd58010eb3",
+  "run_id": "650be733-ebca-41ca-b76b-28f928811b34",
   "status": "completed",
   "config": {
     "schema_version": "1.0",
@@ -23,9 +23,9 @@
   },
   "dataset_sha256": "b7a25510c421f0e22c69ba852f273cce64a3d7d58ed7c60a5dd016a57527db6b",
   "code": {
-    "source_sha256": "549e9cde85d5128875749de28d2f79dcffde5e5865f19a83d769191dda5be072",
-    "commit": "a794f35d0df71351be735941ac23fa641a038e33",
-    "dirty": true
+    "source_sha256": "cbb8a0ff82cddc293b2ec1e353deaada7832cf280dbcce0d61ee5780ce4f20f8",
+    "commit": "4920d3363a6235537aeb9bb43cddefbf9640759a",
+    "dirty": false
   },
   "environment": {
     "xai-vision": "0.2.0",
@@ -37,8 +37,8 @@
     "python": "3.12.16",
     "platform": "Windows-11-10.0.26300-SP0"
   },
-  "started_at": "2026-11-28T03:00:20.779659+00:00",
-  "finished_at": "2026-11-28T03:00:21.308967+00:00",
+  "started_at": "2026-11-28T03:08:03.365371+00:00",
+  "finished_at": "2026-11-28T03:08:03.913759+00:00",
   "samples": [
     "shapes"
   ],
