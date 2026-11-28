@@ -2,7 +2,7 @@
 
 This living roadmap turns the classifier application into reproducible visual-evidence testing. [AGENTS.md](AGENTS.md) owns operating rules; [architecture](docs/architecture.md) owns boundaries; [methodology](docs/methodology.md) owns scientific definitions; [CONTRIBUTING.md](CONTRIBUTING.md) owns commands.
 
-The design is approved. Execution is authorized milestone by milestone. Routine refinements may preserve objectives/acceptance criteria; significant scope changes require documented user approval. Do not interpret this plan as permission to start M0.
+The design is approved. Execution is authorized milestone by milestone. Routine refinements may preserve objectives/acceptance criteria; significant scope changes require documented user approval. The current user prompt determines authorized milestones and GitHub operations; the roadmap does not grant permission.
 
 ## Status and progress
 
@@ -13,7 +13,7 @@ Track independent axes:
 - **Delivery:** not_started, local_commits, push_blocked, remote_verified (with prefilled PR link).
 - **Merge:** not_opened, open, merged, closed_unmerged; verified separately through Git/GitHub.
 
-Full milestone completion requires implementation and mandatory validation complete plus verified delivery. Merge remains the user's action and is not required to describe completed feature-branch work. Pending required CI or required live evidence prevents validation complete. If CI is absent, explicitly report that and the applicable local checks; do not invent a passing run.
+Full milestone completion requires implementation and mandatory validation complete plus verified delivery. Merge is a separate state. When the current prompt requests it, completion includes a verified protected merge and local synchronization; otherwise feature-branch completion does not imply merge authorization. Pending required CI or required live evidence prevents validation complete. If CI is absent, explicitly report that and the applicable local checks; do not invent a passing run.
 
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
@@ -30,18 +30,18 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: M1 plus README identity and real-result demonstration; M2 is not authorized.
+- Authorized work: finalize existing M1, update operation-authorization guidelines, open the actual PR, verify latest-head CI, merge respecting protection, and synchronize local main. Use existing identity; no AI co-authors/assignees/reviewers. M2 is not authorized.
 - Base: `origin/main` at `a794f35` (M0 merged via PR #2). Branch: `feat/m1-evaluation-core`; no unmerged prerequisite.
 - Implementation: all M1 tasks implemented, including shared engine/CLI, scientific corrections, artifacts and README identity/actual demonstration. See [M1 guide](docs/m1-experiments.md).
 - Validation: local tests, hooks, installed-wheel CLI and both real classifiers passed. All four CI jobs passed on `78500bf` in [run 46101522582](https://github.com/13husseinH/XAI-Vision/actions/runs/46101522582). See [M1 evidence](docs/m1-validation.md). Later documentation commits have separate CI status; verify the exact branch head before merge.
-- Delivery: implementation `4920d33` and Windows wheel-check correction `78500bf` committed, pushed and remote-verified. [Prefilled PR](https://github.com/13husseinH/XAI-Vision/compare/main...feat/m1-evaluation-core?expand=1&title=feat%3A+reproducible+classifier+experiments+and+M1+visual+identity&body=Introduce+a+shared+installed+classifier+engine+and+CLI%2C+seeded+pixel-space+interventions%2C+signed+fixed-target+metrics%2C+atomic+versioned+artifacts%2C+and+compatible+API%2FUI+integration.+Modernize+the+README+with+original+vector+identity+and+actual+recorded+mock%2FResNet18+results.%0A%0AValidation%3A+34+Python+tests+%2898.83%25+coverage%29%2C+7+frontend+tests%2C+lint%2Fformat%2Ftype%2Fbuild+checks%2C+installed-wheel+experiment%2C+both+official+pretrained+HTTP+smokes%2C+and+passing+Linux%2FWindows%2Ffrontend%2Fsecret-scan+CI.+See+docs%2Fm1-validation.md.%0A%0AIntentional+changes%3A+black+pixel-space+zero%2C+signed+effects+and+absolute-effect+ranking%2C+fixed-scale+heatmap+legend.+M0+merged+via+PR+%232%3B+base+main%3B+no+stacked+dependency.+M2+is+not+included.). Merge: PR not opened or merged. Git identifies the latest documentation commit.
-- Next: user opens/reviews/merges the PR. M2 is recommended next but requires explicit authorization. No M2 work started.
+- Delivery: completed implementation is already pushed. Guideline updates and actual PR/merge finalization are in progress; do not redo implementation or README work.
+- Next: commit/push guideline updates, open the actual PR, verify latest required checks and merge eligibility, merge without bypass, then fast-forward local main. Record verified PR state; do not claim merge before it occurs.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
 ## Shared delivery requirements
 
-Every milestone includes applicable checks, synchronized docs, security/compatibility review, final diff review, meaningful commits, verified feature-branch push, and a prefilled PR link. Prefer one cohesive PR using the branch in the status table. Document stacked bases and merge order if prerequisites are unmerged. Never begin an unauthorized milestone.
+Every milestone includes applicable checks, synchronized docs, security/compatibility review, final diff review, meaningful commits, verified feature-branch push, and PR delivery appropriate to current authorization (prefilled link or actual PR, including merge when requested). Prefer one cohesive PR using the branch in the status table. Document stacked bases and merge order if prerequisites are unmerged. Never begin an unauthorized milestone.
 
 Routine tests require no paid APIs, secrets, GPUs or pretrained downloads. Mandatory live validation may be blocked by budget/credentials: complete independent implementation, report validation blocked, and never substitute mocks as evidence of live correctness. Do not waive acceptance silently.
 

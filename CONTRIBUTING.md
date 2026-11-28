@@ -116,7 +116,9 @@ Before delivery:
 1. Review the diff for unrelated files, secrets, generated content, and compatibility changes.
 2. Run applicable checks; update docs and roadmap progress.
 3. Commit logically, push the authorized feature branch, and verify the remote commit.
-4. Provide a prefilled PR link with correct base/head/title/body. Leave opening, review, and merging to the user.
+4. Follow the current user prompt for GitHub operations. Without PR-creation authorization, provide a prefilled link. When authorized, open or resume the actual PR. When merge is authorized, verify required checks on the latest head and required reviews, merge through GitHub respecting protection, verify the merge, and fast-forward local `main`. Do not bypass requirements or treat one authorization as permission for future merges.
+
+Use the existing Git identity and authenticated GitHub account. Do not add AI co-authors, assignees, or reviewers. Repository guidance is a workflow default, not a permanent veto of explicit user authorization.
 
 Describe the problem, resulting behavior, important decisions, actual validation, and limitations. Identify stacked dependencies and merge order. Pending CI is not passing CI. Implementation, validation, delivery, and merge are separate states.
 
