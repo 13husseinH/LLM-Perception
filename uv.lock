@@ -1068,17 +1068,23 @@ wheels = [
 
 [[package]]
 name = "xai-vision"
-version = "0.1.0"
-source = { virtual = "." }
+version = "0.2.0"
+source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
+    { name = "numpy" },
     { name = "pillow" },
+    { name = "pydantic" },
     { name = "python-multipart" },
+    { name = "uvicorn" },
+]
+
+[package.optional-dependencies]
+classifiers = [
     { name = "torch", version = "2.14.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32'" },
     { name = "torch", version = "2.14.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
     { name = "torchvision", version = "0.29.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'linux' and sys_platform != 'win32'" },
     { name = "torchvision", version = "0.29.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
-    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -1095,14 +1101,17 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115.12,<1" },
+    { name = "numpy", specifier = ">=2.5,<3" },
     { name = "pillow", specifier = ">=13,<14" },
+    { name = "pydantic", specifier = ">=2.14,<3" },
     { name = "python-multipart", specifier = ">=0.0.20,<1" },
-    { name = "torch", marker = "sys_platform != 'linux' and sys_platform != 'win32'", specifier = "==2.14.1" },
-    { name = "torch", marker = "sys_platform == 'linux' or sys_platform == 'win32'", specifier = "==2.14.1", index = "https://download.pytorch.org/whl/cpu" },
-    { name = "torchvision", marker = "sys_platform != 'linux' and sys_platform != 'win32'", specifier = "==0.29.1" },
-    { name = "torchvision", marker = "sys_platform == 'linux' or sys_platform == 'win32'", specifier = "==0.29.1", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torch", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'classifiers'", specifier = "==2.14.1", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torch", marker = "sys_platform != 'linux' and sys_platform != 'win32' and extra == 'classifiers'", specifier = "==2.14.1" },
+    { name = "torchvision", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'classifiers'", specifier = "==0.29.1", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torchvision", marker = "sys_platform != 'linux' and sys_platform != 'win32' and extra == 'classifiers'", specifier = "==0.29.1" },
     { name = "uvicorn", specifier = ">=0.34.0,<1" },
 ]
+provides-extras = ["classifiers"]
 
 [package.metadata.requires-dev]
 dev = [

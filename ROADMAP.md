@@ -17,8 +17,8 @@ Full milestone completion requires implementation and mandatory validation compl
 
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
-| M0 | complete | complete | remote_verified | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
-| M1 | not_started | not_started | not_started | not_opened | feat/m1-evaluation-core; M0 |
+| M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
+| M1 | complete | in_progress | not_started | not_opened | feat/m1-evaluation-core; M0 |
 | M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
@@ -30,13 +30,12 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: M0; routine installations, official pretrained downloads, inference, tests and feature-branch delivery explicitly authorized.
-- Branch/base: `chore/m0-project-foundation` from `origin/main` at `bbe7b1a`; Pre-M0 documentation merged through PR #1. No unmerged dependency.
-- Implementation: tooling/locks, bounded API, automated tests, hygiene, CI/security configuration and documentation implemented. M1 has not started.
-- Validation: local checks/hooks and both real classifiers passed; all four CI jobs passed on `efe9bd3` in [run 46088475558](https://github.com/13husseinH/XAI-Vision/actions/runs/46088475558). See [M0 evidence](docs/m0-validation.md). Recheck CI for any later documentation commit; evidence here identifies the exact tested implementation.
-- Delivery: implementation `0bfbcdd` and CI correction `efe9bd3` committed, pushed and remote-verified. [Prefilled PR](https://github.com/13husseinH/XAI-Vision/compare/main...chore/m0-project-foundation?expand=1&title=chore%3A+establish+M0+project+foundation&body=Establish+locked+Python%2Ffrontend+tooling%2C+offline+behavioral+tests%2C+bounded+upload+and+inference+handling%2C+CI%2C+secret+scanning%2C+and+repository+hygiene.+Preserve+classifier+behavior+and+document+scientific+debt+for+M1.%0A%0AValidation%3A+26+Python+tests+%28100%25+statement%2Fbranch+coverage%29%2C+7+frontend+tests%2C+lint%2Fformat%2Ftype%2Fbuild+checks%2C+both+official+pretrained+classifier+HTTP+smoke+tests%2C+and+passing+Linux%2FWindows%2Ffrontend%2Fsecret-scan+CI.+See+docs%2Fm0-validation.md.%0A%0ANo+provider+costs%2C+M1+implementation%2C+or+VLMEvalKit+modifications.+Base%3A+main%3B+no+unmerged+dependencies.). PR not opened or merged; Git is authoritative for the latest documentation commit.
-- Next step: user opens/reviews/merges the PR. M1 is recommended next but requires explicit authorization; it must account for M0 merge/dependency state.
-- Limitations: known scientific semantics remain explicitly assigned to M1; no GPU, public-service or empirical explanation validation claimed.
+- Authorized work: M1 plus README identity and real-result demonstration; M2 is not authorized.
+- Base: `origin/main` at `a794f35` (M0 merged via PR #2). Branch: `feat/m1-evaluation-core`; no unmerged prerequisite.
+- Implementation: all M1 tasks implemented, including shared engine/CLI, scientific corrections, artifacts and README identity/actual demonstration. See [M1 guide](docs/m1-experiments.md).
+- Validation: 34 Python tests (98.83% coverage), 7 frontend tests, lint/format/mypy/build, built-wheel CLI and both official pretrained HTTP smokes passed. See [evidence](docs/m1-validation.md). Final hooks and remote CI pending.
+- Delivery: not yet committed/pushed. Merge: not opened.
+- Next: final review/hooks, commit/push feature branch, resolve CI and provide prefilled PR link.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
@@ -78,16 +77,16 @@ Tasks:
 
 **Objective/scope:** shared engine and corrected classifier interventions. Dependency: M0. Components: src/xai_vision contracts/config/engine/CLI, classifier/mock adapters, imaging/metrics/storage, compatibility API wrappers and tests.
 
-- [ ] Introduce installable src package and versioned sample/condition/model/response/run/metric contracts.
-- [ ] Add lazy capability-based registry, classifier/mock adapters and actionable optional-dependency failures.
-- [ ] Extract service logic into engine; retain compatible routes/entry points.
-- [ ] Define canonical/model-view policies and transforms. Separate geometry/fill, correct noise/clipping, use half-open boxes and explicit random generators.
-- [ ] Preserve signed fixed-target deltas; label legacy positive-only outputs. Record preprocessing, exact weights, target, seed, device/dtype and parameters.
-- [ ] Avoid duplicate original inference; batch only with bounded resources and equivalence checks.
-- [ ] Replace misleading heatmap aggregation with coverage-aware documented rendering, visible scale, negative effects and region tables.
-- [ ] Add minimal generated dataset manifests and atomic versioned JSON/JSONL/image artifacts preserving raw outputs needed for metrics.
-- [ ] Add `xai-vision run --config ...` and an example classifier experiment.
-- [ ] Test installed package behavior independently of repository-root imports; run real local classifier smoke validation after migration.
+- [x] Introduce installable src package and versioned sample/condition/model/response/run/metric contracts.
+- [x] Add lazy capability-based registry, classifier/mock adapters and actionable optional-dependency failures.
+- [x] Extract service logic into engine; retain compatible routes/entry points.
+- [x] Define canonical/model-view policies and transforms. Separate geometry/fill, correct noise/clipping, use half-open boxes and explicit random generators.
+- [x] Preserve signed fixed-target deltas; label legacy positive-only outputs. Record preprocessing, exact weights, target, seed, device/dtype and parameters.
+- [x] Avoid duplicate original inference; batch only with bounded resources and equivalence checks.
+- [x] Replace misleading heatmap aggregation with coverage-aware documented rendering, visible scale, negative effects and region tables.
+- [x] Add minimal generated dataset manifests and atomic versioned JSON/JSONL/image artifacts preserving raw outputs needed for metrics.
+- [x] Add `xai-vision run --config ...` and an example classifier experiment.
+- [x] Test installed package behavior independently of repository-root imports; run real local classifier smoke validation after migration.
 
 **Acceptance:** CLI/API scientific equivalence; seeded fixture reproduction; unaffected pixels unchanged; signed/class-switch cases correct; unsupported settings rejected before inference; historical artifacts versioned; current UI usable; real local smoke passes.
 

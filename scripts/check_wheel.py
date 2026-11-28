@@ -1,0 +1,45 @@
+"""Verify built wheel imports and CLI execution away from checkout root."""
+
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+def main() -> None:
+    wheel = max(Path("dist").glob("*.whl"), key=lambda p: p.stat().st_mtime).resolve()
+    with tempfile.TemporaryDirectory() as temporary:
+        folder = Path(temporary)
+        package = folder / "package"
+        subprocess.run(
+            [
+                "uv",
+                "pip",
+                "install",
+                "--no-deps",
+                "--no-index",
+                "--target",
+                str(package),
+                str(wheel),
+            ],
+            check=True,
+        )
+        env = dict(os.environ, PYTHONPATH=str(package))
+        code = "import xai_vision, pathlib; assert pathlib.Path(xai_vision.__file__).is_relative_to(pathlib.Path('package').resolve()); from xai_vision.cli import generate; generate(pathlib.Path('data'))"
+        subprocess.run([sys.executable, "-c", code], cwd=folder, env=env, check=True)
+        (folder / "config.json").write_text(
+            '{"dataset":"data/manifest.json","output":"run","model":{"id":"mock-left-red"}}'
+        )
+        subprocess.run(
+            [sys.executable, "-m", "xai_vision.cli", "run", "--config", "config.json"],
+            cwd=folder,
+            env=env,
+            check=True,
+        )
+        assert (folder / "run/shapes/evaluation.json").is_file()
+        print("Built wheel import and offline CLI experiment passed outside checkout")
+
+
+if __name__ == "__main__":
+    main()

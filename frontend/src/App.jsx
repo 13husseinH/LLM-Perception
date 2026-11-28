@@ -10,6 +10,7 @@ function App() {
   const [fillMode, setFillMode] = useState("constant");
   const [constantValue, setConstantValue] = useState(0);
   const [noiseStd, setNoiseStd] = useState(0.15);
+  const [seed, setSeed] = useState(0);
   const [imageFile, setImageFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [results, setResults] = useState(null);
@@ -91,6 +92,7 @@ function App() {
     formData.append("fill_mode", fillMode);
     formData.append("constant_value", String(constantValue));
     formData.append("noise_std", String(noiseStd));
+    formData.append("seed", String(seed));
 
     try {
       const response = await fetch(`${API_BASE}/analyze`, {
@@ -219,6 +221,17 @@ function App() {
               <span>{noiseStd.toFixed(2)}</span>
             </label>
 
+            <label>
+              Noise seed
+              <input
+                type="number"
+                min="0"
+                max="4294967295"
+                value={seed}
+                onChange={(event) => setSeed(Number(event.target.value))}
+              />
+            </label>
+
             <button type="submit" disabled={loading}>
               {loading ? "Analyzing..." : "Analyze Image"}
             </button>
@@ -288,10 +301,10 @@ function App() {
                   <strong>{results.confidence.toFixed(4)}</strong>
                 </div>
                 <div>
-                  <span className="metric-label">Top Drop</span>
+                  <span className="metric-label">Largest effect</span>
                   <strong>
                     {results.top_regions.length
-                      ? results.top_regions[0].importance.toFixed(4)
+                      ? results.top_regions[0].signed_delta.toFixed(4)
                       : "n/a"}
                   </strong>
                 </div>
@@ -326,8 +339,11 @@ function App() {
 
               <div className="regions-toolbar">
                 <p className="explain-copy">
-                  Importance is the drop in confidence for the original
-                  predicted class after masking that region.
+                  Signed change is original minus masked probability for the
+                  fixed original class. Red means a decrease; blue means an
+                  increase. Regions are ranked by absolute effect. The heatmap
+                  averages overlapping region effects on a fixed [-1, 1] scale;
+                  it is not pixel attribution.
                 </p>
                 <div className="toggle-row">
                   <button
@@ -367,7 +383,7 @@ function App() {
                       </span>
                     </div>
                     <div className="region-stats">
-                      <strong>{region.importance.toFixed(4)}</strong>
+                      <strong>{region.signed_delta.toFixed(4)}</strong>
                       <span>
                         {region.original_confidence.toFixed(4)} {"->"}{" "}
                         {region.masked_confidence.toFixed(4)}

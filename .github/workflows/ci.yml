@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, chore/m0-project-foundation]
+    branches: [main, "feat/**", "fix/**", "chore/**"]
   workflow_dispatch:
 
 permissions:
@@ -32,12 +32,14 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: uv.lock
-      - run: uv sync --locked --group dev
+      - run: uv sync --locked --group dev --extra classifiers
       - run: uv lock --check
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked mypy
       - run: uv run --locked python -m pytest
+      - run: uv build
+      - run: uv run --locked python scripts/check_wheel.py
 
   frontend:
     name: Frontend

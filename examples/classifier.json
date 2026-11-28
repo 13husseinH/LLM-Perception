@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "dataset": "../data/demo/manifest.json",
+  "output": "../results/classifier-demo",
+  "model": {"id": "resnet18", "device": "cpu", "dtype": "float32"},
+  "perturbation": {"grid_size": 3, "fill": "constant", "constant": 0, "seed": 42}
+}

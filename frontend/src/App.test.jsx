@@ -9,6 +9,7 @@ const region = (rank) => ({
   mask_type: "grid",
   bbox: { x1: 0, y1: 0, x2: 12, y2: 12 },
   importance: 0.2,
+  signed_delta: -0.2,
   original_confidence: 0.8,
   masked_confidence: 0.6,
 });
@@ -88,6 +89,9 @@ describe("classifier workflow", () => {
     fireEvent.change(screen.getByLabelText(/Noise Std/), {
       target: { value: "0.3" },
     });
+    fireEvent.change(screen.getByLabelText("Noise seed"), {
+      target: { value: "42" },
+    });
     let resolve;
     fetch.mockReturnValueOnce(
       new Promise((done) => {
@@ -102,8 +106,10 @@ describe("classifier workflow", () => {
     expect(body.get("model_name")).toBe("mobilenet_v3_small");
     expect(body.get("grid_size")).toBe("4");
     expect(body.get("fill_mode")).toBe("mean");
+    expect(body.get("seed")).toBe("42");
     resolve(json(result));
     expect(await screen.findByText("fixture")).toBeInTheDocument();
+    expect(screen.getAllByText("-0.2000").length).toBeGreaterThan(0);
     expect(screen.getByAltText("Importance output")).toHaveAttribute(
       "src",
       "data:image/png;base64,heat",
