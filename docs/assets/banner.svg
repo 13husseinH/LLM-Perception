@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">XAI-Vision — test the evidence</title>
+  <desc id="desc">A geometric image grid with one occluded region and signed response traces. Original project identity, not experimental data.</desc>
+  <rect width="1200" height="280" rx="18" fill="#101b2c"/>
+  <g fill="none" stroke="#29435e" stroke-width="1">
+    <path d="M830 42v196m49-196v196m49-196v196m49-196v196m49-196v196M830 42h196M830 91h196M830 140h196M830 189h196M830 238h196"/>
+  </g>
+  <circle cx="928" cy="140" r="72" fill="none" stroke="#63dfc0" stroke-width="3"/>
+  <rect x="879" y="91" width="49" height="49" fill="#ff674d"/>
+  <path d="M1046 140h27l15-39 22 82 20-43h30" fill="none" stroke="#63dfc0" stroke-width="3"/>
+  <text x="62" y="76" fill="#63dfc0" font-family="system-ui,Segoe UI,sans-serif" font-size="14" letter-spacing="4">CONTROLLED VISUAL INTERVENTIONS</text>
+  <text x="58" y="152" fill="#f3f7fc" font-family="system-ui,Segoe UI,sans-serif" font-size="62" font-weight="700">XAI-Vision</text>
+  <text x="62" y="207" fill="#bacbde" font-family="system-ui,Segoe UI,sans-serif" font-size="24">Test the evidence. Inspect the change.</text>
+</svg>

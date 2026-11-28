@@ -8,12 +8,17 @@ from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from backend.limits import BodyLimitMiddleware
 from backend.schemas import AnalyzeResponse
 from backend.service import analyze_image
-from models.zoo import list_models
+from xai_vision.adapters import default_registry
+
+
+def list_models() -> list[str]:
+    return [name for name in default_registry().names() if name != "mock-left-red"]
+
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
@@ -47,7 +52,7 @@ def decode_image(image_bytes: bytes) -> Image.Image:
             if width * height > MAX_IMAGE_PIXELS or max(width, height) > MAX_IMAGE_SIDE:
                 raise HTTPException(413, "Decoded image exceeds the size limit.")
             image.load()
-            return image.convert("RGB")
+            return ImageOps.exif_transpose(image).convert("RGB")
     except (Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise HTTPException(413, "Decoded image exceeds the size limit.") from exc
     except (UnidentifiedImageError, OSError, ValueError) as exc:
@@ -63,9 +68,12 @@ def analyze(
     fill_mode: Annotated[str, Form()] = "constant",
     constant_value: Annotated[float, Form()] = 0.0,
     noise_std: Annotated[float, Form()] = 0.15,
+    seed: Annotated[int, Form()] = 0,
 ) -> AnalyzeResponse:
     # Sync routes run in Starlette's worker pool, not the event loop.
     try:
+        if not 0 <= seed <= 2**32 - 1:
+            raise HTTPException(400, "seed must be an unsigned 32-bit integer.")
         if model_name not in list_models():
             raise HTTPException(400, "Unsupported model_name.")
         if fill_mode not in {"constant", "mean", "noise"}:
@@ -94,6 +102,7 @@ def analyze(
                     constant_value=constant_value,
                     noise_std=noise_std,
                     topk=topk,
+                    seed=seed,
                 )
             except RuntimeError as exc:
                 logger.error("Analysis failed (%s)", type(exc).__name__)

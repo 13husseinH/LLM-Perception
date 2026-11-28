@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0",
+  "dataset": "../data/demo/manifest.json",
+  "output": "../results/mock-demo",
+  "model": {"id": "mock-left-red"},
+  "perturbation": {"grid_size": 3, "fill": "constant", "constant": 0, "seed": 42}
+}

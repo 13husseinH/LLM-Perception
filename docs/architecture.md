@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted design; M0 modernizes the existing classifier application; the shared evaluation engine remains planned for M1. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
+Status: accepted design; M0 modernizes the existing classifier application; M1 implements the shared classifier engine and reproducible local runs. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
 
 ## Purpose and boundaries
 
@@ -10,9 +10,11 @@ Initial non-goals: exposing internal reasoning, training models, universal bench
 
 ## Current application
 
-`frontend/src/App.jsx` calls `GET /models` and multipart `POST /analyze`. `backend/service.py` loads a torchvision bundle, preprocesses, masks, scores, renders PIL overlays, and returns base64 images. `models/zoo.py` supports ResNet18 and MobileNet V3 Small. `modules/` contains masking, scoring, and visualization.
+`frontend/src/App.jsx` calls `GET /models` and multipart `POST /analyze`. `backend/service.py` is now a compatibility payload adapter over the installed `src/xai_vision` engine. The `xai-vision run` CLI invokes the same engine through the artifact runner. No scientific logic lives in the frontend or HTTP transport.
 
-The service mixes execution, model lifecycle, rendering, and transport preparation. Current masking uses normalized tensors, clips negative effects, and has noise/heatmap limitations documented in methodology. M0 adds locked tooling, typed application contracts, bounded image/request validation and serialized worker-thread inference (see [validation](m0-validation.md)); M1 performs the engine refactor and scientific corrections.
+M1 implements `contracts.py` (versioned Pydantic records), `adapters.py` (lazy capability registry, mock and torchvision classifiers), `imaging.py` (RGB/model-view geometry and pixel fills), `engine.py` (one original inference plus sequential interventions), `metrics.py` (signed fixed-target delta), `reporting.py` (coverage-mean visualization/CSV), `storage.py` (atomic portable artifacts), and `cli.py`. Modules remain small files until growth justifies subpackages. See [M1 experiments](m1-experiments.md) for exact interfaces, formats and compatibility changes.
+
+Torch/torchvision are the optional `classifiers` extra. CPU float32 is the supported execution profile. API caching is limited to two local model instances; experiment observations are not cached. No batching is introduced: sequential execution bounds memory and makes call counts unambiguous. SQLite, resume and generative response implementations remain deferred.
 
 ## Target system
 

@@ -9,7 +9,7 @@ Use CPython 3.12, Node 22 (at least 22.12), and uv 0.13.10. Windows and Linux x8
 Install uv using its [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
 
 ```text
-uv sync --locked --group dev
+uv sync --locked --group dev --extra classifiers
 uv run --locked pre-commit install
 ```
 
@@ -28,7 +28,7 @@ On Windows, use `npm.cmd` when PowerShell blocks `npm.ps1`; no execution-policy 
 Backend (repository root):
 
 ```text
-uv run --locked uvicorn backend.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 8
+uv run --locked --extra classifiers uvicorn backend.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 8
 ```
 
 Frontend (separate terminal, `frontend/`):
@@ -50,11 +50,13 @@ uv lock --check
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
-uv run --locked python -m pytest
+uv run --locked --extra classifiers python -m pytest
+uv build
+uv run --locked python scripts/check_wheel.py
 uv run --locked pre-commit run --all-files
 ```
 
-Python tests include branch coverage for all backend/models/modules files with an 85% floor. This is a regression floor, not a scientific-validity claim; M0 measures 100%. No application files are hidden from coverage. Type checking covers every application module; only torchvision's unavailable typing metadata is explicitly accommodated.
+Python tests include branch coverage for all backend and src/xai_vision files with an 85% floor. This is a regression floor, not a scientific-validity claim; M0 measured 100%; M1 results are in docs/m1-validation.md. No application files are hidden from coverage. Type checking covers every application module; only torchvision's unavailable typing metadata is explicitly accommodated.
 
 From `frontend/`:
 
@@ -76,14 +78,16 @@ Dependency review: `uv run --locked pip-audit` and frontend `npm audit`. Advisor
 After both installs, from the root:
 
 ```text
-uv run --locked python scripts/smoke_runtime.py --allow-downloads
+uv run --locked --extra classifiers python scripts/smoke_runtime.py --allow-downloads
 ```
 
 This starts loopback Uvicorn/Vite on temporary ports, creates a synthetic image, tests invalid input and both official pretrained models, prints structural results, and shuts down its own processes. It may download weights. It is intentionally outside pytest/CI. Standard tests prohibit external sockets/weight downloads while allowing Windows asyncio's internal loopback socketpair.
 
 ## Available versus future functionality
 
-Current commands above are implemented. The application remains the classifier occlusion viewer; normalized-noise, positive-only scoring and heatmap limitations are retained and documented for M1. The model-independent engine, experiment CLI, VLM adapters and benchmark system are planned, not available. No `xai-vision run` command exists yet.
+The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). Generative providers, controlled multimodal experiments, durable resume and benchmark comparison remain future milestones.
+
+On Windows with Application Control, generated console launchers may be blocked; the equivalent `uv run --locked python -m xai_vision.cli ...` entry point is supported. No security-policy changes are needed.
 
 ## Tests and regression policy
 
