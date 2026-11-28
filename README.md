@@ -1,32 +1,44 @@
 # XAI-Vision
-Deep Learning models are often "Black Boxes"; we see what they predict, but we don't know *why*. **XAI-Vision** is a diagnostic suite designed to "show" the internal logic of AI.
 
- [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![PyTorch](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/) [![Torchvision](https://img.shields.io/badge/Torchvision-0.22.1-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/vision/stable/) [![Pillow](https://img.shields.io/badge/Pillow-11.2.1-blue?logo=python-pillow&logoColor=white)](https://python-pillow.org/)
- 
-XAI-Vision works by **systematically masking regions of an image** and measuring how the model’s prediction confidence changes.  
-If hiding a region causes a large confidence drop, that region is likely **important for the model's decision**.
+[![CI](https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml/badge.svg)](https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml)
 
----
+A local image-classifier occlusion viewer, evolving toward reproducible visual-evidence testing and reliability diagnostics. It measures output changes under masking; it does **not** reveal internal reasoning or prove causal explanations.
 
-## How It Works
+## Implemented
 
-1. Load a pretrained vision model (e.g., `resnet18`, `mobilenet_v3_small`).
-2. Preprocess the input image.
-3. Generate masked variants of the image (grid, borders, corners, center).
-4. Run inference on each masked image.
-5. Measure the confidence drop compared to the original prediction.
-6. Rank regions by importance.
+- ResNet18 and MobileNet V3 Small using official torchvision ImageNet weights.
+- Grid, corner, border and center masking; constant, mean and legacy noise fills.
+- Original-predicted-class probability-drop ranking and PIL overlays.
+- FastAPI upload API and React/Vite results viewer.
+- Locked CPU Python/npm environments, typed application code, offline tests, lint/format checks, CI and secret scanning.
 
-<img width="1394" height="768" alt="best of best" src="https://github.com/user-attachments/assets/7260d19d-6fed-47db-b229-61311db14d7e" />
+## Run
 
+Requires CPython 3.12, Node 22.12+ within Node 22, and uv 0.13.10.
 
-In this example:
+```text
+uv sync --locked --group dev
+uv run --locked uvicorn backend.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 8
+```
 
-- **Model:** ResNet18 (ImageNet pretrained)
-- **Original confidence:** 0.8285
-- **Most important region:** `(y:0–74, x:74–148)`
-- **Importance score:** `0.5193`
+In another terminal:
 
-## Mask Types
+```text
+cd frontend
+npm ci
+npm run dev
+```
 
-<img width="1536" height="1024" alt="ex imagee" src="https://github.com/user-attachments/assets/58945392-adc9-4b9b-b9ce-5cac5ad1ed93" />
+Open http://localhost:5173. Windows users may use `npm.cmd`. First inference downloads official weights; images are processed locally. Use single-frame JPEG/PNG within the [documented resource limits](SECURITY.md). This is not a public hosted service.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for checks, hook installation, configuration and the opt-in real-model smoke command. [M0 validation](docs/m0-validation.md) records actual results. The private repository's CI badge/logs may require sign-in; badge presence is not evidence that an unrun commit passed.
+
+## Interpretation and known limitations
+
+Current importance is `max(0, p(original class | original image) - p(original class | masked image))`. Masking uses the normalized model-view tensor: zero is ImageNet mean color, not black. Negative changes are clipped. Legacy noise clipping is scientifically inconsistent with this domain; overlapping, blurred, per-image-scaled heatmaps are exploratory displays, not pixel-level causal attribution. Region sizes differ and controls are absent. These corrections are explicitly assigned to M1; see [methodology](docs/methodology.md).
+
+## Planned, not implemented
+
+A shared evaluation engine/CLI, provider adapters, controlled evidence interventions, condition-specific answerability, reliability metrics, reproducible datasets/results and a comparison dashboard. Read [ROADMAP.md](ROADMAP.md), [architecture](docs/architecture.md), and [accepted decisions](docs/decisions/README.md). No paid provider calls are part of normal development or CI.
+
+MIT licensed. The sibling VLMEvalKit checkout is a read-only architectural reference, not a runtime dependency or fork. Dataset/model rights are separate from source licensing.

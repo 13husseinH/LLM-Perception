@@ -1,14 +1,18 @@
 import torch
+from torch import Tensor
+
+from modules.types import MaskedRegion
 
 
 class ImageMasker:
-
-    def __init__(self,
-                 fill_mode="constant",
-                 constant_value=0.0,
-                 noise_std=0.15,
-                 blur_kernel_size=21,
-                 blur_sigma=6.0):
+    def __init__(
+        self,
+        fill_mode: str = "constant",
+        constant_value: float = 0.0,
+        noise_std: float = 0.15,
+        blur_kernel_size: int = 21,
+        blur_sigma: float = 6.0,
+    ) -> None:
 
         self.fill_mode = fill_mode
         self.constant_value = constant_value
@@ -16,12 +20,11 @@ class ImageMasker:
         self.blur_kernel_size = blur_kernel_size
         self.blur_sigma = blur_sigma
 
-
     # =========================
     # MAIN FUNCTION
     # =========================
 
-    def generate_all(self, image, grid_size=3):
+    def generate_all(self, image: Tensor, grid_size: int = 3) -> list[MaskedRegion]:
 
         results = []
 
@@ -32,8 +35,9 @@ class ImageMasker:
 
         return results
 
-
-    def build_result(self, masked, y1, y2, x1, x2, mask_type, label):
+    def build_result(
+        self, masked: Tensor, y1: int, y2: int, x1: int, x2: int, mask_type: str, label: str
+    ) -> MaskedRegion:
         return {
             "image": masked,
             "bbox": (y1, y2, x1, x2),
@@ -41,12 +45,11 @@ class ImageMasker:
             "label": label,
         }
 
-
     # =========================
     # GRID MASK
     # =========================
 
-    def mask_grid(self, image, grid_size=3):
+    def mask_grid(self, image: Tensor, grid_size: int = 3) -> list[MaskedRegion]:
 
         _c, h, w = image.shape
         cell_h = h // grid_size
@@ -56,7 +59,6 @@ class ImageMasker:
 
         for i in range(grid_size):
             for j in range(grid_size):
-
                 y1 = i * cell_h
                 y2 = h if i == grid_size - 1 else (i + 1) * cell_h
 
@@ -70,12 +72,11 @@ class ImageMasker:
 
         return results
 
-
     # =========================
     # CORNERS
     # =========================
 
-    def mask_corners(self, image, fraction=0.25):
+    def mask_corners(self, image: Tensor, fraction: float = 0.25) -> list[MaskedRegion]:
 
         _c, h_total, w_total = image.shape
         h = int(h_total * fraction)
@@ -90,19 +91,18 @@ class ImageMasker:
 
         results = []
 
-        for (y1, y2, x1, x2, label) in corners:
+        for y1, y2, x1, x2, label in corners:
             masked = image.clone()
             masked[:, y1:y2, x1:x2] = self.fill_region(image, y1, y2, x1, x2)
             results.append(self.build_result(masked, y1, y2, x1, x2, "corner", label))
 
         return results
 
-
     # =========================
     # BORDER
     # =========================
 
-    def mask_border(self, image, thickness=0.18):
+    def mask_border(self, image: Tensor, thickness: float = 0.18) -> list[MaskedRegion]:
 
         _c, h, w = image.shape
         t_h = int(h * thickness)
@@ -117,19 +117,18 @@ class ImageMasker:
 
         results = []
 
-        for (y1, y2, x1, x2, label) in borders:
+        for y1, y2, x1, x2, label in borders:
             masked = image.clone()
             masked[:, y1:y2, x1:x2] = self.fill_region(image, y1, y2, x1, x2)
             results.append(self.build_result(masked, y1, y2, x1, x2, "border", label))
 
         return results
 
-
     # =========================
     # CENTER
     # =========================
 
-    def mask_center(self, image, fraction=0.45):
+    def mask_center(self, image: Tensor, fraction: float = 0.45) -> list[MaskedRegion]:
 
         _c, h_total, w_total = image.shape
         h = int(h_total * fraction)
@@ -145,12 +144,11 @@ class ImageMasker:
 
         return [self.build_result(masked, y1, y2, x1, x2, "center", "center-main")]
 
-
     # =========================
     # FILL REGION
     # =========================
 
-    def fill_region(self, image, y1, y2, x1, x2):
+    def fill_region(self, image: Tensor, y1: int, y2: int, x1: int, x2: int) -> Tensor:
 
         c = image.shape[0]
         h = y2 - y1
