@@ -11,6 +11,9 @@ class BoundingBox(BaseModel):
 class RegionScore(BaseModel):
     rank: int
     bbox: BoundingBox
+    signed_delta: float = 0
+    prediction_flip: bool = False
+    area: int = 0
     importance: float
     original_confidence: float
     masked_confidence: float
@@ -19,6 +22,9 @@ class RegionScore(BaseModel):
 
 
 class AnalyzeResponse(BaseModel):
+    semantics_version: str = "2.0"
+    importance_semantics: str = "legacy_positive_drop; use signed_delta; ranked by absolute delta"
+    evaluation: dict = {}
     device: str
     class_index: int
     class_name: str

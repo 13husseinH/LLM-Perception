@@ -4,13 +4,12 @@ from io import BytesIO
 from threading import Event
 
 import pytest
-import torch
 from fastapi.testclient import TestClient
 from PIL import Image
-from test_pipeline import TinyClassifier
 
 from backend import main, service
 from backend.limits import BodyLimitMiddleware
+from xai_vision.adapters import MockClassifier
 
 
 def png(size=(24, 24), format="PNG"):
@@ -21,12 +20,7 @@ def png(size=(24, 24), format="PNG"):
 
 @pytest.fixture
 def client(monkeypatch):
-    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
-    monkeypatch.setattr(
-        service,
-        "load_model_bundle",
-        lambda *_: (TinyClassifier(), lambda _: torch.ones(3, 24, 24), ["positive", "negative"]),
-    )
+    monkeypatch.setattr(service, "get_adapter", lambda _: MockClassifier())
     with TestClient(main.app) as client:
         yield client
 
@@ -43,7 +37,7 @@ def test_api_contract_and_jpeg(client):
     assert client.get("/models").json() == {"models": ["mobilenet_v3_small", "resnet18"]}
     response = post(client, {"grid_size": 2, "topk": 2}, png(format="JPEG"))
     assert response.status_code == 200
-    assert response.json()["class_name"] == "positive"
+    assert response.json()["class_name"] == "left-red"
     assert len(response.json()["all_regions"]) == 13
     assert len(response.json()["top_regions"]) == 2
 
@@ -52,6 +46,7 @@ def test_api_contract_and_jpeg(client):
     "data",
     [
         {"model_name": "unknown"},
+        {"seed": -1},
         {"fill_mode": "blur"},
         {"grid_size": 1},
         {"grid_size": 7},

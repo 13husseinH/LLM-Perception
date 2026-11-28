@@ -2,7 +2,7 @@
 
 This living roadmap turns the classifier application into reproducible visual-evidence testing. [AGENTS.md](AGENTS.md) owns operating rules; [architecture](docs/architecture.md) owns boundaries; [methodology](docs/methodology.md) owns scientific definitions; [CONTRIBUTING.md](CONTRIBUTING.md) owns commands.
 
-The design is approved. Execution is authorized milestone by milestone. Routine refinements may preserve objectives/acceptance criteria; significant scope changes require documented user approval. Do not interpret this plan as permission to start M0.
+The design is approved. Execution is authorized milestone by milestone. Routine refinements may preserve objectives/acceptance criteria; significant scope changes require documented user approval. The current user prompt determines authorized milestones and GitHub operations; the roadmap does not grant permission.
 
 ## Status and progress
 
@@ -11,14 +11,14 @@ Track independent axes:
 - **Implementation:** not_started, in_progress, blocked, complete.
 - **Validation:** not_started, in_progress, pending, blocked, complete (with actual evidence).
 - **Delivery:** not_started, local_commits, push_blocked, remote_verified (with prefilled PR link).
-- **Merge:** not_opened, open, merged, closed_unmerged; verified separately through Git/GitHub.
+- **Merge:** not_opened, open, merged, closed_unmerged; verified separately through Git/GitHub. Once an actual PR exists, its linked live state may be authoritative instead of recording an anticipated merge in the commit being merged.
 
-Full milestone completion requires implementation and mandatory validation complete plus verified delivery. Merge remains the user's action and is not required to describe completed feature-branch work. Pending required CI or required live evidence prevents validation complete. If CI is absent, explicitly report that and the applicable local checks; do not invent a passing run.
+Full milestone completion requires implementation and mandatory validation complete plus verified delivery. Merge is a separate state. When the current prompt requests it, completion includes a verified protected merge and local synchronization; otherwise feature-branch completion does not imply merge authorization. Pending required CI or required live evidence prevents validation complete. If CI is absent, explicitly report that and the applicable local checks; do not invent a passing run.
 
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
-| M0 | complete | complete | remote_verified | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
-| M1 | not_started | not_started | not_started | not_opened | feat/m1-evaluation-core; M0 |
+| M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
+| M1 | complete | complete | remote_verified | [Live PR #8 state](https://github.com/13husseinH/XAI-Vision/pull/8) | feat/m1-evaluation-core; M0 |
 | M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
@@ -30,19 +30,19 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: M0; routine installations, official pretrained downloads, inference, tests and feature-branch delivery explicitly authorized.
-- Branch/base: `chore/m0-project-foundation` from `origin/main` at `bbe7b1a`; Pre-M0 documentation merged through PR #1. No unmerged dependency.
-- Implementation: tooling/locks, bounded API, automated tests, hygiene, CI/security configuration and documentation implemented. M1 has not started.
-- Validation: local checks/hooks and both real classifiers passed; all four CI jobs passed on `efe9bd3` in [run 46088475558](https://github.com/13husseinH/XAI-Vision/actions/runs/46088475558). See [M0 evidence](docs/m0-validation.md). Recheck CI for any later documentation commit; evidence here identifies the exact tested implementation.
-- Delivery: implementation `0bfbcdd` and CI correction `efe9bd3` committed, pushed and remote-verified. [Prefilled PR](https://github.com/13husseinH/XAI-Vision/compare/main...chore/m0-project-foundation?expand=1&title=chore%3A+establish+M0+project+foundation&body=Establish+locked+Python%2Ffrontend+tooling%2C+offline+behavioral+tests%2C+bounded+upload+and+inference+handling%2C+CI%2C+secret+scanning%2C+and+repository+hygiene.+Preserve+classifier+behavior+and+document+scientific+debt+for+M1.%0A%0AValidation%3A+26+Python+tests+%28100%25+statement%2Fbranch+coverage%29%2C+7+frontend+tests%2C+lint%2Fformat%2Ftype%2Fbuild+checks%2C+both+official+pretrained+classifier+HTTP+smoke+tests%2C+and+passing+Linux%2FWindows%2Ffrontend%2Fsecret-scan+CI.+See+docs%2Fm0-validation.md.%0A%0ANo+provider+costs%2C+M1+implementation%2C+or+VLMEvalKit+modifications.+Base%3A+main%3B+no+unmerged+dependencies.). PR not opened or merged; Git is authoritative for the latest documentation commit.
-- Next step: user opens/reviews/merges the PR. M1 is recommended next but requires explicit authorization; it must account for M0 merge/dependency state.
-- Limitations: known scientific semantics remain explicitly assigned to M1; no GPU, public-service or empirical explanation validation claimed.
+- Authorized work: finalize existing M1, update operation-authorization guidelines, open the actual PR, verify latest-head CI, merge respecting protection, and synchronize local main. Use existing identity; no AI co-authors/assignees/reviewers. M2 is not authorized.
+- Base: `origin/main` at `a794f35` (M0 merged via PR #2). Branch: `feat/m1-evaluation-core`; no unmerged prerequisite.
+- Implementation: all M1 tasks implemented, including shared engine/CLI, scientific corrections, artifacts and README identity/actual demonstration. See [M1 guide](docs/m1-experiments.md).
+- Validation: local tests, hooks, installed-wheel CLI and both real classifiers passed. All four CI jobs passed on `78500bf` in [run 46101522582](https://github.com/13husseinH/XAI-Vision/actions/runs/46101522582). See [M1 evidence](docs/m1-validation.md). Later documentation commits have separate CI status; verify the exact branch head before merge.
+- Delivery: completed implementation and prompt-scoped authorization guidelines are pushed. Actual [PR #8](https://github.com/13husseinH/XAI-Vision/pull/8) was opened as `13husseinH`; its live state is authoritative for merge completion. Do not redo implementation or README work.
+- Recovery: inspect PR #8 and latest-head CI. If still open, finish only the currently authorized finalization; if merged, verify local main is synchronized. No standing authorization for later PR merges or M2.
+- Protection inspection: GitHub returned a private-repository plan restriction for protection/rules APIs. No settings were changed or bypass requested; require all CI jobs and use the normal PR merge path.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
 ## Shared delivery requirements
 
-Every milestone includes applicable checks, synchronized docs, security/compatibility review, final diff review, meaningful commits, verified feature-branch push, and a prefilled PR link. Prefer one cohesive PR using the branch in the status table. Document stacked bases and merge order if prerequisites are unmerged. Never begin an unauthorized milestone.
+Every milestone includes applicable checks, synchronized docs, security/compatibility review, final diff review, meaningful commits, verified feature-branch push, and PR delivery appropriate to current authorization (prefilled link or actual PR, including merge when requested). Prefer one cohesive PR using the branch in the status table. Document stacked bases and merge order if prerequisites are unmerged. Never begin an unauthorized milestone.
 
 Routine tests require no paid APIs, secrets, GPUs or pretrained downloads. Mandatory live validation may be blocked by budget/credentials: complete independent implementation, report validation blocked, and never substitute mocks as evidence of live correctness. Do not waive acceptance silently.
 
@@ -78,16 +78,16 @@ Tasks:
 
 **Objective/scope:** shared engine and corrected classifier interventions. Dependency: M0. Components: src/xai_vision contracts/config/engine/CLI, classifier/mock adapters, imaging/metrics/storage, compatibility API wrappers and tests.
 
-- [ ] Introduce installable src package and versioned sample/condition/model/response/run/metric contracts.
-- [ ] Add lazy capability-based registry, classifier/mock adapters and actionable optional-dependency failures.
-- [ ] Extract service logic into engine; retain compatible routes/entry points.
-- [ ] Define canonical/model-view policies and transforms. Separate geometry/fill, correct noise/clipping, use half-open boxes and explicit random generators.
-- [ ] Preserve signed fixed-target deltas; label legacy positive-only outputs. Record preprocessing, exact weights, target, seed, device/dtype and parameters.
-- [ ] Avoid duplicate original inference; batch only with bounded resources and equivalence checks.
-- [ ] Replace misleading heatmap aggregation with coverage-aware documented rendering, visible scale, negative effects and region tables.
-- [ ] Add minimal generated dataset manifests and atomic versioned JSON/JSONL/image artifacts preserving raw outputs needed for metrics.
-- [ ] Add `xai-vision run --config ...` and an example classifier experiment.
-- [ ] Test installed package behavior independently of repository-root imports; run real local classifier smoke validation after migration.
+- [x] Introduce installable src package and versioned sample/condition/model/response/run/metric contracts.
+- [x] Add lazy capability-based registry, classifier/mock adapters and actionable optional-dependency failures.
+- [x] Extract service logic into engine; retain compatible routes/entry points.
+- [x] Define canonical/model-view policies and transforms. Separate geometry/fill, correct noise/clipping, use half-open boxes and explicit random generators.
+- [x] Preserve signed fixed-target deltas; label legacy positive-only outputs. Record preprocessing, exact weights, target, seed, device/dtype and parameters.
+- [x] Avoid duplicate original inference; batch only with bounded resources and equivalence checks.
+- [x] Replace misleading heatmap aggregation with coverage-aware documented rendering, visible scale, negative effects and region tables.
+- [x] Add minimal generated dataset manifests and atomic versioned JSON/JSONL/image artifacts preserving raw outputs needed for metrics.
+- [x] Add `xai-vision run --config ...` and an example classifier experiment.
+- [x] Test installed package behavior independently of repository-root imports; run real local classifier smoke validation after migration.
 
 **Acceptance:** CLI/API scientific equivalence; seeded fixture reproduction; unaffected pixels unchanged; signed/class-switch cases correct; unsupported settings rejected before inference; historical artifacts versioned; current UI usable; real local smoke passes.
 
