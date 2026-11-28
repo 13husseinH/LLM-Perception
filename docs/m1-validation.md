@@ -40,3 +40,9 @@ These values came from actual CLI runs. Full compressed evaluation records, run 
 No M2/provider work, paid API calls, GPU validation, durable resume, public hosting or browser E2E testing. PNGs are rounded previews; exact float files are the replay source. Atomically written files are not a transactional database; an interrupted process without a final manifest is incomplete. Raw artifact storage grows with conditions and image size. CPU sequential inference intentionally favors bounded execution over throughput.
 
 Required Linux/Windows, frontend, package and secret-scan CI must pass on the delivered branch. See ROADMAP.md and the final verified run rather than assuming local checks establish CI status.
+
+## Verified CI and delivery
+
+[Run 46101522582](https://github.com/13husseinH/XAI-Vision/actions/runs/46101522582) passed all four jobs on `78500bff4c6bc5b31cc018d8aa7a3f691bdb1a9e`: Python/installed-wheel checks on Linux and Windows, frontend checks/build, and full-history secret scanning. The first Windows run caught noncanonical path comparison in the wheel-isolation assertion; both paths now resolve before containment is checked. The assertion remains in place and passed on both platforms. Final documentation commits are checked separately. No failing test was disabled.
+
+Feature branch: `feat/m1-evaluation-core`, based on merged M0/main. No stacked dependency, PR opening or merge by the agent. The generated demonstration was rerun from clean implementation commit `4920d33`; original probabilities and all signed-effect ranges matched the earlier runs.
