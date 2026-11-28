@@ -25,7 +25,7 @@ Final local environment: CPython 3.12.16, uv 0.13.10, Node 22.23.4, npm 10.9.9, 
 - pytest: 26 passed; all 393 application statements and 68 branches covered (100%). Coverage floor 85%, with no application-file exclusions. Tests include fixed original-class scoring after a class switch, nondivisible masks/immutability, API validation/resource limits, concurrency and service output.
 - Frontend: clean `npm ci`, ESLint, Prettier, 7 Vitest/React Testing Library tests and production build. App coverage: 100% statements/lines/functions, 96.42% branches. Tests exercise loading, success, errors, controls and image URL cleanup. No browser E2E claim.
 - Standard tests use tiny models/generated images and mock network responses; no credentials, paid requests, GPU or pretrained downloads.
-- Gitleaks history scan: 23 pre-M0 commits, approximately 27 MB scanned, no leaks. Staged scanning and final checks must also pass before delivery.
+- Gitleaks history scan: 23 pre-M0 commits, approximately 27 MB scanned, no leaks. Staged Gitleaks, YAML, whitespace, merge-marker and Ruff hooks passed; Markdown links and staged whitespace checks passed. The YAML hook uses the same upstream module through Python because its generated executable launcher was blocked by local Windows Application Control; no policy settings were changed.
 - 2,257 previously tracked node_modules files removed from the index; local dependencies preserved. Environments, checkpoints, caches, private results and build outputs are ignored.
 
 ## Dependency and security review
@@ -45,3 +45,7 @@ Actions and hooks use verified upstream commit pins. CI has read-only repository
 - Original inference is duplicated in service/scoring; defer consolidation to the shared-engine refactor.
 
 Tests characterize valid structural behavior and fixed-target scoring without endorsing those known scientific defects. GPU/CUDA, public deployment, cross-browser E2E, multimodal providers and empirical methodology validation are outside M0.
+
+## Remote validation
+
+[CI run 46088475558](https://github.com/13husseinH/XAI-Vision/actions/runs/46088475558) passed on implementation commit `efe9bd3f93e506842df96a79bb39924f598c4bde`: Python on Ubuntu and Windows, frontend install/lint/format/tests/build, and redacted full-history secret scanning. The initial run exposed a scanner installation error: the upstream Go module retains `github.com/zricethezav/gitleaks/v8` despite its repository rename. The CI command was corrected and the full workflow rerun successfully. No failing check was disabled. Later documentation-only commits have their own CI status; inspect the exact branch head before merging.
