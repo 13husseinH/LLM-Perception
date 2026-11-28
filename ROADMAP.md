@@ -17,7 +17,7 @@ Full milestone completion requires implementation and mandatory validation compl
 
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
-| M0 | complete | in_progress | not_started | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
+| M0 | complete | complete | remote_verified | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | not_started | not_started | not_started | not_opened | feat/m1-evaluation-core; M0 |
 | M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
@@ -33,9 +33,9 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 - Authorized work: M0; routine installations, official pretrained downloads, inference, tests and feature-branch delivery explicitly authorized.
 - Branch/base: `chore/m0-project-foundation` from `origin/main` at `bbe7b1a`; Pre-M0 documentation merged through PR #1. No unmerged dependency.
 - Implementation: tooling/locks, bounded API, automated tests, hygiene, CI/security configuration and documentation implemented. M1 has not started.
-- Validation: local Windows checks and both real classifiers pass; see [M0 evidence](docs/m0-validation.md). Final staged checks and remote Linux/Windows CI remain to be verified.
-- Delivery: not yet committed/pushed; verify Git/remote state before claiming delivery. PR not opened.
-- Next step: finish final review/hooks, commit and push, inspect CI, then provide the prefilled PR link.
+- Validation: local checks/hooks and both real classifiers passed; all four CI jobs passed on `efe9bd3` in [run 46088475558](https://github.com/13husseinH/XAI-Vision/actions/runs/46088475558). See [M0 evidence](docs/m0-validation.md). Recheck CI for any later documentation commit; evidence here identifies the exact tested implementation.
+- Delivery: implementation `0bfbcdd` and CI correction `efe9bd3` committed, pushed and remote-verified. [Prefilled PR](https://github.com/13husseinH/XAI-Vision/compare/main...chore/m0-project-foundation?expand=1&title=chore%3A+establish+M0+project+foundation&body=Establish+locked+Python%2Ffrontend+tooling%2C+offline+behavioral+tests%2C+bounded+upload+and+inference+handling%2C+CI%2C+secret+scanning%2C+and+repository+hygiene.+Preserve+classifier+behavior+and+document+scientific+debt+for+M1.%0A%0AValidation%3A+26+Python+tests+%28100%25+statement%2Fbranch+coverage%29%2C+7+frontend+tests%2C+lint%2Fformat%2Ftype%2Fbuild+checks%2C+both+official+pretrained+classifier+HTTP+smoke+tests%2C+and+passing+Linux%2FWindows%2Ffrontend%2Fsecret-scan+CI.+See+docs%2Fm0-validation.md.%0A%0ANo+provider+costs%2C+M1+implementation%2C+or+VLMEvalKit+modifications.+Base%3A+main%3B+no+unmerged+dependencies.). PR not opened or merged; Git is authoritative for the latest documentation commit.
+- Next step: user opens/reviews/merges the PR. M1 is recommended next but requires explicit authorization; it must account for M0 merge/dependency state.
 - Limitations: known scientific semantics remain explicitly assigned to M1; no GPU, public-service or empirical explanation validation claimed.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
