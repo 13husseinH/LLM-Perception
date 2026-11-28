@@ -17,7 +17,7 @@ Full milestone completion requires implementation and mandatory validation compl
 
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
-| M0 | not_started | not_started | not_started | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
+| M0 | complete | complete | remote_verified | not_opened | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | not_started | not_started | not_started | not_opened | feat/m1-evaluation-core; M0 |
 | M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
@@ -30,15 +30,13 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: Pre-M0 documentation only; user approved the design and documentation delivery on 2026-11-27.
-- Branch/base: `docs/project-guidelines-and-architecture` from `origin/main` at `3a4695969a97c581b275bb744140ed3428471f3a`.
-- Scope: the eleven approved Markdown files; no application/tooling implementation.
-- Implementation: approved documents written, including concise agent rules, separate status axes and private-repository-aware security guidance.
-- Validation: all eleven files passed UTF-8/readability, final-newline, fenced-block balance and local-link checks; all five ADRs have accepted status and required sections; all eight milestones retain not-started states. Staged whitespace/scope review is required before delivery. No application runtime validation claimed.
-- Delivery/merge: determine current branch head, remote equality and PR state from Git/GitHub; this document does not claim its own future push or merge.
-- Dependencies: no earlier feature branch required; M0 must consume these documents, merged or via an explicitly documented safe dependency.
-- Next step: user review/open/merge, then explicit M0 authorization. M0 remains not started.
-- Known limitations: no CI workflow or runtime baseline yet; those are M0 requirements.
+- Authorized work: M0; routine installations, official pretrained downloads, inference, tests and feature-branch delivery explicitly authorized.
+- Branch/base: `chore/m0-project-foundation` from `origin/main` at `bbe7b1a`; Pre-M0 documentation merged through PR #1. No unmerged dependency.
+- Implementation: tooling/locks, bounded API, automated tests, hygiene, CI/security configuration and documentation implemented. M1 has not started.
+- Validation: local checks/hooks and both real classifiers passed; all four CI jobs passed on `efe9bd3` in [run 46088475558](https://github.com/13husseinH/XAI-Vision/actions/runs/46088475558). See [M0 evidence](docs/m0-validation.md). Recheck CI for any later documentation commit; evidence here identifies the exact tested implementation.
+- Delivery: implementation `0bfbcdd` and CI correction `efe9bd3` committed, pushed and remote-verified. [Prefilled PR](https://github.com/13husseinH/XAI-Vision/compare/main...chore/m0-project-foundation?expand=1&title=chore%3A+establish+M0+project+foundation&body=Establish+locked+Python%2Ffrontend+tooling%2C+offline+behavioral+tests%2C+bounded+upload+and+inference+handling%2C+CI%2C+secret+scanning%2C+and+repository+hygiene.+Preserve+classifier+behavior+and+document+scientific+debt+for+M1.%0A%0AValidation%3A+26+Python+tests+%28100%25+statement%2Fbranch+coverage%29%2C+7+frontend+tests%2C+lint%2Fformat%2Ftype%2Fbuild+checks%2C+both+official+pretrained+classifier+HTTP+smoke+tests%2C+and+passing+Linux%2FWindows%2Ffrontend%2Fsecret-scan+CI.+See+docs%2Fm0-validation.md.%0A%0ANo+provider+costs%2C+M1+implementation%2C+or+VLMEvalKit+modifications.+Base%3A+main%3B+no+unmerged+dependencies.). PR not opened or merged; Git is authoritative for the latest documentation commit.
+- Next step: user opens/reviews/merges the PR. M1 is recommended next but requires explicit authorization; it must account for M0 merge/dependency state.
+- Limitations: known scientific semantics remain explicitly assigned to M1; no GPU, public-service or empirical explanation validation claimed.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
@@ -54,21 +52,21 @@ Routine tests require no paid APIs, secrets, GPUs or pretrained downloads. Manda
 
 Tasks:
 
-- [ ] Read and reconcile these approved documents; retain them as the source of guidance rather than recreate competing plans.
-- [ ] Verify CPython 3.12 and Node 22 patch targets and isolate the development environment.
-- [ ] Install current dependencies, record versions, start backend/frontend, exercise `/models` and `/analyze` with valid/invalid images.
-- [ ] Smoke-test both existing pretrained classifier models locally, recording weight identifiers and actual results. Keep downloads out of routine tests.
-- [ ] Characterize structural/API behavior before modernization; avoid exact cross-hardware score promises.
-- [ ] Configure pyproject.toml, uv.lock, development group and CPU install policy using the existing package layout. Remove competing manual requirements; any export is generated/labeled.
-- [ ] Configure Ruff, mypy, pytest/coverage, ESLint, Prettier, Vitest and React Testing Library; implement/verify CONTRIBUTING commands.
-- [ ] Test fixed-target scoring, mask geometry/immutability, API contracts and frontend loading/success/failure with lightweight injected models.
-- [ ] Fix bounded input/resource/error defects and blocking synchronous work in the async route without expanding scientific scope.
-- [ ] Remove tracked node_modules from the index without unnecessary local deletion; add precise ignores, editorconfig and gitattributes. Verify ignored artifacts are not tracked.
-- [ ] Add pre-commit/Gitleaks, one redacted CI secret scan, locked quality workflows with verified SHA pins/minimum permissions/caching/concurrency, and Dependabot.
-- [ ] Review dependency advisories with a practical nonduplicated approach. Assess optional GitHub security features against current visibility/plan; do not change settings or incur fees.
-- [ ] Add a small PR template and SECURITY.md using a verified private reporting route or instructions to request one.
-- [ ] Correct README claims, distinguish implemented/planned features, and add badges only for actual workflows.
-- [ ] Record noise-domain, signed-score, coordinate and heatmap debt for M1; do not freeze known scientific defects as correctness expectations.
+- [x] Read and reconcile these approved documents; retain them as the source of guidance rather than recreate competing plans.
+- [x] Verify CPython 3.12 and Node 22 patch targets and isolate the development environment.
+- [x] Install current dependencies, record versions, start backend/frontend, exercise `/models` and `/analyze` with valid/invalid images.
+- [x] Smoke-test both existing pretrained classifier models locally, recording weight identifiers and actual results. Keep downloads out of routine tests.
+- [x] Characterize structural/API behavior before modernization; avoid exact cross-hardware score promises.
+- [x] Configure pyproject.toml, uv.lock, development group and CPU install policy using the existing package layout. Remove competing manual requirements; any export is generated/labeled.
+- [x] Configure Ruff, mypy, pytest/coverage, ESLint, Prettier, Vitest and React Testing Library; implement/verify CONTRIBUTING commands.
+- [x] Test fixed-target scoring, mask geometry/immutability, API contracts and frontend loading/success/failure with lightweight injected models.
+- [x] Fix bounded input/resource/error defects and blocking synchronous work in the async route without expanding scientific scope.
+- [x] Remove tracked node_modules from the index without unnecessary local deletion; add precise ignores, editorconfig and gitattributes. Verify ignored artifacts are not tracked.
+- [x] Add pre-commit/Gitleaks, one redacted CI secret scan, locked quality workflows with verified SHA pins/minimum permissions/caching/concurrency, and Dependabot.
+- [x] Review dependency advisories with a practical nonduplicated approach. Assess optional GitHub security features against current visibility/plan; do not change settings or incur fees.
+- [x] Add a small PR template and SECURITY.md using a verified private reporting route or instructions to request one.
+- [x] Correct README claims, distinguish implemented/planned features, and add badges only for actual workflows.
+- [x] Record noise-domain, signed-score, coordinate and heatmap debt for M1; do not freeze known scientific defects as correctness expectations.
 
 **Acceptance:** clean install paths documented for Windows/Linux; Linux checks and scoped Windows smoke validation; actual existing application and both local classifiers exercised; route contracts preserved except documented validation corrections; no pretrained downloads in tests; applicable checks pass; coverage measured with justified initial threshold/no hidden exclusions; generated dependencies/secrets/weights untracked; known limitations explicit.
 

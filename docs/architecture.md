@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted design; implementation remains at the legacy classifier application until authorized milestones execute. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
+Status: accepted design; M0 modernizes the existing classifier application; the shared evaluation engine remains planned for M1. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
 
 ## Purpose and boundaries
 
@@ -12,7 +12,7 @@ Initial non-goals: exposing internal reasoning, training models, universal bench
 
 `frontend/src/App.jsx` calls `GET /models` and multipart `POST /analyze`. `backend/service.py` loads a torchvision bundle, preprocesses, masks, scores, renders PIL overlays, and returns base64 images. `models/zoo.py` supports ResNet18 and MobileNet V3 Small. `modules/` contains masking, scoring, and visualization.
 
-The service mixes execution, model lifecycle, rendering, and transport preparation. Current masking uses normalized tensors, clips negative effects, and has noise/heatmap limitations documented in methodology. M0 verifies the runtime; M1 performs the engine refactor and scientific corrections.
+The service mixes execution, model lifecycle, rendering, and transport preparation. Current masking uses normalized tensors, clips negative effects, and has noise/heatmap limitations documented in methodology. M0 adds locked tooling, typed application contracts, bounded image/request validation and serialized worker-thread inference (see [validation](m0-validation.md)); M1 performs the engine refactor and scientific corrections.
 
 ## Target system
 

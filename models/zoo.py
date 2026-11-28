@@ -1,5 +1,9 @@
-from torchvision import models
+from collections.abc import Callable
 
+from PIL import Image
+from torch import Tensor, nn
+from torchvision import models
+from torchvision.models import WeightsEnum
 
 _SUPPORTED_MODELS = {
     "resnet18": (models.resnet18, models.ResNet18_Weights.DEFAULT),
@@ -10,11 +14,13 @@ _SUPPORTED_MODELS = {
 }
 
 
-def list_models():
+def list_models() -> list[str]:
     return sorted(_SUPPORTED_MODELS.keys())
 
 
-def load_model(name="resnet18", pretrained=True, device="cpu"):
+def load_model(
+    name: str = "resnet18", pretrained: bool = True, device: str = "cpu"
+) -> tuple[nn.Module, WeightsEnum | None]:
     if name not in _SUPPORTED_MODELS:
         available = ", ".join(list_models())
         raise ValueError(f"Unsupported model '{name}'. Available: {available}")
@@ -26,9 +32,7 @@ def load_model(name="resnet18", pretrained=True, device="cpu"):
             model = constructor(weights=default_weights)
             weights_used = default_weights
         except Exception as exc:
-            raise RuntimeError(
-                f"Failed to load pretrained weights for '{name}'."
-            ) from exc
+            raise RuntimeError(f"Failed to load pretrained weights for '{name}'.") from exc
     else:
         model = constructor(weights=None)
         weights_used = None
@@ -38,7 +42,7 @@ def load_model(name="resnet18", pretrained=True, device="cpu"):
     return model, weights_used
 
 
-def get_preprocess(weights):
+def get_preprocess(weights: WeightsEnum | None) -> Callable[[Image.Image], Tensor]:
     if weights is not None:
         return weights.transforms()
 
@@ -46,7 +50,7 @@ def get_preprocess(weights):
     return models.ResNet18_Weights.DEFAULT.transforms()
 
 
-def get_categories(weights):
+def get_categories(weights: WeightsEnum | None) -> list[str] | None:
     if weights is None:
         return None
 

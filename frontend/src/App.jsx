@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 function App() {
   const [models, setModels] = useState([]);
@@ -20,7 +20,10 @@ function App() {
 
   useEffect(() => {
     fetch(`${API_BASE}/models`)
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load models.");
+        return response.json();
+      })
       .then((data) => {
         setModels(data.models || []);
         if (data.models?.length) {
@@ -28,7 +31,9 @@ function App() {
         }
       })
       .catch(() => {
-        setError("Could not load available models. Make sure the FastAPI backend is running.");
+        setError(
+          "Could not load available models. Make sure the FastAPI backend is running.",
+        );
       });
   }, []);
 
@@ -90,12 +95,14 @@ function App() {
     try {
       const response = await fetch(`${API_BASE}/analyze`, {
         method: "POST",
-        body: formData
+        body: formData,
       });
 
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.detail || "Analysis failed.");
+        throw new Error(
+          typeof data.detail === "string" ? data.detail : "Analysis failed.",
+        );
       }
 
       setResults(data);
@@ -112,9 +119,10 @@ function App() {
     <div className="page-shell">
       <header className="hero">
         <p className="eyebrow">XAI-Vision</p>
-        <h1>Inspect what a pretrained vision model actually relies on.</h1>
+        <h1>Inspect how image masking changes model predictions.</h1>
         <p className="hero-copy">
-          Upload an image, choose a backbone, and inspect how region masking changes confidence for the original prediction.
+          Upload an image, choose a backbone, and inspect how region masking
+          changes confidence for the original prediction.
         </p>
       </header>
 
@@ -127,13 +135,18 @@ function App() {
               <input
                 type="file"
                 accept=".png,.jpg,.jpeg"
-                onChange={(event) => setImageFile(event.target.files?.[0] ?? null)}
+                onChange={(event) =>
+                  setImageFile(event.target.files?.[0] ?? null)
+                }
               />
             </label>
 
             <label>
               Model
-              <select value={selectedModel} onChange={(event) => setSelectedModel(event.target.value)}>
+              <select
+                value={selectedModel}
+                onChange={(event) => setSelectedModel(event.target.value)}
+              >
                 {models.map((model) => (
                   <option key={model} value={model}>
                     {model}
@@ -168,7 +181,10 @@ function App() {
 
             <label>
               Fill Mode
-              <select value={fillMode} onChange={(event) => setFillMode(event.target.value)}>
+              <select
+                value={fillMode}
+                onChange={(event) => setFillMode(event.target.value)}
+              >
                 <option value="constant">constant</option>
                 <option value="mean">mean</option>
                 <option value="noise">noise</option>
@@ -183,7 +199,9 @@ function App() {
                 max="1"
                 step="0.05"
                 value={constantValue}
-                onChange={(event) => setConstantValue(Number(event.target.value))}
+                onChange={(event) =>
+                  setConstantValue(Number(event.target.value))
+                }
               />
               <span>{constantValue.toFixed(2)}</span>
             </label>
@@ -209,7 +227,11 @@ function App() {
 
         <section className="panel preview">
           <h2>Input</h2>
-          {previewUrl ? <img src={previewUrl} alt="Uploaded preview" /> : <p>No image selected yet.</p>}
+          {previewUrl ? (
+            <img src={previewUrl} alt="Uploaded preview" />
+          ) : (
+            <p>No image selected yet.</p>
+          )}
         </section>
 
         <section className="panel results">
@@ -217,15 +239,43 @@ function App() {
             <h2>Results</h2>
             {results ? (
               <div className="toggle-row">
-                <button type="button" className={viewMode === "heatmap" ? "toggle active" : "toggle"} onClick={() => setViewMode("heatmap")}>Heatmap</button>
-                <button type="button" className={viewMode === "boxes" ? "toggle active" : "toggle"} onClick={() => setViewMode("boxes")}>Boxes</button>
-                <button type="button" className={viewMode === "original" ? "toggle active" : "toggle"} onClick={() => setViewMode("original")}>Original</button>
+                <button
+                  type="button"
+                  className={
+                    viewMode === "heatmap" ? "toggle active" : "toggle"
+                  }
+                  onClick={() => setViewMode("heatmap")}
+                >
+                  Heatmap
+                </button>
+                <button
+                  type="button"
+                  className={viewMode === "boxes" ? "toggle active" : "toggle"}
+                  onClick={() => setViewMode("boxes")}
+                >
+                  Boxes
+                </button>
+                <button
+                  type="button"
+                  className={
+                    viewMode === "original" ? "toggle active" : "toggle"
+                  }
+                  onClick={() => setViewMode("original")}
+                >
+                  Original
+                </button>
               </div>
             ) : null}
           </div>
 
-          {error ? <p className="error">{error}</p> : null}
-          {!results ? <p>Run the analysis to see prediction and region importance.</p> : null}
+          {error ? (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          {!results ? (
+            <p>Run the analysis to see prediction and region importance.</p>
+          ) : null}
           {results ? (
             <>
               <div className="metrics metrics-four">
@@ -239,7 +289,11 @@ function App() {
                 </div>
                 <div>
                   <span className="metric-label">Top Drop</span>
-                  <strong>{results.top_regions.length ? results.top_regions[0].importance.toFixed(4) : "n/a"}</strong>
+                  <strong>
+                    {results.top_regions.length
+                      ? results.top_regions[0].importance.toFixed(4)
+                      : "n/a"}
+                  </strong>
                 </div>
                 <div>
                   <span className="metric-label">Mask Count</span>
@@ -249,35 +303,75 @@ function App() {
 
               <div className="image-grid">
                 <figure>
-                  <img src={`data:image/png;base64,${results.analysis_image}`} alt="Analyzed input" />
+                  <img
+                    src={`data:image/png;base64,${results.analysis_image}`}
+                    alt="Analyzed input"
+                  />
                   <figcaption>Analyzed View</figcaption>
                 </figure>
                 <figure>
-                  <img src={`data:image/png;base64,${resultImage}`} alt="Importance output" />
-                  <figcaption>{viewMode === "heatmap" ? "Heatmap Overlay" : viewMode === "boxes" ? "Box Overlay" : "Original View"}</figcaption>
+                  <img
+                    src={`data:image/png;base64,${resultImage}`}
+                    alt="Importance output"
+                  />
+                  <figcaption>
+                    {viewMode === "heatmap"
+                      ? "Heatmap Overlay"
+                      : viewMode === "boxes"
+                        ? "Box Overlay"
+                        : "Original View"}
+                  </figcaption>
                 </figure>
               </div>
 
               <div className="regions-toolbar">
                 <p className="explain-copy">
-                  Importance is the drop in confidence for the original predicted class after masking that region.
+                  Importance is the drop in confidence for the original
+                  predicted class after masking that region.
                 </p>
                 <div className="toggle-row">
-                  <button type="button" className={regionFilter === "top" ? "toggle active" : "toggle"} onClick={() => setRegionFilter("top")}>Top only</button>
-                  <button type="button" className={regionFilter === "all" ? "toggle active" : "toggle"} onClick={() => setRegionFilter("all")}>All regions</button>
+                  <button
+                    type="button"
+                    className={
+                      regionFilter === "top" ? "toggle active" : "toggle"
+                    }
+                    onClick={() => setRegionFilter("top")}
+                  >
+                    Top only
+                  </button>
+                  <button
+                    type="button"
+                    className={
+                      regionFilter === "all" ? "toggle active" : "toggle"
+                    }
+                    onClick={() => setRegionFilter("all")}
+                  >
+                    All regions
+                  </button>
                 </div>
               </div>
 
               <div className="region-list">
                 {visibleRegions.map((region) => (
-                  <article key={`${region.rank}-${region.label}`} className="region-item region-item-rich">
+                  <article
+                    key={`${region.rank}-${region.label}`}
+                    className="region-item region-item-rich"
+                  >
                     <div>
-                      <strong>#{region.rank} {region.label}</strong>
-                      <span>{region.mask_type} | bbox=(y:{region.bbox.y1}-{region.bbox.y2}, x:{region.bbox.x1}-{region.bbox.x2})</span>
+                      <strong>
+                        #{region.rank} {region.label}
+                      </strong>
+                      <span>
+                        {region.mask_type} | bbox=(y:{region.bbox.y1}-
+                        {region.bbox.y2}, x:{region.bbox.x1}-{region.bbox.x2})
+                      </span>
                     </div>
                     <div className="region-stats">
                       <strong>{region.importance.toFixed(4)}</strong>
-                      <span>{region.original_confidence.toFixed(4)} {"->"} {region.masked_confidence.toFixed(4)}</span>
+                      <span>
+                        {region.original_confidence.toFixed(4)} {"->"}{" "}
+                        {region.masked_confidence.toFixed(4)}
+                      </span>
                     </div>
                   </article>
                 ))}
@@ -291,5 +385,3 @@ function App() {
 }
 
 export default App;
-
-
