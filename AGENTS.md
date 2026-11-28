@@ -4,7 +4,7 @@
 
 XAI-Vision is an independent, local-first framework for reproducible visual-evidence testing and model reliability diagnostics. It does not claim to expose internal reasoning.
 
-Explicit user instructions authorize work; a roadmap entry or agent-written progress note does not. Never begin an unauthorized milestone. The sibling `../VLMEvalKit` repository is strictly read-only: never modify, install into, commit to, or push to it.
+The current user prompt determines operation authorization and overrides conflicting repository workflow defaults. A roadmap entry or agent-written progress note does not grant permission. Authorization applies to the requested scope, not future milestones or unconditional future merges. Never begin an unauthorized milestone. The sibling `../VLMEvalKit` repository is strictly read-only: never modify, install into, commit to, or push to it.
 
 ## Start and recover context
 
@@ -26,11 +26,13 @@ Before interrupting, investigate alternatives and complete independent work. Exp
 
 ## GitHub Flow
 
-- Never push directly to `main`, open or merge PRs without separate authorization, force-push, or rewrite shared history without explicit authorization.
+- Use feature branches and PRs; respect protected `main`. Determine permission to open, review, merge, publish, or perform other GitHub operations from the current user prompt. Do not treat these guidelines as either a permanent prohibition or blanket authorization. If the current prompt authorizes opening or merging, perform it without asking again.
+- Never bypass branch protection, required checks/reviews, or security controls. Do not force-push or rewrite shared history without explicit authorization.
+- Use the existing Git identity and authenticated GitHub account. Do not add AI identities as co-authors, assignees, or reviewers or change identity configuration.
 - Never discard, overwrite, or commit unrelated user changes.
 - Start independent work from the latest appropriate base. Prefer one cohesive descriptive branch/PR per milestone.
 - Use focused Conventional Commits. Review the final diff, run applicable checks, push the authorized branch to the verified XAI-Vision remote, and verify its remote commit.
-- Provide a URL-encoded prefilled PR link with correct base/head/title/description. A prefilled link is not an opened PR; the user opens, reviews, and merges it.
+- If PR creation is not authorized, provide a URL-encoded prefilled PR link. If authorized, open or resume the actual PR and report its URL. If merge is authorized, verify all required checks on the latest head and applicable review/merge requirements, merge through GitHub without bypass, verify the merge, and fast-forward local `main`. Never substitute a prefilled link for an authorized actual PR.
 - For unmerged dependencies, use safe documented stacking; identify base, dependencies, and merge order. Do not silently bypass prerequisites.
 - If pushing is blocked, finish local work and commits, report delivery blocked, and provide exact remaining commands.
 
@@ -66,7 +68,7 @@ No direct VLMEvalKit runtime dependency without a justified and approved archite
 
 Use the separate implementation, validation, delivery, and merge states in [ROADMAP.md](ROADMAP.md). Update its concise active handoff at meaningful checkpoints and before stopping; do not maintain a transcript or rely on chat alone.
 
-A task requires implemented behavior, appropriate verification, and accurate documentation. Milestone completion additionally requires all mandatory acceptance criteria, applicable lint/format/type/test/build/integration checks, security/compatibility review, documentation, committed/pushed changes, verified remote state, and a prefilled PR link. Required pending/failed CI or live validation prevents full milestone completion. User merge is a separate state and is not performed by the agent.
+A task requires implemented behavior, appropriate verification, and accurate documentation. Milestone completion additionally requires all mandatory acceptance criteria, applicable lint/format/type/test/build/integration checks, security/compatibility review, documentation, committed/pushed changes, verified remote state, and PR delivery appropriate to the current authorization (prefilled link or actual PR). Required pending/failed CI or live validation prevents full milestone completion. Merge is tracked separately; when explicitly requested, completion also requires verified protected merge and local synchronization, or a clearly reported blocker.
 
 Distinguish implementation, unit tests, integration tests, mock-provider validation, live-provider validation, and empirical validation. Routine tests require no paid calls, credentials, GPUs, or pretrained downloads. Required live tests cannot be waived by substituting mocks. If blocked, finish independent work and report implementation complete with validation blocked.
 
@@ -74,4 +76,4 @@ Inspect and resolve CI failures; investigate discrepancies between docs and code
 
 ## Completion report
 
-Report completed work and acceptance status; significant decisions; branches/bases and commits; actual checks/results; verified CI or pending/unavailable status; prefilled PR links; dependencies/merge order; limitations, blockers, and incomplete requirements; and recommended next milestone. Never claim a push, CI success, live validation, or opened PR without verification.
+Report completed work and acceptance status; significant decisions; branches/bases and commits; actual checks/results; verified CI or pending/unavailable status; actual or prefilled PR links as authorized; verified merge/synchronization status when requested; dependencies/merge order; limitations, blockers, and incomplete requirements; and recommended next milestone. Never claim a push, CI success, live validation, or opened PR without verification.

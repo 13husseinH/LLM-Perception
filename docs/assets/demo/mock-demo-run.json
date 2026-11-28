@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "run_id": "650be733-ebca-41ca-b76b-28f928811b34",
+  "status": "completed",
+  "config": {
+    "schema_version": "1.0",
+    "model": {
+      "schema_version": "1.0",
+      "id": "mock-left-red",
+      "device": "cpu",
+      "dtype": "float32"
+    },
+    "perturbation": {
+      "schema_version": "1.0",
+      "grid_size": 3,
+      "fill": "constant",
+      "constant": 0.0,
+      "noise_std": 0.15,
+      "seed": 42
+    },
+    "dataset": "../data/demo/manifest.json",
+    "output": "../results/mock-demo"
+  },
+  "dataset_sha256": "b7a25510c421f0e22c69ba852f273cce64a3d7d58ed7c60a5dd016a57527db6b",
+  "code": {
+    "source_sha256": "cbb8a0ff82cddc293b2ec1e353deaada7832cf280dbcce0d61ee5780ce4f20f8",
+    "commit": "4920d3363a6235537aeb9bb43cddefbf9640759a",
+    "dirty": false
+  },
+  "environment": {
+    "xai-vision": "0.2.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "pydantic": "2.14.4",
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.1+cpu",
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "started_at": "2026-11-28T03:08:03.365371+00:00",
+  "finished_at": "2026-11-28T03:08:03.913759+00:00",
+  "samples": [
+    "shapes"
+  ],
+  "error": null
+}

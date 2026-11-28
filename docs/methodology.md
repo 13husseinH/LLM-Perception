@@ -44,7 +44,9 @@ Record coordinate system, canonical image, geometric transforms, half-open box `
 
 Ordinary interventions occur in pixel space before normalization. Normalized tensor zero is not black: for ImageNet normalization it corresponds to RGB means (0.485, 0.456, 0.406). Explicit legacy model-view conditions remain separately identified. Do not clamp normalized noise as though it were raw [0,1] pixels.
 
-Current code limitations pending M1: normalized-domain noise clipping, positive-only scores, overlapping region heatmap aggregation/autocontrast, inconsistent slice/drawing endpoints, and absent explicit noise seeds. M0 documents and characterizes them; it must not treat them as scientific correctness expectations.
+M1 corrects those legacy defects: interventions use float32 RGB [0,1] model-view pixels before normalization, seeded PCG64 noise around the global view-channel mean, signed fixed-target deltas, half-open boxes and an unsmoothed coverage-mean display on a fixed [-1,1] scale. The HTTP `importance` field alone retains explicitly labeled legacy positive-drop semantics; use `signed_delta`. [M1 experiments](m1-experiments.md) specifies preprocessing, seeds, file formats and migration.
+
+The displayed heatmap is H(p) = sum(delta_R for tested regions R containing p) / count(R containing p), zero when uncovered. Alpha is 0.85 * abs(H); positive is red, negative blue. A visible legend uses probability units. Regions of different sizes overlap: this is a summary of region interventions, not unique per-pixel attribution or an independently validated explanation.
 
 Do not infer unique pixel attribution by summing overlapping region scores. Coverage-aware displays summarize tested regions; disclose smoothing and absolute scale and preserve negative effects.
 

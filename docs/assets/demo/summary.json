@@ -1,0 +1,16 @@
+{
+  "mock-demo": {
+    "class": "other",
+    "probability": 0.5771304339822307,
+    "min_delta": -0.133229713322211,
+    "max_delta": 0.0,
+    "regions": 18
+  },
+  "classifier-demo": {
+    "class": "nematode",
+    "probability": 0.11428050211975216,
+    "min_delta": -0.16476990409642617,
+    "max_delta": 0.10981025952394573,
+    "regions": 18
+  }
+}
