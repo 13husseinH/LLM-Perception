@@ -18,7 +18,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | Milestone | Implementation | Validation | Delivery | Merge | Branch / dependency |
 | --- | --- | --- | --- | --- | --- |
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
-| M1 | complete | complete | remote_verified | [Live PR #8 state](https://github.com/13husseinH/XAI-Vision/pull/8) | feat/m1-evaluation-core; M0 |
+| M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
@@ -30,13 +30,11 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: finalize existing M1, update operation-authorization guidelines, open the actual PR, verify latest-head CI, merge respecting protection, and synchronize local main. Use existing identity; no AI co-authors/assignees/reviewers. M2 is not authorized.
-- Base: `origin/main` at `a794f35` (M0 merged via PR #2). Branch: `feat/m1-evaluation-core`; no unmerged prerequisite.
-- Implementation: all M1 tasks implemented, including shared engine/CLI, scientific corrections, artifacts and README identity/actual demonstration. See [M1 guide](docs/m1-experiments.md).
-- Validation: local tests, hooks, installed-wheel CLI and both real classifiers passed. All four CI jobs passed on `78500bf` in [run 46101522582](https://github.com/13husseinH/XAI-Vision/actions/runs/46101522582). See [M1 evidence](docs/m1-validation.md). Later documentation commits have separate CI status; verify the exact branch head before merge.
-- Delivery: completed implementation and prompt-scoped authorization guidelines are pushed. Actual [PR #8](https://github.com/13husseinH/XAI-Vision/pull/8) was opened as `13husseinH`; its live state is authoritative for merge completion. Do not redo implementation or README work.
-- Recovery: inspect PR #8 and latest-head CI. If still open, finish only the currently authorized finalization; if merged, verify local main is synchronized. No standing authorization for later PR merges or M2.
-- Protection inspection: GitHub returned a private-repository plan restriction for protection/rules APIs. No settings were changed or bypass requested; require all CI jobs and use the normal PR merge path.
+- Authorized work: dependency maintenance of Dependabot PRs #3-#7, including validated replacement updates, configuration grouping, actual PR delivery/merge and local main synchronization. M2 is not authorized.
+- Base: merged M1 `5b5fb40`; branch `chore/dependency-maintenance`. M1 implementation/README are complete and unchanged.
+- Decisions: adopt verified Action updates and matching React/React DOM 19.3.1 in one atomic replacement PR; close isolated originals as superseded after merge. [Review and validation](docs/dependency-maintenance.md).
+- Validation: local frontend checks, strict peer install and audit passed. Final hooks and latest-head full CI are required before normal merge; do not bypass checks or change repository settings.
+- Recovery: inspect the maintenance PR and live CI/merge state; finish authorized delivery if still open, or synchronize main if merged. Do not begin M2.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
