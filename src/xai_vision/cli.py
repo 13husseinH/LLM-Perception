@@ -57,6 +57,7 @@ def main() -> None:
     try:
         if args.command == "multimodal":
             from xai_vision.generative_adapters import (
+                API_KEY_VARIABLES,
                 ChatCompletionsAdapter,
                 GenerativeAdapter,
                 MockGenerative,
@@ -78,11 +79,7 @@ def main() -> None:
             else:
                 if not config.policy.allow_external:
                     raise ValueError("Set allow_external to authorize external transmission")
-                key_name = {
-                    "groq": "GROQ_API_KEY",
-                    "gemini": "GEMINI_API_KEY",
-                    "openai": "OPENAI_API_KEY",
-                }[config.model.provider]
+                key_name = API_KEY_VARIABLES[config.model.provider]
                 adapter = ChatCompletionsAdapter(config.model, os.environ.get(key_name, ""))
             output = run_multimodal(config, adapter, args.output or Path(config.output))
             print(output)

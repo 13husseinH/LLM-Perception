@@ -13,6 +13,8 @@ uv sync --locked --group dev --extra classifiers --extra multimodal
 uv run --locked pre-commit install
 ```
 
+Check `uv --version` before setup. If a standalone installation is outdated, use `uv self update 0.13.10`; for a package-manager installation, update through that manager. Check `Get-Command uv -All` on PowerShell or `command -v uv` on POSIX if a different executable shadows the intended version. Keep the project version requirement intact.
+
 uv can obtain compatible CPython if absent. Activation is unnecessary: `uv run` selects the project environment. Initial hook setup needs network access and builds the pinned upstream Gitleaks Go hook; pre-commit manages its language environment. No commercial scanner service is required.
 
 From `frontend/`:
@@ -40,6 +42,8 @@ npm run dev
 Open http://localhost:5173. Both classifiers run locally; first use downloads official weights. No uploaded image goes to an external model provider. See [SECURITY.md](SECURITY.md) for upload limits and local-only deployment assumptions. Keep one server worker; contention returns 503. Restart after code changes, or use `--reload` for development only.
 
 Optional frontend configuration: copy `frontend/.env.example` to `.env.local` in that directory. `VITE_API_BASE_URL` is public browser configuration, never a place for secrets. Default CORS permits localhost/127.0.0.1 port 5173 only.
+
+Provider credentials are optional and use standard environment names. See [credential setup and optional uv dotenv loading](docs/m2-experiments.md#external-providers). Never put provider secrets in frontend configuration.
 
 ## Quality checks (implemented)
 
