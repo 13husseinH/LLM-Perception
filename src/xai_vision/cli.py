@@ -2,6 +2,8 @@
 
 import argparse
 import hashlib
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -43,9 +45,53 @@ def main() -> None:
     execution.add_argument("--config", required=True, type=Path)
     creation = sub.add_parser("generate", help="Generate the small CC0 engine fixture")
     creation.add_argument("--output", required=True, type=Path)
+    multimodal = sub.add_parser(
+        "multimodal", help="Run synthetic multimodal evidence (mock by default)"
+    )
+    multimodal.add_argument("--config", type=Path)
+    multimodal.add_argument("--output", type=Path)
+    multimodal.add_argument("--dry-run", action="store_true")
+    offline = sub.add_parser("multimodal-report", help="Recompute M2 metrics without inference")
+    offline.add_argument("--run", required=True, type=Path)
     args = parser.parse_args()
     try:
-        if args.command == "generate":
+        if args.command == "multimodal":
+            from xai_vision.generative_adapters import (
+                ChatCompletionsAdapter,
+                GenerativeAdapter,
+                MockGenerative,
+            )
+            from xai_vision.generative_contracts import MultimodalConfig
+            from xai_vision.multimodal import estimate, run_multimodal
+
+            config = (
+                MultimodalConfig.model_validate_json(args.config.read_bytes())
+                if args.config
+                else MultimodalConfig()
+            )
+            if args.dry_run:
+                print(json.dumps(estimate(config), indent=2))
+                return
+            adapter: GenerativeAdapter
+            if config.model.provider == "mock":
+                adapter = MockGenerative(config.model)
+            else:
+                if not config.policy.allow_external:
+                    raise ValueError("Set allow_external to authorize external transmission")
+                key_name = "GROQ_API_KEY" if config.model.provider == "groq" else "OPENAI_API_KEY"
+                adapter = ChatCompletionsAdapter(config.model, os.environ.get(key_name, ""))
+            output = run_multimodal(config, adapter, args.output or Path(config.output))
+            print(output)
+            if json.loads((output / "run.json").read_bytes())["status"] != "completed":
+                raise RuntimeError(
+                    "Experiment completed with operational failures; inspect run artifacts"
+                )
+        elif args.command == "multimodal-report":
+            from xai_vision.multimodal import recompute
+
+            recompute(args.run)
+            print(args.run / "report.html")
+        elif args.command == "generate":
             generate(args.output)
             print(args.output)
         else:

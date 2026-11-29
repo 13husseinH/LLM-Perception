@@ -11,11 +11,18 @@ def offline_tests(monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("Network and pretrained downloads are forbidden in tests")
 
-    monkeypatch.setattr(socket, "create_connection", forbidden)
+    original_create = socket.create_connection
+
+    def local_create(address, *args, **kwargs):
+        if isinstance(address, tuple) and address[0] in {"127.0.0.1", "::1"}:
+            return original_create(address, *args, **kwargs)
+        return forbidden()
+
+    monkeypatch.setattr(socket, "create_connection", local_create)
     original_connect = socket.socket.connect
 
     def local_connect(sock, address):
-        # Windows asyncio implements socketpair with a loopback connection.
+        # Windows socketpair and M2's actual HTTP fixture use literal loopback only.
         if isinstance(address, tuple) and address[0] in {"127.0.0.1", "::1"}:
             return original_connect(sock, address)
         return forbidden()

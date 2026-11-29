@@ -1,0 +1,15 @@
+{
+  "model": {"provider": "groq", "model": "qwen/qwen3.8-27b"},
+  "policy": {
+    "allow_external": false,
+    "free_tier_confirmed": false,
+    "max_spend_usd": 0,
+    "max_attempts": 2,
+    "max_requests": 85,
+    "interval_seconds": 20,
+    "deadline_seconds": 3600
+  },
+  "selection": "pilot",
+  "repeat_count": 2,
+  "output": "results/m2-groq"
+}

@@ -19,7 +19,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | --- | --- | --- | --- | --- | --- |
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
-| M2 | not_started | not_started | not_started | not_opened | feat/m2-multimodal-evidence; M1 |
+| M2 | in_progress | in_progress | not_started | not_opened | feat/m2-multimodal-evidence; merged M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
@@ -30,11 +30,11 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: dependency maintenance of Dependabot PRs #3-#7, including validated replacement updates, configuration grouping, actual PR delivery/merge and local main synchronization. M2 is not authorized.
-- Base: merged M1 `5b5fb40`; branch `chore/dependency-maintenance`. M1 implementation/README are complete and unchanged.
-- Decisions: adopt verified Action updates and matching React/React DOM 19.3.1 in one atomic replacement PR; close isolated originals as superseded after merge. [Review and validation](docs/dependency-maintenance.md).
-- Validation: local frontend checks, strict peer install and audit passed. Final hooks and latest-head full CI are required before normal merge; do not bypass checks or change repository settings.
-- Recovery: inspect the maintenance PR and live CI/merge state; finish authorized delivery if still open, or synchronize main if merged. Do not begin M2.
+- Authorized work: complete M2, including free-tier Groq/Gemini synthetic experiments, actual PR, validated merge and local main synchronization. No paid usage or M3 work.
+- Base: fetched `main` / `origin/main` at `b1730aa`; branch `feat/m2-multimodal-evidence`; clean initial tree and configured noreply identity verified. Repository remains private.
+- Decisions: official OpenAI SDK plus an explicitly tested Groq-compatible profile; sequential execution; 24 scenes and a balanced 12-scene live subset with fresh repeats. See [M2 design](docs/decisions/0006-multimodal-pilot.md).
+- Validation: initial 35 M2 tests and mypy passed; full checks and live Groq pilot in progress. Raw pilot artifacts stay in ignored `results/m2-groq`.
+- Recovery: inspect pilot artifacts and validation state, finish remaining robustness review/documentation, run checks, commit/push/open PR, verify CI before merge. Do not begin M3.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
