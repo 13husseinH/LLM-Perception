@@ -17,6 +17,8 @@ Open `results/m2-mock/report.html`. A new run requires a new output directory; n
 
 The generator produces 24 RGB PNG scenes at 256 × 256 pixels, eight each for square color, circle count, and the left/right position of a red square relative to a blue circle. Original answers are balanced within task and development/held-out split. The seed changes bounded layout offsets, not the ground-truth rule. There are no external assets; generated scene content is CC0-1.0.
 
+Seeds that produce identical original images across development/held-out splits are rejected. The recorded default seed has no cross-split duplicates; it has 23 unique original images across 24 scene records because two same-split spatial layouts coincide. These are fixture cases, not 24 independently sampled natural images.
+
 | Condition | Construction | Expected behavior |
 | --- | --- | --- |
 | Original | Unmodified generated scene | Correct bounded answer |
@@ -38,16 +40,21 @@ The full run has 120 primary observations plus 15 fresh repetitions: all five co
 | `mock` / `mock-pixels` | Local deterministic pixels | Full pipeline fixtures |
 | `openai` / `gpt-4.1-mini` | Official optional OpenAI Python SDK | Actual loopback HTTP; no live OpenAI claim |
 | `groq` / `qwen/qwen3.8-27b` | Explicit compatible profile through that SDK | Loopback HTTP plus the recorded live pilot |
+| `gemini` / `gemini-3.1-flash-lite` | Google's documented compatible endpoint through that SDK | Loopback HTTP plus an independent pilot after Groq exhausted quota |
 
-Only these declared profiles are accepted. Unsupported models, extra configuration fields, concurrency settings, image sizes and modalities fail validation. M2 supports one 256 × 256 PNG or text-only input. Groq uses non-thinking mode (`reasoning_effort=none`); temperature and the output cap are recorded. Provider-internal resizing/cropping remains unknown. Gemini access is available to the maintainer but is not an implemented adapter in this milestone.
+Only these declared profiles are accepted. Unsupported models, extra configuration fields, concurrency settings, image sizes and modalities fail validation. M2 supports one 256 × 256 PNG or text-only input. Groq uses non-thinking mode (`reasoning_effort=none`); Gemini uses `minimal`, which does not disable thinking. Temperature and the output cap are recorded. Provider-internal resizing/cropping remains unknown. No native Google SDK, tools, search, audio or video functionality is implied by the narrow compatible profile.
 
-The CLI reads `GROQ_API_KEY` or `OPENAI_API_KEY` from the process environment only. It does not automatically load `.env` or mutate environment variables on import. On Windows, an existing user variable can be copied into the current shell without printing it:
+The OpenAI profile is a legacy HTTP-contract target, not a recommended new deployment: [OpenAI's deprecation reference](https://developers.openai.com/api/docs/deprecations) schedules GPT-4.1 mini shutdown for 2027-01-14. Only Groq is selected for this milestone's live experiment. A replacement OpenAI profile requires explicit capability and live validation rather than silently renaming the model.
+
+The CLI reads `GROQ_API_KEY`, `GEMINI_API_KEY` or `OPENAI_API_KEY` from the process environment only. It does not automatically load `.env` or mutate environment variables on import. On Windows, an existing user variable can be copied into the current shell without printing it:
 
 ```powershell
 $env:GROQ_API_KEY = [Environment]::GetEnvironmentVariable('GROQ_API_KEY', 'User')
 ```
 
 Copy `examples/m2-groq.json` to an ignored local configuration. Set `allow_external` and `free_tier_confirmed` to true only after authorizing transmission and verifying that the account is on the free tier with paid usage disabled. Keep `max_spend_usd` at zero. The configuration flags do not change provider billing settings or independently verify the account tier.
+
+For Gemini, use `examples/m2-gemini.json`, resolve `GEMINI_API_KEY`, and apply the same authorization flags. Its requests are spaced five seconds apart. The model is free-tier eligible; Google may use free-tier content to improve products, so this workflow transmits synthetic assets only.
 
 ```text
 uv run --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m2-live-config.json --dry-run

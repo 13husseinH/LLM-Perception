@@ -73,7 +73,11 @@ uv run --locked python -m xai_vision.cli multimodal --output results/m2-mock
 
 Open `results/m2-mock/report.html` to inspect original, relevant-removal, equal-area irrelevant, image-free and counterfactual conditions. The default is a transparent pixel-reading fixture: **no external calls, credentials or model downloads**. Primary results and fresh repeats are reported separately, with explicit denominators and operational coverage.
 
-Optional OpenAI and Groq profiles require the `multimodal` extra and explicit external-transmission/budget settings. [Provider setup and limits](docs/m2-experiments.md#external-providers) · [Actual validation evidence](docs/m2-validation.md). Mock correctness establishes pipeline behavior; it is not a model-quality claim.
+Optional OpenAI, Groq and Gemini profiles require the `multimodal` extra and explicit external-transmission/budget settings. [Provider setup and limits](docs/m2-experiments.md#external-providers) · [Actual validation evidence](docs/m2-validation.md). Mock correctness establishes pipeline behavior; it is not a model-quality claim.
+
+![Recorded Gemini pilot: controlled inputs and the unsupported image-free answer](docs/assets/m2/gemini/conditions.png)
+
+In the recorded Gemini pilot, all **36 answerable primary cases were correct**, yet the model answered without evidence in **12 of 24 unanswerable cases**—all image-free inputs. All 60 primary requests returned responses. The repeated subset had one timeout, retained alongside a separate successful follow-up; Groq's independent run had eight quota failures. [Inspect outcomes, denominators and limitations](docs/m2-validation.md). These tiny synthetic experiments do not establish real-world reliability or a model ranking.
 
 ## Scope and contributing
 

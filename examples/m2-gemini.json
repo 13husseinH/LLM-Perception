@@ -1,0 +1,15 @@
+{
+  "model": {"provider": "gemini", "model": "gemini-3.1-flash-lite"},
+  "policy": {
+    "allow_external": false,
+    "free_tier_confirmed": false,
+    "max_spend_usd": 0,
+    "max_attempts": 2,
+    "max_requests": 85,
+    "interval_seconds": 5,
+    "deadline_seconds": 1800
+  },
+  "selection": "pilot",
+  "repeat_count": 2,
+  "output": "results/m2-gemini"
+}

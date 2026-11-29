@@ -16,7 +16,7 @@ class GenerationSettings(Record):
 
 
 class GenerativeModel(Record):
-    provider: Literal["mock", "openai", "groq"] = "mock"
+    provider: Literal["mock", "openai", "groq", "gemini"] = "mock"
     model: str = Field(default="mock-pixels", min_length=1, max_length=150)
     settings: GenerationSettings = Field(default_factory=GenerationSettings)
 
@@ -25,6 +25,7 @@ class GenerativeModel(Record):
         supported = {
             "mock": {"mock-pixels", "mock-abstain", "mock-constant"},
             "groq": {"qwen/qwen3.8-27b"},
+            "gemini": {"gemini-3.1-flash-lite"},
             "openai": {"gpt-4.1-mini"},
         }
         if self.model not in supported[self.provider]:
@@ -62,8 +63,8 @@ class MultimodalConfig(Record):
         p = self.policy
         if self.model.provider != "mock" and p.allow_external:
             if p.free_tier_confirmed:
-                if self.model.provider != "groq" or p.max_spend_usd != 0:
-                    raise ValueError("Free-tier profile requires Groq and zero paid budget")
+                if self.model.provider not in {"groq", "gemini"} or p.max_spend_usd != 0:
+                    raise ValueError("Free-tier profile requires Groq/Gemini and zero paid budget")
             elif not (p.max_spend_usd and p.cost_bound_per_attempt_usd and p.pricing_provenance):
                 raise ValueError("Paid calls require a budget, per-attempt bound and provenance")
         return self
@@ -140,6 +141,7 @@ class Attempt(Record):
     latency_seconds: float = Field(ge=0)
     failure: RequestFailure | None = None
     reserved_usd: float = Field(default=0, ge=0)
+    retry_after_seconds: float | None = Field(default=None, ge=0)
 
 
 class GenerativeObservation(Record):

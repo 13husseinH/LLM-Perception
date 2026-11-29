@@ -78,7 +78,11 @@ def main() -> None:
             else:
                 if not config.policy.allow_external:
                     raise ValueError("Set allow_external to authorize external transmission")
-                key_name = "GROQ_API_KEY" if config.model.provider == "groq" else "OPENAI_API_KEY"
+                key_name = {
+                    "groq": "GROQ_API_KEY",
+                    "gemini": "GEMINI_API_KEY",
+                    "openai": "OPENAI_API_KEY",
+                }[config.model.provider]
                 adapter = ChatCompletionsAdapter(config.model, os.environ.get(key_name, ""))
             output = run_multimodal(config, adapter, args.output or Path(config.output))
             print(output)

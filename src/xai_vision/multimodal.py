@@ -158,6 +158,9 @@ class Executor:
                     latency_seconds=max(0, self.clock() - before),
                     failure=failure,
                     reserved_usd=reservation,
+                    retry_after_seconds=retry_delay
+                    if failure and math.isfinite(retry_delay)
+                    else None,
                 )
             )
             self.next_call = self.clock() + p.interval_seconds

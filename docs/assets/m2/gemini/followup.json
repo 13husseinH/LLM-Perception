@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "run_id": "0078dd1e-0927-4ee8-b7ee-6b06387044a8",
+  "kind": "operational_failure_followup",
+  "source_run_id": "6b8e9881-c190-4b96-8c03-7e23e67bd3ba",
+  "started_at": "2026-11-29T04:03:01.246272+00:00",
+  "code": {
+    "source_sha256": "e0fe9a042d748db0cbcf6231f6bfafae57a4c9604861031a6f5f1ad579ae0206",
+    "commit": "9469adad4f997beb1f05d6df7a3750d580c9566b",
+    "dirty": true
+  },
+  "config": {
+    "schema_version": "1.0",
+    "model": {
+      "schema_version": "1.0",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "settings": {
+        "schema_version": "1.0",
+        "temperature": 0.0,
+        "max_completion_tokens": 128
+      }
+    },
+    "policy": {
+      "schema_version": "1.0",
+      "allow_external": true,
+      "free_tier_confirmed": true,
+      "max_spend_usd": 0.0,
+      "cost_bound_per_attempt_usd": null,
+      "pricing_provenance": null,
+      "max_attempts": 1,
+      "max_requests": 1,
+      "timeout_seconds": 120.0,
+      "deadline_seconds": 1800.0,
+      "interval_seconds": 5.0,
+      "max_retry_delay_seconds": 60.0,
+      "concurrency": 1
+    },
+    "seed": 20261128,
+    "repeat_count": 2,
+    "selection": "pilot",
+    "output": "results/m2-gemini",
+    "protocol": "synthetic-evidence-1.0"
+  },
+  "observations": [
+    {
+      "schema_version": "1.0",
+      "id": "scene-00-irrelevant-r1",
+      "sample_id": "scene-00",
+      "condition": "irrelevant",
+      "replicate": 1,
+      "request_sha256": "71e707290456c73f3dd9fd6e17de09f780583aa5e23c8fa2496f9654dcf7fa42",
+      "attempts": [
+        {
+          "schema_version": "1.0",
+          "number": 1,
+          "started_at": "2026-11-29T04:03:01.340656+00:00",
+          "latency_seconds": 1.672000000020489,
+          "failure": null,
+          "reserved_usd": 0.0,
+          "retry_after_seconds": null
+        }
+      ],
+      "response": {
+        "schema_version": "1.0",
+        "kind": "generative",
+        "text": "red",
+        "finish_reason": "stop",
+        "refusal": false,
+        "returned_model": "gemini-3.1-flash-lite",
+        "usage": {
+          "prompt_tokens": 1154,
+          "completion_tokens": 1,
+          "total_tokens": 1155
+        },
+        "raw": {
+          "omitted": "Raw API envelope retained locally"
+        }
+      },
+      "normalized": {
+        "schema_version": "1.0",
+        "parser_version": "bounded-token-1.0",
+        "status": "answer",
+        "answer": "red"
+      },
+      "failure": null
+    }
+  ],
+  "selection": "All operational failures; no selection on scientific correctness",
+  "interpretation": "Fresh requests in a separate run. Original pilot counts unchanged.",
+  "finished_at": "2026-11-29T04:03:03.011483+00:00",
+  "source_sha256": "fc08be11e0588c6708b00a2e8d6d92a0470e9912a9dfb680bb0bc5f0a4ecb534"
+}

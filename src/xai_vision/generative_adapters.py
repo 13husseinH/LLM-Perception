@@ -12,7 +12,11 @@ from PIL import Image
 from xai_vision.generative_contracts import GenerativeModel, GenerativeResponse, RequestFailure
 from xai_vision.scenes import pixel_answer
 
-ENDPOINTS = {"openai": "https://api.openai.com/v1", "groq": "https://api.groq.com/openai/v1"}
+ENDPOINTS = {
+    "openai": "https://api.openai.com/v1",
+    "groq": "https://api.groq.com/openai/v1",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+}
 
 
 class ProviderError(Exception):
@@ -105,7 +109,7 @@ class ChatCompletionsAdapter:
             "capabilities": ["one_png", "text_only", "bounded_text"],
             "image_policy": "256x256 RGB PNG; provider internal transforms unknown",
             "settings": self.model.settings.model_dump(mode="json"),
-            "reasoning_effort": "none" if self.model.provider == "groq" else None,
+            "reasoning_effort": {"groq": "none", "gemini": "minimal"}.get(self.model.provider),
             "sdk_retries": 0,
         }
 
@@ -130,6 +134,8 @@ class ChatCompletionsAdapter:
         }
         if self.model.provider == "groq":
             payload["reasoning_effort"] = "none"
+        elif self.model.provider == "gemini":
+            payload["reasoning_effort"] = "minimal"
         try:
             with self.client.with_options(
                 timeout=timeout, max_retries=0

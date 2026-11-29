@@ -112,6 +112,16 @@ def generate_scenes(seed: int) -> tuple[list[SceneCondition], dict[str, bytes]]:
                         else 0,
                     )
                 )
+    development = {
+        c.image_sha256 for c in conditions if c.kind == "original" and c.split == "development"
+    }
+    held_out = {
+        c.image_sha256 for c in conditions if c.kind == "original" and c.split == "held_out"
+    }
+    if development & held_out:
+        raise ValueError(
+            "Seed produces duplicate original images across splits; choose another seed"
+        )
     return conditions, images
 
 

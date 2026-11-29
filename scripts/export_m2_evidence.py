@@ -21,8 +21,8 @@ from xai_vision.storage import atomic_write, json_bytes
 def export(source: Path, output: Path) -> None:
     metrics = recompute(source)
     manifest = json.loads((source / "run.json").read_bytes())
-    if manifest["status"] != "completed":
-        raise ValueError("Only completed runs can be exported as demonstration evidence")
+    if manifest["status"] not in {"completed", "completed_with_errors"}:
+        raise ValueError("Only finished runs can be exported; operational failures stay visible")
     conditions = [
         SceneCondition.model_validate(c)
         for c in json.loads((source / "dataset.json").read_bytes())["conditions"]

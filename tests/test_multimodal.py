@@ -86,7 +86,12 @@ def http_adapter(endpoint, provider="groq"):
     from openai import OpenAI
 
     spec = GenerativeModel(
-        provider=provider, model="qwen/qwen3.8-27b" if provider == "groq" else "gpt-4.1-mini"
+        provider=provider,
+        model={
+            "groq": "qwen/qwen3.8-27b",
+            "openai": "gpt-4.1-mini",
+            "gemini": "gemini-3.1-flash-lite",
+        }[provider],
     )
     client = OpenAI(
         api_key="fixture-only",
@@ -97,7 +102,7 @@ def http_adapter(endpoint, provider="groq"):
     return ChatCompletionsAdapter(spec, "fixture-only", client)
 
 
-@pytest.mark.parametrize("provider", ["openai", "groq"])
+@pytest.mark.parametrize("provider", ["openai", "groq", "gemini"])
 def test_real_http_image_and_text(endpoint, provider):
     endpoint["responses"] = [(200, raw_answer(), {}), (200, raw_answer("unknown"), {})]
     conditions, images = generate_scenes(1)
@@ -112,7 +117,9 @@ def test_real_http_image_and_text(endpoint, provider):
     url = image_payload["messages"][0]["content"][1]["image_url"]["url"]
     assert base64.b64decode(url.split(",")[1]) == images[conditions[0].image]
     assert image_payload["max_completion_tokens"] == 128
-    assert ("reasoning_effort" in image_payload) == (provider == "groq")
+    assert image_payload.get("reasoning_effort") == {"groq": "none", "gemini": "minimal"}.get(
+        provider
+    )
     assert "expected" not in json.dumps(image_payload)
 
 
@@ -213,6 +220,8 @@ def test_scenes_ground_truth_geometry_balance():
             assert not c.answerable
     assert estimate(MultimodalConfig())["observations"] == 135
     assert estimate(MultimodalConfig(selection="pilot"))["observations"] == 75
+    with pytest.raises(ValueError, match="across splits"):
+        generate_scenes(0)
 
 
 class FakeTime:

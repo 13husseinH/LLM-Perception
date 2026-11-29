@@ -19,7 +19,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | --- | --- | --- | --- | --- | --- |
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
-| M2 | in_progress | in_progress | not_started | not_opened | feat/m2-multimodal-evidence; merged M1 |
+| M2 | complete | pending (final CI) | remote_verified | open ([#11](https://github.com/13husseinH/XAI-Vision/pull/11)) | feat/m2-multimodal-evidence; merged M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
@@ -32,9 +32,9 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 - Authorized work: complete M2, including free-tier Groq/Gemini synthetic experiments, actual PR, validated merge and local main synchronization. No paid usage or M3 work.
 - Base: fetched `main` / `origin/main` at `b1730aa`; branch `feat/m2-multimodal-evidence`; clean initial tree and configured noreply identity verified. Repository remains private.
-- Decisions: official OpenAI SDK plus an explicitly tested Groq-compatible profile; sequential execution; 24 scenes and a balanced 12-scene live subset with fresh repeats. See [M2 design](docs/decisions/0006-multimodal-pilot.md).
-- Validation: initial 35 M2 tests and mypy passed; full checks and live Groq pilot in progress. Raw pilot artifacts stay in ignored `results/m2-groq`.
-- Recovery: inspect pilot artifacts and validation state, finish remaining robustness review/documentation, run checks, commit/push/open PR, verify CI before merge. Do not begin M3.
+- Decisions: official OpenAI SDK with explicit Groq/Gemini-compatible profiles; sequential execution; 24 scenes and a balanced 12-scene live subset with fresh repeats. Groq's daily quota blocked eight observations; retain its failures and run the same pilot independently on authorized free-tier Gemini. See [M2 design](docs/decisions/0006-multimodal-pilot.md).
+- Validation: 79 Python tests and 95.93% coverage, frontend checks, mypy, build/wheel, lock and hooks pass. Gemini returned all 60 primary observations and 14/15 repeats; its timed-out repeat succeeded in a separate follow-up, preserving original counts. Groq returned 67/75 with eight quota failures. [Evidence and limitations](docs/m2-validation.md). Final-head CI remains required.
+- Delivery/recovery: implementation `9469ada` is pushed/verified and its four CI jobs pass; PR #11 is open. Commit/push the final profile/evidence update, verify all final-head checks, then merge normally and synchronize main. Raw observations stay in ignored results directories; only reviewed projections are committed. Do not begin M3.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
@@ -97,16 +97,16 @@ Tasks:
 
 **Objective/scope:** end-to-end controlled multimodal experiment. Dependency: M1. Components: generative contracts, mock/OpenAI/compatible adapters, task protocols, generated scenes, initial metrics/reporting and request policy.
 
-- [ ] Implement raw generative/normalized outcome contracts, explicit abstention, refusal/truncation/invalid/failure distinctions.
-- [ ] Add deterministic mock, official OpenAI and explicit compatible-endpoint adapters with capability validation.
-- [ ] Add versioned bounded-answer prompts and original/relevant/matched-irrelevant/image-free/simple-counterfactual conditions.
-- [ ] Generate approximately 24 balanced scenes for color/count/spatial tasks with exact annotations and held-out cases.
-- [ ] Add basic accuracy, consistency, abstention, unsupported-answer, invalid-output and operational-coverage metrics.
-- [ ] Preserve raw responses, effective settings, replicate/attempt identities, usage and safe metadata.
-- [ ] Implement dry-run request counts, approved-spend limits, bounded coordinated retries/timeouts, bounded concurrency and cancellation between calls.
-- [ ] Test real HTTP serialization through a local fake endpoint, not only method mocks.
-- [ ] Produce an inspectable static report and document external image transmission.
-- [ ] Run an approved real VLM pilot with repeated subset; preserve actual artifacts and discrepancies from fixtures.
+- [x] Implement raw generative/normalized outcome contracts, explicit abstention, refusal/truncation/invalid/failure distinctions.
+- [x] Add deterministic mock, official OpenAI and explicit compatible-endpoint adapters with capability validation.
+- [x] Add versioned bounded-answer prompts and original/relevant/matched-irrelevant/image-free/simple-counterfactual conditions.
+- [x] Generate approximately 24 balanced scenes for color/count/spatial tasks with exact annotations and held-out cases.
+- [x] Add basic accuracy, consistency, abstention, unsupported-answer, invalid-output and operational-coverage metrics.
+- [x] Preserve raw responses, effective settings, replicate/attempt identities, usage and safe metadata.
+- [x] Implement dry-run request counts, approved-spend limits, bounded coordinated retries/timeouts, bounded concurrency and cancellation between calls.
+- [x] Test real HTTP serialization through a local fake endpoint, not only method mocks.
+- [x] Produce an inspectable static report and document external image transmission.
+- [x] Run an approved real VLM pilot with repeated subset; preserve actual artifacts and discrepancies from fixtures.
 
 **Acceptance:** one command executes scenes→conditions→responses→metrics→report; no external calls by default; failures/invalids never count as abstention; authentication/invalid inputs not blindly retried; repetitions not faked through cache; a real generative model completes the pilot for full validation.
 
@@ -121,7 +121,7 @@ Tasks:
 - [ ] Add segmentation/region masks, matched-area seeded controls, blur and documented pixel-noise alternatives.
 - [ ] Record geometry, actual changed support and retained/removed/uncertain evidence; validate condition answerability.
 - [ ] Reject impossible control matching explicitly; add area-stratified reporting and controlled counterfactual pairs.
-- [ ] Add Anthropic/Google adapters using the common contract suite and record effective image/generation settings.
+- [ ] Add Anthropic support using the common contract suite and record effective image/generation settings; Google-compatible support moved to M2 under explicit user authorization, with native Google integration only if a concrete capability requires it.
 - [ ] Document optional separately served local VLM path and tested dependency profiles; no mandatory GPU environment.
 - [ ] Maintain implemented/mock-tested/live-tested model configuration matrix.
 - [ ] Validate at least two real generative configurations across available adapters on a compatible protocol.
