@@ -17,6 +17,11 @@ ENDPOINTS = {
     "groq": "https://api.groq.com/openai/v1",
     "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
 }
+API_KEY_VARIABLES = {
+    "openai": "OPENAI_API_KEY",
+    "groq": "GROQ_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+}
 
 
 class ProviderError(Exception):
@@ -82,8 +87,15 @@ class ChatCompletionsAdapter:
     def __init__(self, model: GenerativeModel, api_key: str, client: Any = None) -> None:
         if model.provider not in ENDPOINTS:
             raise ValueError("Unsupported remote provider")
-        if not api_key:
-            raise ValueError("API key missing")
+        if (
+            not api_key
+            or api_key.casefold() == "replace-locally"
+            or any(not 33 <= ord(character) <= 126 for character in api_key)
+        ):
+            raise ValueError(
+                f"Set {API_KEY_VARIABLES[model.provider]} to a non-placeholder API key "
+                "without whitespace or non-ASCII characters"
+            )
         try:
             import httpx
             import openai

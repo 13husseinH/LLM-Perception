@@ -46,7 +46,17 @@ Only these declared profiles are accepted. Unsupported models, extra configurati
 
 The OpenAI profile is a legacy HTTP-contract target, not a recommended new deployment: [OpenAI's deprecation reference](https://developers.openai.com/api/docs/deprecations) schedules GPT-4.1 mini shutdown for 2027-01-14. Only Groq is selected for this milestone's live experiment. A replacement OpenAI profile requires explicit capability and live validation rather than silently renaming the model.
 
-The CLI reads `GROQ_API_KEY`, `GEMINI_API_KEY` or `OPENAI_API_KEY` from the process environment only. It does not automatically load `.env` or mutate environment variables on import. On Windows, an existing user variable can be copied into the current shell without printing it:
+The CLI reads the selected provider's standard `GROQ_API_KEY`, `GEMINI_API_KEY` or `OPENAI_API_KEY` from the process environment at execution time. It does not load files or mutate the environment on import. Mock runs, reports and dry runs need no credentials. Missing, blank, whitespace-containing, non-ASCII and legacy `replace-locally` placeholder values fail before client creation; errors name the required variable without showing its value. Validation deliberately avoids provider-specific key prefixes/lengths; the provider checks authenticity.
+
+For optional dotenv support, copy the root `.env.example` to ignored `.env`, fill only the provider you use, and explicitly ask uv to load it:
+
+```text
+uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m2-live-config.json
+```
+
+[uv's dotenv support](https://docs.astral.sh/uv/concepts/configuration-files/#environment-variable-files) needs no Python dependency. Existing process variables take precedence, even if empty or invalid; unset a stale variable to use its file value. Plain `uv run` does not load `.env` unless `UV_ENV_FILE` is configured; `--no-env-file` disables loading. Keep machine-specific variable aliases in your local shell setup, outside committed configuration and experiment artifacts.
+
+On Windows, a user variable set after the terminal started can be copied into that shell without displaying it:
 
 ```powershell
 $env:GROQ_API_KEY = [Environment]::GetEnvironmentVariable('GROQ_API_KEY', 'User')

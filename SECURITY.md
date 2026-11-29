@@ -7,10 +7,19 @@ pixels / 8192 pixels per side, and permits one analysis at a time per process (5
 contention). Run one worker with Uvicorn's connection/concurrency limit; do not expose
 it publicly without authentication, ingress limits, timeouts, and a deployment review.
 
-Current inference is local. First use downloads official torchvision weights; no
-uploaded image is sent to an external model provider. Future providers need explicit
-data-transmission disclosure and approved spend. Never load unreviewed model code or
-untrusted serialized checkpoints. Do not disable TLS verification.
+The classifier API runs locally. First use downloads official torchvision weights;
+no uploaded image is sent to an external model provider. The opt-in multimodal CLI
+sends synthetic images/prompts to its selected provider only with explicit external
+transmission authorization and bounded free-tier or approved spending policy. Never
+load unreviewed model code or untrusted serialized checkpoints. Do not disable TLS verification.
+
+Provider credentials stay in the process environment or an ignored local `.env`
+loaded explicitly by uv. Keep keys out of command-line arguments, frontend variables,
+JSON experiment configuration, logs and reports. `.env` is plaintext: restrict local
+access and keep it out of shared backups. Never dump the environment or enable SDK/HTTP
+debug logging when sharing diagnostics. Raw successful responses are private local
+artifacts and need review before export; error bodies and authorization headers are
+excluded from normal errors and artifacts. See [setup](docs/m2-experiments.md#external-providers).
 
 ## Reporting
 
