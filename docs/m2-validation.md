@@ -10,7 +10,7 @@ Ruff lint/format, mypy (19 application source files), lock verification and the 
 
 The dependency advisory audit found no known vulnerabilities among 80 auditable installed packages. Existing CPU torch/torchvision distributions and the local project were skipped by the PyPI service; their absence from findings is not evidence of a new audit. Added dependency licenses were inspected from installed metadata: OpenAI/distro Apache-2.0, httpx/httpcore BSD-3-Clause, jiter MIT, sniffio MIT OR Apache-2.0, and tqdm MPL-2.0 AND MIT. They are ordinary dependencies, not copied source.
 
-The first implementation commit `9469ada` passed all four [PR CI jobs](https://github.com/13husseinH/XAI-Vision/actions/runs/46221613839): Linux Python, Windows Python, frontend and redacted secret scanning. Final-head CI remains required after the evidence/documentation update.
+The first implementation commit `9469ada` passed all four [initial PR CI jobs](https://github.com/13husseinH/XAI-Vision/actions/runs/46221613839). The implementation/evidence head `26683a3` also passed [all four jobs](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218): Linux Python, Windows Python, frontend and redacted secret scanning. The final documentation checkpoint must pass latest-head CI before merge; [PR #11](https://github.com/13husseinH/XAI-Vision/pull/11) is authoritative for that live state.
 
 The current `main` branch has no enforced GitHub protection rules; no settings were changed, and all four checks remain required by this workflow. A local pytest cache-directory permission warning did not affect test execution or coverage; CI validates fresh Linux/Windows environments.
 

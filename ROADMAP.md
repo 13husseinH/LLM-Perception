@@ -19,7 +19,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | --- | --- | --- | --- | --- | --- |
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
-| M2 | complete | pending (final CI) | remote_verified | open ([#11](https://github.com/13husseinH/XAI-Vision/pull/11)) | feat/m2-multimodal-evidence; merged M1 |
+| M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
 | M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
@@ -33,8 +33,8 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 - Authorized work: complete M2, including free-tier Groq/Gemini synthetic experiments, actual PR, validated merge and local main synchronization. No paid usage or M3 work.
 - Base: fetched `main` / `origin/main` at `b1730aa`; branch `feat/m2-multimodal-evidence`; clean initial tree and configured noreply identity verified. Repository remains private.
 - Decisions: official OpenAI SDK with explicit Groq/Gemini-compatible profiles; sequential execution; 24 scenes and a balanced 12-scene live subset with fresh repeats. Groq's daily quota blocked eight observations; retain its failures and run the same pilot independently on authorized free-tier Gemini. See [M2 design](docs/decisions/0006-multimodal-pilot.md).
-- Validation: 79 Python tests and 95.93% coverage, frontend checks, mypy, build/wheel, lock and hooks pass. Gemini returned all 60 primary observations and 14/15 repeats; its timed-out repeat succeeded in a separate follow-up, preserving original counts. Groq returned 67/75 with eight quota failures. [Evidence and limitations](docs/m2-validation.md). Final-head CI remains required.
-- Delivery/recovery: implementation `9469ada` is pushed/verified and its four CI jobs pass; PR #11 is open. Commit/push the final profile/evidence update, verify all final-head checks, then merge normally and synchronize main. Raw observations stay in ignored results directories; only reviewed projections are committed. Do not begin M3.
+- Validation: 79 Python tests and 95.93% coverage, frontend checks, mypy, build/wheel, lock and hooks pass. Gemini returned all 60 primary observations and 14/15 repeats; its timed-out repeat succeeded in a separate follow-up, preserving original counts. Groq returned 67/75 with eight quota failures. [Evidence and limitations](docs/m2-validation.md). All four CI jobs passed on implementation/evidence head `26683a3`; the final documentation head must also pass before merge.
+- Delivery/recovery: `9469ada` and `26683a3` are pushed/verified. [PR #11](https://github.com/13husseinH/XAI-Vision/pull/11) is authoritative for final checks and merge state, avoiding an anticipated merge claim in the commit itself. If open, verify latest-head checks and merge normally; if merged, verify local main synchronization. Raw observations stay ignored; only reviewed projections are committed. Next recommended milestone is M3, which has not begun and requires separate authorization.
 
 For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
 
