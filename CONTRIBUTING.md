@@ -43,7 +43,7 @@ Open http://localhost:5173. Both classifiers run locally; first use downloads of
 
 Optional frontend configuration: copy `frontend/.env.example` to `.env.local` in that directory. `VITE_API_BASE_URL` is public browser configuration, never a place for secrets. Default CORS permits localhost/127.0.0.1 port 5173 only.
 
-Provider credentials are optional and use standard environment names. See [credential setup and optional uv dotenv loading](docs/m2-experiments.md#external-providers). Never put provider secrets in frontend configuration.
+Provider credentials are optional. Gemini prefers `XAI_GEMINI_API_KEY`, with `GEMINI_API_KEY` as fallback when the project variable is unset; other providers use standard environment names. See [credential setup and optional uv dotenv loading](docs/m2-experiments.md#external-providers). Never put provider secrets in frontend configuration.
 
 ## Quality checks (implemented)
 

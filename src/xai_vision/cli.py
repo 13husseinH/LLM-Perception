@@ -79,8 +79,15 @@ def main() -> None:
             else:
                 if not config.policy.allow_external:
                     raise ValueError("Set allow_external to authorize external transmission")
-                key_name = API_KEY_VARIABLES[config.model.provider]
-                adapter = ChatCompletionsAdapter(config.model, os.environ.get(key_name, ""))
+                api_key = next(
+                    (
+                        os.environ[name]
+                        for name in API_KEY_VARIABLES[config.model.provider]
+                        if name in os.environ
+                    ),
+                    "",
+                )
+                adapter = ChatCompletionsAdapter(config.model, api_key)
             output = run_multimodal(config, adapter, args.output or Path(config.output))
             print(output)
             if json.loads((output / "run.json").read_bytes())["status"] != "completed":
