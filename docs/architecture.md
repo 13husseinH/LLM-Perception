@@ -1,6 +1,6 @@
 # Architecture
 
-Status: accepted design; M0 modernizes the existing classifier application; M1 implements the shared classifier engine and reproducible local runs. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
+Status: accepted design; M0 establishes tooling, M1 implements reproducible classifier runs, and M2 adds synthetic multimodal evidence experiments. This living document distinguishes current behavior, approved target design, and deferred options. Significant changes follow [ADRs](decisions/README.md) and [AGENTS.md](../AGENTS.md).
 
 ## Purpose and boundaries
 
@@ -14,7 +14,9 @@ Initial non-goals: exposing internal reasoning, training models, universal bench
 
 M1 implements `contracts.py` (versioned Pydantic records), `adapters.py` (lazy capability registry, mock and torchvision classifiers), `imaging.py` (RGB/model-view geometry and pixel fills), `engine.py` (one original inference plus sequential interventions), `metrics.py` (signed fixed-target delta), `reporting.py` (coverage-mean visualization/CSV), `storage.py` (atomic portable artifacts), and `cli.py`. Modules remain small files until growth justifies subpackages. See [M1 experiments](m1-experiments.md) for exact interfaces, formats and compatibility changes.
 
-Torch/torchvision are the optional `classifiers` extra. CPU float32 is the supported execution profile. API caching is limited to two local model instances; experiment observations are not cached. No batching is introduced: sequential execution bounds memory and makes call counts unambiguous. SQLite, resume and generative response implementations remain deferred.
+Torch/torchvision are the optional `classifiers` extra. CPU float32 is the supported execution profile. API caching is limited to two local model instances; experiment observations are not cached. No batching is introduced: sequential execution bounds memory and makes call counts unambiguous. SQLite and resume remain deferred.
+
+M2 adds `generative_contracts.py`, `generative_adapters.py`, `scenes.py`, `generative_metrics.py`, and `multimodal.py`. The latter is the generative orchestration strategy, sharing atomic storage, source identity and the CLI with M1. It accepts a provider-independent adapter; the scientific code never imports a provider SDK. The optional `multimodal` extra contains the official OpenAI SDK, used by explicit OpenAI, Groq-compatible and Gemini-compatible profiles. Normalized answers and operational failures remain disjoint. The 24-scene protocol, bounded policies and artifact formats are documented in [M2 experiments](m2-experiments.md); [ADR 0006](decisions/0006-multimodal-pilot.md) records the provider/pilot choice. New web experiment endpoints remain M6 work.
 
 ## Target system
 

@@ -38,7 +38,14 @@ def main() -> None:
             check=True,
         )
         assert (folder / "run/shapes/evaluation.json").is_file()
-        print("Built wheel import and offline CLI experiment passed outside checkout")
+        subprocess.run(
+            [sys.executable, "-m", "xai_vision.cli", "multimodal", "--output", "multimodal"],
+            cwd=folder,
+            env=env,
+            check=True,
+        )
+        assert (folder / "multimodal/report.html").is_file()
+        print("Built wheel import and both offline CLI experiments passed outside checkout")
 
 
 if __name__ == "__main__":

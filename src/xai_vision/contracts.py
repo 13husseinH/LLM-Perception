@@ -1,4 +1,4 @@
-"""Versioned, JSON-safe classifier evidence contracts (generative work is M2)."""
+"""Versioned classifier evidence and shared record base; see generative_contracts for M2."""
 
 from typing import Literal, Self
 

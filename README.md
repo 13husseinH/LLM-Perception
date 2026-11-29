@@ -7,7 +7,7 @@
   <a href="frontend/package.json"><img src="https://img.shields.io/badge/Node-22-43853D" alt="Node 22" /></a>
 </p>
 
-**Reproducible visual interventions. Inspectable model responses.** XAI-Vision tests how image classifiers respond when regions of their input change. Use the same evaluation engine from a local web interface or a reproducible CLI experiment.
+**Reproducible visual interventions. Inspectable model responses.** XAI-Vision tests classifier sensitivity and generated answers under controlled visual conditions. Run local classifier analysis in the web viewer or reproducible classifier and multimodal experiments from the CLI.
 
 It measures observable sensitivity?not internal reasoning or causal proof. The longer-term goal is controlled visual-evidence testing and reliability diagnostics for vision and multimodal models.
 
@@ -26,6 +26,7 @@ The deterministic mock depends only on left-half red intensity. ResNet18 predict
 - **Reproducible local runs:** seeded interventions, source checksums, exact input pixels, raw logits/probabilities, configuration and environment metadata.
 - **Inspectable results:** coverage-aware signed heatmaps, region CSVs and versioned JSON/JSONL artifacts.
 - **Affordable development:** deterministic mock, offline tests, optional CPU ResNet18/MobileNet V3 Small integration.
+- **Multimodal evidence experiments:** 24 balanced synthetic scenes, exact condition annotations, bounded answers, distinct abstentions/failures, fresh repetitions and offline metric recomputation. [M2 experiment guide](docs/m2-experiments.md).
 
 ```mermaid
 flowchart LR
@@ -64,9 +65,23 @@ npm run dev
 
 Open http://localhost:5173. Windows PowerShell users can use `npm.cmd`. Accepts single-frame JPEG/PNG within [resource limits](SECURITY.md). This is a local development application, not a hardened public inference service.
 
+## Test multimodal evidence
+
+```text
+uv run --locked python -m xai_vision.cli multimodal --output results/m2-mock
+```
+
+Open `results/m2-mock/report.html` to inspect original, relevant-removal, equal-area irrelevant, image-free and counterfactual conditions. The default is a transparent pixel-reading fixture: **no external calls, credentials or model downloads**. Primary results and fresh repeats are reported separately, with explicit denominators and operational coverage.
+
+Optional OpenAI, Groq and Gemini profiles require the `multimodal` extra and explicit external-transmission/budget settings. [Provider setup and limits](docs/m2-experiments.md#external-providers) · [Actual validation evidence](docs/m2-validation.md). Mock correctness establishes pipeline behavior; it is not a model-quality claim.
+
+![Recorded Gemini pilot: controlled inputs and the unsupported image-free answer](docs/assets/m2/gemini/conditions.png)
+
+In the recorded Gemini pilot, all **36 answerable primary cases were correct**, yet the model answered without evidence in **12 of 24 unanswerable cases**—all image-free inputs. All 60 primary requests returned responses. The repeated subset had one timeout, retained alongside a separate successful follow-up; Groq's independent run had eight quota failures. [Inspect outcomes, denominators and limitations](docs/m2-validation.md). These tiny synthetic experiments do not establish real-world reliability or a model ranking.
+
 ## Scope and contributing
 
-M1 implements classifier experiments. Generative providers, matched evidence controls, benchmark comparisons, durable resume and a comparison dashboard are **planned**, not advertised as available. Heatmaps summarize tested regions; masking artifacts, different region sizes and model errors limit their interpretation.
+M1 implements classifier experiments; M2 adds the synthetic multimodal experiment. Richer perturbations, real-data benchmarks, uncertainty-aware comparisons, durable resume and a comparison dashboard remain **planned**. Heatmaps summarize tested regions; synthetic answers and masking effects do not establish real-world reliability or internal reasoning.
 
 [Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
 

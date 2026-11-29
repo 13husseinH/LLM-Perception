@@ -9,7 +9,7 @@ Use CPython 3.12, Node 22 (at least 22.12), and uv 0.13.10. Windows and Linux x8
 Install uv using its [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
 
 ```text
-uv sync --locked --group dev --extra classifiers
+uv sync --locked --group dev --extra classifiers --extra multimodal
 uv run --locked pre-commit install
 ```
 
@@ -50,7 +50,7 @@ uv lock --check
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
-uv run --locked --extra classifiers python -m pytest
+uv run --locked --extra classifiers --extra multimodal python -m pytest
 uv build
 uv run --locked python scripts/check_wheel.py
 uv run --locked pre-commit run --all-files
@@ -85,7 +85,7 @@ This starts loopback Uvicorn/Vite on temporary ports, creates a synthetic image,
 
 ## Available versus future functionality
 
-The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). Generative providers, controlled multimodal experiments, durable resume and benchmark comparison remain future milestones.
+The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). M2 adds a synthetic multimodal strategy with typed responses/failures, optional provider profiles, request policies, metric recomputation and static reports; see [M2 experiments](docs/m2-experiments.md). Durable resume and broader benchmark comparison remain future milestones.
 
 On Windows with Application Control, generated console launchers may be blocked; the equivalent `uv run --locked python -m xai_vision.cli ...` entry point is supported. No security-policy changes are needed.
 
@@ -93,7 +93,7 @@ On Windows with Application Control, generated console launchers may be blocked;
 
 Use unit tests for algorithms/validation, contract tests for adapters, integration tests for API/CLI/storage, and end-to-end tests for meaningful user workflows. Use generated fixtures, tiny models, fake transports, and temporary directories.
 
-External calls are disabled by default. Live tests require explicit selection, credentials, and approved spending; credential presence alone is not authorization. Routine tests require no GPU or pretrained download.
+External calls are disabled by default. Live tests require explicit selection, credentials, and approved spending or confirmed free-tier use; credential presence alone is not authorization. Routine tests require no GPU or pretrained download. Tests allow literal loopback sockets for the M2 HTTP fixture and Windows socketpair; external socket connections and pretrained downloads stay forbidden. Include the `multimodal` extra when running the complete adapter suite, as CI does.
 
 Regression expectations must follow the specification. Review intentional behavior changes before updating expected artifacts. Compare stable fields by IDs; exclude volatile timing explicitly. Justify numerical tolerances. Do not weaken tests to accommodate bugs.
 
