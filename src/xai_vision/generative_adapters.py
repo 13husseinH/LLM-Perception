@@ -18,9 +18,9 @@ ENDPOINTS = {
     "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
 }
 API_KEY_VARIABLES = {
-    "openai": "OPENAI_API_KEY",
-    "groq": "GROQ_API_KEY",
-    "gemini": "GEMINI_API_KEY",
+    "openai": ("OPENAI_API_KEY",),
+    "groq": ("GROQ_API_KEY",),
+    "gemini": ("XAI_GEMINI_API_KEY", "GEMINI_API_KEY"),
 }
 
 
@@ -93,7 +93,7 @@ class ChatCompletionsAdapter:
             or any(not 33 <= ord(character) <= 126 for character in api_key)
         ):
             raise ValueError(
-                f"Set {API_KEY_VARIABLES[model.provider]} to a non-placeholder API key "
+                f"Set {' or '.join(API_KEY_VARIABLES[model.provider])} to a non-placeholder API key "
                 "without whitespace or non-ASCII characters"
             )
         try:

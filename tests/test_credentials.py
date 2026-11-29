@@ -40,7 +40,7 @@ def test_invalid_credentials_fail_safely(provider, model, key):
     with pytest.raises(ValueError) as caught:
         ChatCompletionsAdapter(GenerativeModel(provider=provider, model=model), key)
     assert str(caught.value) == (
-        f"Set {API_KEY_VARIABLES[provider]} to a non-placeholder API key "
+        f"Set {' or '.join(API_KEY_VARIABLES[provider])} to a non-placeholder API key "
         "without whitespace or non-ASCII characters"
     )
 
@@ -64,15 +64,16 @@ def test_cli_resolves_selected_variable_at_execution(
     monkeypatch.setattr(
         sys, "argv", ["xai-vision", "multimodal", "--config", str(path), "--output", str(output)]
     )
-    for name in API_KEY_VARIABLES.values():
-        monkeypatch.delenv(name, raising=False)
+    for names in API_KEY_VARIABLES.values():
+        for name in names:
+            monkeypatch.delenv(name, raising=False)
     with pytest.raises(SystemExit, match="1"):
         cli.main()
-    assert API_KEY_VARIABLES[provider] in capsys.readouterr().err
+    assert API_KEY_VARIABLES[provider][0] in capsys.readouterr().err
     assert not output.exists()
 
     sentinel = "fixture-credential"
-    monkeypatch.setenv(API_KEY_VARIABLES[provider], sentinel)
+    monkeypatch.setenv(API_KEY_VARIABLES[provider][0], sentinel)
 
     def capture(model_arg, api_key):
         assert model_arg == config.model
@@ -88,19 +89,80 @@ def test_cli_resolves_selected_variable_at_execution(
     assert not output.exists()
 
 
+@pytest.mark.parametrize(
+    "preferred,fallback,expected",
+    [
+        ("project-fixture", "standard-fixture", "project-fixture"),
+        ("project-fixture", None, "project-fixture"),
+        (None, "standard-fixture", "standard-fixture"),
+        (None, None, None),
+        ("", "standard-fixture", None),
+        (" ", "standard-fixture", None),
+        ("replace-locally", "standard-fixture", None),
+        ("bad\nfixture", "standard-fixture", None),
+        ("caf\u00e9", "standard-fixture", None),
+        (None, "bad fixture", None),
+    ],
+)
+def test_gemini_precedence_and_validation(
+    tmp_path, monkeypatch, capsys, preferred, fallback, expected
+):
+    config = MultimodalConfig(
+        model=GenerativeModel(provider="gemini", model="gemini-3.1-flash-lite"),
+        policy=RequestPolicy(allow_external=True, free_tier_confirmed=True),
+    )
+    path = tmp_path / "config.json"
+    path.write_text(config.model_dump_json(), encoding="utf-8")
+    output = tmp_path / "run"
+    monkeypatch.setattr(
+        sys, "argv", ["xai-vision", "multimodal", "--config", str(path), "--output", str(output)]
+    )
+    for name, value in (("XAI_GEMINI_API_KEY", preferred), ("GEMINI_API_KEY", fallback)):
+        if value is None:
+            monkeypatch.delenv(name, raising=False)
+        else:
+            monkeypatch.setenv(name, value)
+
+    import openai
+
+    captured_keys = []
+
+    def capture_client(**kwargs):
+        captured_keys.append(kwargs["api_key"])
+        kwargs["http_client"].close()
+        raise RuntimeError("client boundary reached")
+
+    monkeypatch.setattr(openai, "OpenAI", capture_client)
+    with pytest.raises(SystemExit, match="1"):
+        cli.main()
+    assert captured_keys == ([] if expected is None else [expected])
+    captured = capsys.readouterr()
+    if expected is None:
+        assert "XAI_GEMINI_API_KEY or GEMINI_API_KEY" in captured.err
+    else:
+        assert "client boundary reached" in captured.err
+    for value in (preferred, fallback):
+        if value and value.strip():
+            assert value not in captured.out + captured.err
+    assert not output.exists()
+    assert os.environ.get("XAI_GEMINI_API_KEY") == preferred
+    assert os.environ.get("GEMINI_API_KEY") == fallback
+
+
 @pytest.mark.parametrize("inherited", [None, "process-fixture", ""])
-def test_uv_dotenv_precedence(tmp_path, inherited):
+@pytest.mark.parametrize("variable", ["XAI_GEMINI_API_KEY", "GEMINI_API_KEY"])
+def test_uv_dotenv_precedence(tmp_path, inherited, variable):
     uv = shutil.which("uv")
     assert uv, "Run tests through the documented uv development environment"
     dotenv = tmp_path / ".env"
-    dotenv.write_text("GEMINI_API_KEY=file-fixture\n", encoding="utf-8")
+    dotenv.write_text(f"{variable}=file-fixture\n", encoding="utf-8")
     environment = {
         name: os.environ[name]
         for name in ("PATH", "SystemRoot", "TEMP", "TMP", "HOME", "USERPROFILE")
         if name in os.environ
     }
     if inherited is not None:
-        environment["GEMINI_API_KEY"] = inherited
+        environment[variable] = inherited
     result = subprocess.run(
         [
             uv,
@@ -114,7 +176,7 @@ def test_uv_dotenv_precedence(tmp_path, inherited):
             ".env",
             "python",
             "-c",
-            "import json, os; print(json.dumps(os.environ.get('GEMINI_API_KEY')))",
+            f"import json, os; print(json.dumps(os.environ.get('{variable}')))",
         ],
         cwd=tmp_path,
         env=environment,
