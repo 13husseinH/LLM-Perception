@@ -45,7 +45,28 @@ def main() -> None:
             check=True,
         )
         assert (folder / "multimodal/report.html").is_file()
-        print("Built wheel import and both offline CLI experiments passed outside checkout")
+        (folder / "m3.json").write_text(
+            '{"protocol":"controlled-evidence-1.0","selection":"pilot","repeat_count":1}'
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "xai_vision.cli",
+                "multimodal",
+                "--config",
+                "m3.json",
+                "--output",
+                "m3",
+            ],
+            cwd=folder,
+            env=env,
+            check=True,
+        )
+        assert (folder / "m3/report.html").is_file()
+        print(
+            "Built wheel import and classifier, M2 and M3 offline CLI experiments passed outside checkout"
+        )
 
 
 if __name__ == "__main__":

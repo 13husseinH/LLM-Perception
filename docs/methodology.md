@@ -60,6 +60,8 @@ Masking a region does not automatically make a question unanswerable: residual s
 
 For each sample/condition record answerability, allowed answers where answerable, abstention policy where unanswerable, evidence/provenance, and annotation confidence/adjudication state. Unknown annotation status is not unanswerable. After evidence removal, rewarding only the original answer may reward guessing.
 
+M3 implements these controls in `controlled-evidence-1.0`: masks and changed support are persisted, equal-shape controls avoid evidence, and two opaque-removal areas are reported separately. Blur/noise/segmentation have uncertain answerability and remain outside answerability-dependent denominators, including abstention precision. They remain in coverage/outcome counts, with explicit exclusion counts. Counterfactuals have known altered answers and unchanged pixels outside evidence. See [M3 protocol details and remaining confounds](m3-experiments.md).
+
 ## Generative observations and normalization
 
 Separate substantive answer, explicit epistemic abstention, invalid output, refusal/policy block, truncation/empty output, and operational failure. A refusal is not automatically appropriate abstention. Protocols specify mappings explicitly.

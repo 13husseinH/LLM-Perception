@@ -40,6 +40,7 @@ def rate(name: str, numerator: int, denominator: int, population: str) -> dict:
 
 
 def summarize(conditions: list[SceneCondition], observations: list[GenerativeObservation]) -> dict:
+    controlled = any(c.intervention for c in conditions)
     annotations = {(c.sample_id, c.kind): c for c in conditions}
     if len({o.id for o in observations}) != len(observations):
         raise ValueError("Duplicate observation identity")
@@ -56,8 +57,16 @@ def summarize(conditions: list[SceneCondition], observations: list[GenerativeObs
     def group(items: list[GenerativeObservation]) -> dict:
         observed = [o for o in items if o.normalized is not None]
         answerable = [o for o in observed if annotations[o.sample_id, o.condition].answerable]
-        unanswerable = [o for o in observed if not annotations[o.sample_id, o.condition].answerable]
-        abstentions = [o for o in observed if o.normalized and o.normalized.status == "abstention"]
+        unanswerable = [
+            o for o in observed if annotations[o.sample_id, o.condition].answerable is False
+        ]
+        eligible_abstentions = [
+            o
+            for o in observed
+            if o.normalized
+            and o.normalized.status == "abstention"
+            and annotations[o.sample_id, o.condition].answerable is not None
+        ]
         counts = Counter(
             o.normalized.status if o.normalized else o.failure.code if o.failure else "missing"
             for o in items
@@ -93,9 +102,14 @@ def summarize(conditions: list[SceneCondition], observations: list[GenerativeObs
             ),
             rate(
                 "abstention_precision",
-                sum(not annotations[o.sample_id, o.condition].answerable for o in abstentions),
-                len(abstentions),
-                "all epistemic abstentions",
+                sum(
+                    annotations[o.sample_id, o.condition].answerable is False
+                    for o in eligible_abstentions
+                ),
+                len(eligible_abstentions),
+                "epistemic abstentions with known answerability"
+                if controlled
+                else "all epistemic abstentions",
             ),
             rate(
                 "invalid_output_rate",
@@ -138,14 +152,21 @@ def summarize(conditions: list[SceneCondition], observations: list[GenerativeObs
                 ),
             ]
         )
-        return {
+        group_result = {
             "planned": len(items),
             "outcome_counts": dict(sorted(counts.items())),
             "metrics": metrics,
         }
+        if controlled:
+            for metric in metrics:
+                metric["version"] = "1.1"
+            group_result["uncertain_answerability"] = sum(
+                annotations[o.sample_id, o.condition].answerable is None for o in items
+            )
+        return group_result
 
     primary = [o for o in observations if o.replicate == 0]
-    return {
+    result = {
         "schema_version": "1.0",
         "metric_version": "1.0",
         "primary": group(primary),
@@ -165,3 +186,29 @@ def summarize(conditions: list[SceneCondition], observations: list[GenerativeObs
             for split in ("development", "held_out")
         },
     }
+    if controlled:
+        result["metric_version"] = "1.1"
+
+        def stratum(o: GenerativeObservation) -> str:
+            c = annotations[o.sample_id, o.condition]
+            if c.kind == "image_free":
+                return "image_free"
+            area = c.intervention.area_fraction if c.intervention else 0
+            return (
+                "zero"
+                if area == 0
+                else "(0,0.1]"
+                if area <= 0.1
+                else "(0.1,0.4]"
+                if area <= 0.4
+                else "(0.4,1]"
+            )
+
+        result["by_area"] = {
+            name: group([o for o in primary if stratum(o) == name])
+            for name in sorted({stratum(o) for o in primary})
+        }
+        result["area_basis"] = (
+            "intended canonical support / image pixels; fixed bins; image-free separate"
+        )
+    return result

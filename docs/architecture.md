@@ -18,6 +18,8 @@ Torch/torchvision are the optional `classifiers` extra. CPU float32 is the suppo
 
 M2 adds `generative_contracts.py`, `generative_adapters.py`, `scenes.py`, `generative_metrics.py`, and `multimodal.py`. The latter is the generative orchestration strategy, sharing atomic storage, source identity and the CLI with M1. It accepts a provider-independent adapter; the scientific code never imports a provider SDK. The optional `multimodal` extra contains the official OpenAI SDK, used by explicit OpenAI, Groq-compatible and Gemini-compatible profiles. Normalized answers and operational failures remain disjoint. The 24-scene protocol, bounded policies and artifact formats are documented in [M2 experiments](m2-experiments.md); [ADR 0006](decisions/0006-multimodal-pilot.md) records the provider/pilot choice. New web experiment endpoints remain M6 work.
 
+M3 adds `perturbations.py` for explicit binary support and `controlled_scenes.py` for the separately versioned controlled protocol. Native Anthropic transport is an optional `anthropic` extra. The common executor remains provider-independent. M3 reports retain evidence status, uncertain answerability, support artifacts and area strata; see [M3 experiments](m3-experiments.md) and [ADR 0007](decisions/0007-controlled-evidence.md). Live comparison status is separate from implementation in [M3 validation](m3-validation.md).
+
 ## Target system
 
 ```mermaid

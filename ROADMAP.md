@@ -20,7 +20,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
-| M3 | not_started | not_started | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
+| M3 | complete | blocked ([live requirements](docs/m3-validation.md)) | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
@@ -30,13 +30,12 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- Authorized work: simplify Gemini credential configuration, document supported names, remove the obsolete private launcher/guidance, test, push, open a PR and merge after CI passes. M3 remains not_started; no live provider calls or paid usage.
-- Base/dependencies: `fix/gemini-project-credentials` from fetched `main` / `origin/main` at `fcb5eda` (merged PR #12); no unmerged dependencies.
-- Implementation: complete. Gemini selects `XAI_GEMINI_API_KEY` first and uses `GEMINI_API_KEY` only when the preferred variable is unset. Blank/malformed preferred values fail before client creation. Resolution stays at the CLI entry point; no registry lookup, import-time mutation, new dependency or private mapping. Supported names and dotenv/Windows inheritance behavior documented. Obsolete local launcher and its global guidance removed while preserving unrelated content.
-- Validation: complete locally: final full offline suite passed (131 tests, 96.52% branch-inclusive coverage), including both supported variables through actual uv dotenv loading. Ruff, formatting, mypy, lock check, build, installed-wheel offline checks and all hooks passed. A writable temporary pytest cache resolved a local cache permission/teardown issue; final run exited cleanly without warnings. Latest-head cross-platform CI is tracked by PR #13 and must pass before merge. No live/empirical validation required or claimed.
-- Security/compatibility: public variable names only; no credential values added to source, logs or artifacts. Standard fallback remains supported; configured invalid preferred values cannot silently switch accounts. Other providers retain their standard variables. No change to authorization, budgets, dependencies, repository visibility or security settings.
-- Delivery: implementation commit `1d6dcf6` pushed and remote-verified; [PR #13](https://github.com/13husseinH/XAI-Vision/pull/13) opened. The PR is authoritative for latest-head CI and merge state, including this validation handoff update. Merge/synchronization: merge normally only after all four CI jobs and applicable requirements pass, then fast-forward local main. GitHub reports main is unprotected and private rules require a plan upgrade; no settings or plan changes made. Next recommended milestone is M3, requiring separate authorization.
-For later checkpoints record: authorized milestone; four status axes; branch/base; unmerged dependencies; last implementation commit; completed criteria; remaining tasks; checks/results and CI evidence; blockers/alternatives; next executable step; approved deviations. Small debt belongs near its milestone; use issues only for longer-lived work that benefits from them.
+- Authorized work: complete M3, commit/push, open a PR, and merge only after all acceptance criteria, latest-head checks and applicable review requirements pass. Synthetic-only live calls require confirmed no-cost usage. Stop at M3.
+- Base/dependencies: `feat/m3-controlled-perturbations` from fetched `origin/main` at `030ea0e`; M2 and credential fixes merged; no existing M3 work or unmerged dependency found.
+- Implementation: complete. Versioned M3 controls, evidence/answerability, area strata/counterfactuals, native Anthropic SDK, local VLM integration guidance and support matrix delivered; M2 remains available. See [M3 validation](docs/m3-validation.md).
+- Validation: offline suite passed (166 tests, 95.96% branch-inclusive coverage), lint/format/type/lock checks, wheel/installed CLI checks, all hooks, and frontend checks/build (7 tests). Mock CLI pilot/recomputation passed. Required two-configuration live comparison is blocked: no Groq/Gemini credentials in process/user environment or root `.env`, and current no-cost account status not confirmed. No live calls made. Exact completion steps are documented.
+- Security: new optional SDK dependencies reviewed; no secrets/results tracked. Focused cross-spawn lock update resolves a critical Windows advisory found during validation; frontend audit now clean. No policy/settings changes.
+- Delivery/merge: preparing authorized PR; leave it unmerged until actual M3 live evidence and latest-head CI/review requirements pass. Main remains at `030ea0e`. M4 remains not_started.
 
 ## Shared delivery requirements
 
@@ -118,12 +117,12 @@ Tasks:
 
 **Objective/scope:** strengthen controls before broad comparisons. Dependency: M2; unresolved required M2 live validation must be reported and not silently bypassed. Components: perturbation library, annotation policies, Anthropic/Google adapters and support matrix.
 
-- [ ] Add segmentation/region masks, matched-area seeded controls, blur and documented pixel-noise alternatives.
-- [ ] Record geometry, actual changed support and retained/removed/uncertain evidence; validate condition answerability.
-- [ ] Reject impossible control matching explicitly; add area-stratified reporting and controlled counterfactual pairs.
-- [ ] Add Anthropic support using the common contract suite and record effective image/generation settings; Google-compatible support moved to M2 under explicit user authorization, with native Google integration only if a concrete capability requires it.
-- [ ] Document optional separately served local VLM path and tested dependency profiles; no mandatory GPU environment.
-- [ ] Maintain implemented/mock-tested/live-tested model configuration matrix.
+- [x] Add segmentation/region masks, matched-area seeded controls, blur and documented pixel-noise alternatives.
+- [x] Record geometry, actual changed support and retained/removed/uncertain evidence; validate condition answerability.
+- [x] Reject impossible control matching explicitly; add area-stratified reporting and controlled counterfactual pairs.
+- [x] Add Anthropic support using the common contract suite and record effective image/generation settings; Google-compatible support moved to M2 under explicit user authorization, with native Google integration only if a concrete capability requires it.
+- [x] Document optional separately served local VLM path and tested dependency profiles; no mandatory GPU environment.
+- [x] Maintain implemented/mock-tested/live-tested model configuration matrix.
 - [ ] Validate at least two real generative configurations across available adapters on a compatible protocol.
 
 **Acceptance:** support/clipping/geometry/reproducibility invariants hold; controls meet area/overlap rules; adapter additions do not alter scientific engine logic; unsupported parameters fail; two-model comparison records deviations and actual evidence.

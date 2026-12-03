@@ -12,6 +12,7 @@ from PIL import Image
 from pydantic import ValidationError
 
 from xai_vision.generative_adapters import (
+    AnthropicAdapter,
     ChatCompletionsAdapter,
     MockGenerative,
     ProviderError,
@@ -83,23 +84,27 @@ def endpoint():
 
 def http_adapter(endpoint, provider="groq"):
     import httpx
+    from anthropic import Anthropic
     from openai import OpenAI
 
     spec = GenerativeModel(
         provider=provider,
         model={
+            "anthropic": "claude-haiku-4-5-20251001",
             "groq": "qwen/qwen3.8-27b",
             "openai": "gpt-4.1-mini",
             "gemini": "gemini-3.1-flash-lite",
         }[provider],
     )
-    client = OpenAI(
+    client = (Anthropic if provider == "anthropic" else OpenAI)(
         api_key="fixture-only",
         base_url=endpoint["url"],
         max_retries=0,
         http_client=httpx.Client(trust_env=False, follow_redirects=False),
     )
-    return ChatCompletionsAdapter(spec, "fixture-only", client)
+    return (AnthropicAdapter if provider == "anthropic" else ChatCompletionsAdapter)(
+        spec, "fixture-only", client
+    )
 
 
 @pytest.mark.parametrize("provider", ["openai", "groq", "gemini"])
@@ -133,11 +138,12 @@ def test_real_http_image_and_text(endpoint, provider):
         (500, "server", True),
     ],
 )
-def test_http_failure_categories(endpoint, status, code, retry):
+@pytest.mark.parametrize("provider", ["groq", "anthropic"])
+def test_http_failure_categories(endpoint, provider, status, code, retry):
     endpoint["responses"] = [
         (status, {"error": {"message": "private-provider-body"}}, {"Retry-After": "2"})
     ]
-    adapter = http_adapter(endpoint)
+    adapter = http_adapter(endpoint, provider)
     with pytest.raises(ProviderError) as caught:
         adapter.infer("question", None, 3)
     adapter.close()
@@ -148,9 +154,10 @@ def test_http_failure_categories(endpoint, status, code, retry):
 
 
 @pytest.mark.parametrize("body,code", [(b"not-json", "malformed"), (b"x" * 140000, "resource")])
-def test_http_malformed_and_bounded(endpoint, body, code):
+@pytest.mark.parametrize("provider", ["groq", "anthropic"])
+def test_http_malformed_and_bounded(endpoint, provider, body, code):
     endpoint["responses"] = [(200, body, {})]
-    adapter = http_adapter(endpoint)
+    adapter = http_adapter(endpoint, provider)
     with pytest.raises(ProviderError) as caught:
         adapter.infer("question", None, 3)
     adapter.close()
@@ -353,9 +360,10 @@ def test_config_and_image_limits():
         validate_image(buffer.getvalue())
 
 
-def test_http_timeout_is_uncertain_and_not_retried(endpoint):
+@pytest.mark.parametrize("provider", ["groq", "anthropic"])
+def test_http_timeout_is_uncertain_and_not_retried(endpoint, provider):
     endpoint["delay"] = 0.2
-    adapter = http_adapter(endpoint)
+    adapter = http_adapter(endpoint, provider)
     with pytest.raises(ProviderError) as caught:
         adapter.infer("question", None, 0.02)
     adapter.close()
@@ -365,12 +373,17 @@ def test_http_timeout_is_uncertain_and_not_retried(endpoint):
     assert len(endpoint["payloads"]) == 1
 
 
-def test_http_retry_executor_coordinates_sdk(endpoint):
+@pytest.mark.parametrize("provider", ["groq", "anthropic"])
+def test_http_retry_executor_coordinates_sdk(endpoint, provider):
     endpoint["responses"] = [
         (429, {"error": {"message": "quota"}}, {"Retry-After": "2"}),
-        (200, raw_answer("unknown"), {}),
+        (
+            200,
+            anthropic_answer("unknown") if provider == "anthropic" else raw_answer("unknown"),
+            {},
+        ),
     ]
-    adapter = http_adapter(endpoint)
+    adapter = http_adapter(endpoint, provider)
     _, obs, timer = execute(adapter)
     adapter.close()
     assert len(obs.attempts) == len(endpoint["payloads"]) == 2
@@ -510,3 +523,53 @@ def test_hand_calculated_metrics_with_operational_failure():
     assert metric(summary, "abstention_precision")["value"] == 1
     assert metric(summary, "invalid_output_rate")["value"] == 0.25
     assert sum(summary["outcome_counts"].values()) == 5
+
+
+def anthropic_answer(text="red", finish="end_turn"):
+    return {
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-4-5-20251001",
+        "content": [{"type": "text", "text": text}],
+        "stop_reason": finish,
+        "usage": {"input_tokens": 15, "output_tokens": 2},
+    }
+
+
+def test_anthropic_http_payload_and_outcomes(endpoint):
+    endpoint["responses"] = [(200, anthropic_answer(), {}), (200, anthropic_answer("unknown"), {})]
+    conditions, images = generate_scenes(1)
+    adapter = http_adapter(endpoint, "anthropic")
+    try:
+        assert adapter.infer("question", images[conditions[0].image], 3).text == "red"
+        assert adapter.infer("question", None, 3).text == "unknown"
+        assert adapter.describe()["thinking"] == "disabled"
+        for finish, status in [
+            ("max_tokens", "truncated"),
+            ("refusal", "refusal"),
+            ("tool_use", "invalid"),
+        ]:
+            assert (
+                normalize(
+                    adapter.parse(json.dumps(anthropic_answer(finish=finish)).encode()), ["red"]
+                ).status
+                == status
+            )
+        for bad in [
+            {},
+            {**anthropic_answer(), "content": [{"type": "tool_use"}]},
+            {**anthropic_answer(), "usage": {"input_tokens": -1, "output_tokens": 0}},
+        ]:
+            with pytest.raises(ProviderError):
+                adapter.parse(json.dumps(bad).encode())
+    finally:
+        adapter.close()
+    picture, text = endpoint["payloads"]
+    assert len(text["messages"][0]["content"]) == 1
+    assert (
+        base64.b64decode(picture["messages"][0]["content"][0]["source"]["data"])
+        == images[conditions[0].image]
+    )
+    assert picture["max_tokens"] == 128
+    assert picture["thinking"] == {"type": "disabled"}
+    assert "expected" not in json.dumps(picture)

@@ -7,7 +7,18 @@ from pydantic import Field, model_validator
 from xai_vision.contracts import Box, Record
 
 Task = Literal["color", "count", "spatial"]
-ConditionKind = Literal["original", "relevant", "irrelevant", "image_free", "counterfactual"]
+ConditionKind = Literal[
+    "original",
+    "relevant",
+    "irrelevant",
+    "image_free",
+    "counterfactual",
+    "relevant_large",
+    "irrelevant_large",
+    "blur",
+    "noise",
+    "segmentation",
+]
 
 
 class GenerationSettings(Record):
@@ -16,7 +27,7 @@ class GenerationSettings(Record):
 
 
 class GenerativeModel(Record):
-    provider: Literal["mock", "openai", "groq", "gemini"] = "mock"
+    provider: Literal["mock", "openai", "groq", "gemini", "anthropic"] = "mock"
     model: str = Field(default="mock-pixels", min_length=1, max_length=150)
     settings: GenerationSettings = Field(default_factory=GenerationSettings)
 
@@ -27,9 +38,12 @@ class GenerativeModel(Record):
             "groq": {"qwen/qwen3.8-27b"},
             "gemini": {"gemini-3.1-flash-lite"},
             "openai": {"gpt-4.1-mini"},
+            "anthropic": {"claude-haiku-4-5-20251001"},
         }
         if self.model not in supported[self.provider]:
             raise ValueError("Model has no declared M2 capability profile")
+        if self.provider == "anthropic" and self.settings.temperature > 1:
+            raise ValueError("Anthropic temperature must be at most 1")
         return self
 
 
@@ -56,7 +70,9 @@ class MultimodalConfig(Record):
     repeat_count: int = Field(default=2, ge=1, le=5)
     selection: Literal["all", "pilot"] = "all"
     output: str = "results/m2-mock"
-    protocol: Literal["synthetic-evidence-1.0"] = "synthetic-evidence-1.0"
+    protocol: Literal["synthetic-evidence-1.0", "controlled-evidence-1.0"] = (
+        "synthetic-evidence-1.0"
+    )
 
     @model_validator(mode="after")
     def authorization(self) -> Self:
@@ -70,6 +86,26 @@ class MultimodalConfig(Record):
         return self
 
 
+class InterventionEvidence(Record):
+    version: Literal["1.0"] = "1.0"
+    status: Literal["retained", "removed", "uncertain", "altered"]
+    rationale: str = Field(min_length=1)
+    width: int = Field(gt=0)
+    height: int = Field(gt=0)
+    seed: int = Field(ge=0, le=2**32 - 1)
+    operation: str
+    parameters: dict
+    support: str
+    support_sha256: str
+    changed_support: str
+    changed_support_sha256: str
+    evidence_support: str
+    evidence_support_sha256: str
+    area_fraction: float = Field(ge=0, le=1)
+    matched_to: str | None = None
+    pair_id: str
+
+
 class SceneCondition(Record):
     sample_id: str
     task: Task
@@ -77,7 +113,7 @@ class SceneCondition(Record):
     kind: ConditionKind
     prompt: str
     choices: list[str]
-    answerable: bool
+    answerable: bool | None
     expected: str | None
     image: str | None
     image_sha256: str | None
@@ -87,11 +123,30 @@ class SceneCondition(Record):
     changed_pixels: int = Field(default=0, ge=0)
     coordinate_system: Literal["canonical_pixels"] = "canonical_pixels"
     annotation: Literal["deterministic_construction"] = "deterministic_construction"
+    intervention: InterventionEvidence | None = None
 
     @model_validator(mode="after")
     def consistent(self) -> Self:
-        if self.answerable != (self.expected is not None):
+        if (self.answerable is True) != (self.expected is not None):
             raise ValueError("Answerability and ground truth disagree")
+        if self.intervention:
+            state = self.intervention.status
+            if (state == "uncertain") != (self.answerable is None):
+                raise ValueError("Uncertain evidence requires unknown answerability")
+            if state == "removed" and self.answerable is not False:
+                raise ValueError("Removed evidence must be unanswerable")
+            if state in {"retained", "altered"} and self.answerable is not True:
+                raise ValueError("Retained or constructed altered evidence must be answerable")
+            if self.changed_pixels > self.intended_pixels:
+                raise ValueError("Changed support exceeds intended support")
+            if (
+                abs(
+                    self.intervention.area_fraction
+                    - self.intended_pixels / (self.intervention.width * self.intervention.height)
+                )
+                > 1e-12
+            ):
+                raise ValueError("Area fraction disagrees with support count")
         if self.expected is not None and self.expected not in self.choices:
             raise ValueError("Ground truth outside allowed answers")
         if (self.image is None) != (self.image_sha256 is None):
@@ -166,7 +221,7 @@ class GenerativeObservation(Record):
 
 class RateMetric(Record):
     id: str
-    version: Literal["1.0"] = "1.0"
+    version: Literal["1.0", "1.1"] = "1.0"
     population: str
     numerator: int = Field(ge=0)
     denominator: int = Field(ge=0)

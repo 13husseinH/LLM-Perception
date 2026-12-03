@@ -1,0 +1,20 @@
+{
+  "protocol": "controlled-evidence-1.0",
+  "model": {
+    "provider": "mock",
+    "model": "mock-pixels"
+  },
+  "selection": "pilot",
+  "repeat_count": 2,
+  "output": "results/m3-mock",
+  "policy": {
+    "allow_external": false,
+    "free_tier_confirmed": false,
+    "max_spend_usd": 0,
+    "max_attempts": 1,
+    "max_requests": 150,
+    "timeout_seconds": 120,
+    "interval_seconds": 0,
+    "deadline_seconds": 7200
+  }
+}

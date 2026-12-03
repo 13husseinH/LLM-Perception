@@ -32,7 +32,7 @@ jobs:
           python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: uv.lock
-      - run: uv sync --locked --group dev --extra classifiers --extra multimodal
+      - run: uv sync --locked --group dev --extra classifiers --extra multimodal --extra anthropic
       - run: uv lock --check
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
