@@ -14,6 +14,7 @@ from pathlib import Path
 from threading import Event
 from uuid import uuid4
 
+from xai_vision.controlled_scenes import generate_controlled_scenes
 from xai_vision.generative_adapters import GenerativeAdapter, ProviderError
 from xai_vision.generative_contracts import (
     Attempt,
@@ -52,7 +53,7 @@ def plan(
 
 
 def estimate(config: MultimodalConfig) -> dict:
-    conditions, _ = generate_scenes(config.seed)
+    conditions, _ = protocol_scenes(config)
     planned = plan(config, conditions)
     bound = min(len(planned) * config.policy.max_attempts, config.policy.max_requests)
     return {
@@ -71,6 +72,14 @@ def estimate(config: MultimodalConfig) -> dict:
         "external_transmission": config.model.provider != "mock",
         "note": "No calls made. Unknown cost is null, not zero. Retries consume request and spend limits.",
     }
+
+
+def protocol_scenes(config: MultimodalConfig) -> tuple[list[SceneCondition], dict[str, bytes]]:
+    return (
+        generate_controlled_scenes
+        if config.protocol == "controlled-evidence-1.0"
+        else generate_scenes
+    )(config.seed)
 
 
 class Executor:
@@ -228,8 +237,15 @@ def report(
             o.normalized.status if o.normalized else o.failure.code if o.failure else "missing"
         )
         text = o.response.text if o.response else ""
+        evidence = "Legacy M2 annotation"
+        if c.intervention:
+            d = c.intervention
+            evidence = html.escape(
+                f"{d.status}; answerable={c.answerable}; area={d.area_fraction:.4f}; intended/changed={c.intended_pixels}/{c.changed_pixels}; matched to={d.matched_to}; pair={d.pair_id}. {d.rationale}"
+            )
+            evidence += f'<br><a href="{html.escape(d.support, quote=True)}">Intended mask</a> / <a href="{html.escape(d.changed_support, quote=True)}">Changed mask</a>'
         rows.append(
-            f"<tr><td>{html.escape(o.id)}</td><td>{image}</td><td>{html.escape(c.expected or 'unknown')}</td>"
+            f"<tr><td>{html.escape(o.id)}</td><td>{image}</td><td>{evidence}</td><td>{html.escape(c.expected or ('uncertain' if c.answerable is None else 'unknown'))}</td>"
             f"<td>{html.escape(outcome)}</td><td><pre>{html.escape(text)}</pre></td></tr>"
         )
     metric_rows = "".join(
@@ -255,7 +271,14 @@ def report(
             else ". Live provider observations; inspect failures separately."
         )
         + "</p>"
-        "<h2>Observations</h2><table><tr><th>Identity</th><th>Input</th><th>Expected</th><th>Outcome</th><th>Raw text</th></tr>"
+        + (
+            "<h2>Area strata</h2><p>Fixed intended-support fractions; uncertain answerability excluded from accuracy/abstention metrics.</p><pre>"
+            + html.escape(json.dumps(metrics.get("by_area", {}), indent=2))
+            + "</pre>"
+            if "by_area" in metrics
+            else ""
+        )
+        + "<h2>Observations</h2><table><tr><th>Identity</th><th>Input</th><th>Evidence</th><th>Expected</th><th>Outcome</th><th>Raw text</th></tr>"
         + "".join(rows)
         + "</table></html>"
     )
@@ -271,7 +294,7 @@ def run_multimodal(
 ) -> Path:
     if config.model.provider != "mock" and not config.policy.allow_external:
         raise ValueError("External image transmission requires allow_external")
-    conditions, images = generate_scenes(config.seed)
+    conditions, images = protocol_scenes(config)
     planned = plan(config, conditions)
     output.mkdir(parents=True, exist_ok=False)
     started = now()
@@ -365,6 +388,15 @@ def recompute(output: Path) -> dict:
             source = safe_child(output, condition.image)
             if hashlib.sha256(source.read_bytes()).hexdigest() != condition.image_sha256:
                 raise ValueError("Condition image checksum mismatch")
+        if condition.intervention:
+            details = condition.intervention
+            for name, checksum in (
+                (details.support, details.support_sha256),
+                (details.changed_support, details.changed_support_sha256),
+                (details.evidence_support, details.evidence_support_sha256),
+            ):
+                if hashlib.sha256(safe_child(output, name).read_bytes()).hexdigest() != checksum:
+                    raise ValueError("Support mask checksum mismatch")
     observations = [
         GenerativeObservation.model_validate_json(p.read_bytes())
         for p in sorted((output / "observations").glob("*.json"))

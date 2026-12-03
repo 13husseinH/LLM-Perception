@@ -79,9 +79,13 @@ Optional OpenAI, Groq and Gemini profiles require the `multimodal` extra and exp
 
 In the recorded Gemini pilot, all **36 answerable primary cases were correct**, yet the model answered without evidence in **12 of 24 unanswerable cases**—all image-free inputs. All 60 primary requests returned responses. The repeated subset had one timeout, retained alongside a separate successful follow-up; Groq's independent run had eight quota failures. [Inspect outcomes, denominators and limitations](docs/m2-validation.md). These tiny synthetic experiments do not establish real-world reliability or a model ranking.
 
+## Controlled perturbations (M3)
+
+Run `uv run --locked python -m xai_vision.cli multimodal --config examples/m3-mock.json` for region/segmentation masks, two matched control areas, blur, noise and counterfactuals. Inspect `results/m3-mock/report.html` for evidence status, changed support and area strata. [Experiment guide](docs/m3-experiments.md) / [Model support matrix](docs/model-support.md).
+
 ## Scope and contributing
 
-M1 implements classifier experiments; M2 adds the synthetic multimodal experiment. Richer perturbations, real-data benchmarks, uncertainty-aware comparisons, durable resume and a comparison dashboard remain **planned**. Heatmaps summarize tested regions; synthetic answers and masking effects do not establish real-world reliability or internal reasoning.
+M1 implements classifier experiments; M2 adds the synthetic multimodal experiment. M3 implements richer controlled perturbations, explicit evidence/answerability records, area strata and Anthropic transport; its required live comparison status is in [M3 validation](docs/m3-validation.md). Real-data benchmarks, uncertainty-aware comparisons, durable resume and a comparison dashboard remain **planned**. Heatmaps summarize tested regions; synthetic answers and masking effects do not establish real-world reliability or internal reasoning.
 
 [Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
 

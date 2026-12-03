@@ -9,7 +9,7 @@ Use CPython 3.12, Node 22 (at least 22.12), and uv 0.13.10. Windows and Linux x8
 Install uv using its [official installation instructions](https://docs.astral.sh/uv/getting-started/installation/), then from the repository root:
 
 ```text
-uv sync --locked --group dev --extra classifiers --extra multimodal
+uv sync --locked --group dev --extra classifiers --extra multimodal --extra anthropic
 uv run --locked pre-commit install
 ```
 
@@ -54,7 +54,7 @@ uv lock --check
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked mypy
-uv run --locked --extra classifiers --extra multimodal python -m pytest
+uv run --locked --extra classifiers --extra multimodal --extra anthropic python -m pytest
 uv build
 uv run --locked python scripts/check_wheel.py
 uv run --locked pre-commit run --all-files
@@ -89,7 +89,7 @@ This starts loopback Uvicorn/Vite on temporary ports, creates a synthetic image,
 
 ## Available versus future functionality
 
-The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). M2 adds a synthetic multimodal strategy with typed responses/failures, optional provider profiles, request policies, metric recomputation and static reports; see [M2 experiments](docs/m2-experiments.md). Durable resume and broader benchmark comparison remain future milestones.
+The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). M2 adds a synthetic multimodal strategy with typed responses/failures, optional provider profiles, request policies, metric recomputation and static reports; see [M2 experiments](docs/m2-experiments.md). M3 adds controlled interventions and optional native Anthropic support; see [M3 experiments](docs/m3-experiments.md) and the [support matrix](docs/model-support.md). Durable resume and broader benchmark comparison remain future milestones.
 
 On Windows with Application Control, generated console launchers may be blocked; the equivalent `uv run --locked python -m xai_vision.cli ...` entry point is supported. No security-policy changes are needed.
 

@@ -17,6 +17,9 @@ classifiers = ["torch==2.14.1", "torchvision==0.29.1"]
 multimodal = [
     "openai>=2,<3",
 ]
+anthropic = [
+    "anthropic>=0.79,<1",
+]
 
 [project.scripts]
 xai-vision = "xai_vision.cli:main"

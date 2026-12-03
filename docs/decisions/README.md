@@ -29,3 +29,4 @@ The initial five decisions were accepted by the user on 2026-11-27. Acceptance a
 4. [Reproducible tooling](0004-reproducible-tooling.md)
 5. [Versioned experimental evidence](0005-versioned-experimental-evidence.md)
 6. [Bounded synthetic multimodal pilot](0006-multimodal-pilot.md)
+7. [Controlled evidence and answerability](0007-controlled-evidence.md)

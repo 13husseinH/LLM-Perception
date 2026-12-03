@@ -58,6 +58,7 @@ def main() -> None:
         if args.command == "multimodal":
             from xai_vision.generative_adapters import (
                 API_KEY_VARIABLES,
+                AnthropicAdapter,
                 ChatCompletionsAdapter,
                 GenerativeAdapter,
                 MockGenerative,
@@ -87,7 +88,11 @@ def main() -> None:
                     ),
                     "",
                 )
-                adapter = ChatCompletionsAdapter(config.model, api_key)
+                adapter = (
+                    AnthropicAdapter
+                    if config.model.provider == "anthropic"
+                    else ChatCompletionsAdapter
+                )(config.model, api_key)
             output = run_multimodal(config, adapter, args.output or Path(config.output))
             print(output)
             if json.loads((output / "run.json").read_bytes())["status"] != "completed":

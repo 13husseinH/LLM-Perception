@@ -9,10 +9,15 @@ import sys
 import pytest
 
 from xai_vision import cli
-from xai_vision.generative_adapters import API_KEY_VARIABLES, ChatCompletionsAdapter
+from xai_vision.generative_adapters import (
+    API_KEY_VARIABLES,
+    AnthropicAdapter,
+    ChatCompletionsAdapter,
+)
 from xai_vision.generative_contracts import GenerativeModel, MultimodalConfig, RequestPolicy
 
 PROFILES = [
+    ("anthropic", "claude-haiku-4-5-20251001"),
     ("gemini", "gemini-3.1-flash-lite"),
     ("groq", "qwen/qwen3.8-27b"),
     ("openai", "gpt-4.1-mini"),
@@ -38,7 +43,9 @@ PROFILES = [
 )
 def test_invalid_credentials_fail_safely(provider, model, key):
     with pytest.raises(ValueError) as caught:
-        ChatCompletionsAdapter(GenerativeModel(provider=provider, model=model), key)
+        (AnthropicAdapter if provider == "anthropic" else ChatCompletionsAdapter)(
+            GenerativeModel(provider=provider, model=model), key
+        )
     assert str(caught.value) == (
         f"Set {' or '.join(API_KEY_VARIABLES[provider])} to a non-placeholder API key "
         "without whitespace or non-ASCII characters"
@@ -80,7 +87,11 @@ def test_cli_resolves_selected_variable_at_execution(
         assert api_key == sentinel
         raise RuntimeError("client boundary reached")
 
-    monkeypatch.setattr("xai_vision.generative_adapters.ChatCompletionsAdapter", capture)
+    monkeypatch.setattr(
+        "xai_vision.generative_adapters."
+        + ("AnthropicAdapter" if provider == "anthropic" else "ChatCompletionsAdapter"),
+        capture,
+    )
     with pytest.raises(SystemExit, match="1"):
         cli.main()
     captured = capsys.readouterr()
