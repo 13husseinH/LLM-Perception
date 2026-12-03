@@ -20,7 +20,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
-| M3 | complete | blocked ([live requirements](docs/m3-validation.md)) | not_started | not_opened | feat/m3-controlled-perturbations; M2 |
+| M3 | complete | blocked ([live requirements](docs/m3-validation.md)) | remote_verified | open ([#14](https://github.com/13husseinH/XAI-Vision/pull/14)) | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
@@ -33,9 +33,9 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 - Authorized work: complete M3, commit/push, open a PR, and merge only after all acceptance criteria, latest-head checks and applicable review requirements pass. Synthetic-only live calls require confirmed no-cost usage. Stop at M3.
 - Base/dependencies: `feat/m3-controlled-perturbations` from fetched `origin/main` at `030ea0e`; M2 and credential fixes merged; no existing M3 work or unmerged dependency found.
 - Implementation: complete. Versioned M3 controls, evidence/answerability, area strata/counterfactuals, native Anthropic SDK, local VLM integration guidance and support matrix delivered; M2 remains available. See [M3 validation](docs/m3-validation.md).
-- Validation: offline suite passed (166 tests, 95.96% branch-inclusive coverage), lint/format/type/lock checks, wheel/installed CLI checks, all hooks, and frontend checks/build (7 tests). Mock CLI pilot/recomputation passed. Required two-configuration live comparison is blocked: no Groq/Gemini credentials in process/user environment or root `.env`, and current no-cost account status not confirmed. No live calls made. Exact completion steps are documented.
+- Validation: offline suite passed (166 tests, 95.96% branch-inclusive coverage), lint/format/type/lock checks, wheel/installed CLI checks, all hooks, and frontend checks/build (7 tests). Mock CLI pilot/recomputation passed. Required two-configuration live comparison is blocked: no Groq/Gemini credentials in process/user environment or root `.env`, despite user-confirmed no-cost projects and explicit $0 synthetic-only authorization. The supplied root `.env` remains absent; no further spending approval is needed. No live calls made. Exact completion steps are documented.
 - Security: new optional SDK dependencies reviewed; no secrets/results tracked. Focused cross-spawn lock update resolves a critical Windows advisory found during validation; frontend audit now clean. No policy/settings changes.
-- Delivery/merge: preparing authorized PR; leave it unmerged until actual M3 live evidence and latest-head CI/review requirements pass. Main remains at `030ea0e`. M4 remains not_started.
+- Delivery/merge: implementation `156fca9` pushed and remote-verified; [PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) open. Latest-head CI tracked on the PR. Leave unmerged until actual M3 live evidence and latest-head CI/review requirements pass. Main remains at `030ea0e`. M4 remains not_started.
 
 ## Shared delivery requirements
 

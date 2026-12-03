@@ -30,9 +30,9 @@ The actual CLI mock pilot is retained locally in ignored `results/m3-mock-final`
 
 ## Exact live blocker and completion steps
 
-No `GROQ_API_KEY`, `XAI_GEMINI_API_KEY` or `GEMINI_API_KEY` was available in the process or Windows user environment, and the repository root `.env` was absent. Current account no-cost status was not established. No M3 live requests, paid calls or credential values were produced during this implementation.
+The user confirmed Groq and Gemini no-cost tiers and authorized synthetic-only M3 validation at a $0 budget via `uv run --env-file .env`. However, the supplied `C:\Users\hhg51\Downloads\XAI-Vision\.env` remained absent on recheck; no relevant credentials were available in the process or Windows user environment. The remaining blocker is credential availability, not spending approval. No M3 live requests, paid calls or credential values were produced during this implementation.
 
-To finish, provide credentials through an environment available to the CLI or a local ignored dotenv file, and confirm that the corresponding Groq/Gemini projects are on no-cost tiers with enough quota for **150 attempts per provider (135 image requests, 15 text-only requests)**. Give the agent only the variable names/file path and billing confirmation, never secret values in chat. If those models are unavailable, a replacement configuration requires capability review and a recorded protocol deviation; do not silently relabel it. Paid use needs a separately approved budget and conservative per-attempt cost bound.
+To finish, provide credentials through an environment available to the CLI or a local ignored dotenv file, using the already confirmed no-cost Groq/Gemini projects, with enough quota for **150 attempts per provider (135 image requests, 15 text-only requests)**. Give the agent only the variable names/file path and billing confirmation, never secret values in chat. If those models are unavailable, a replacement configuration requires capability review and a recorded protocol deviation; do not silently relabel it. Paid use needs a separately approved budget and conservative per-attempt cost bound.
 
 Then create ignored local copies of `examples/m3-groq.json` and `examples/m3-gemini.json`, setting only `allow_external` and `free_tier_confirmed` true after confirmation, keeping `max_spend_usd` zero. Execute the frozen pilot with new output directories:
 
@@ -49,3 +49,7 @@ Retain observations, failures, effective model IDs/settings, hashes and repetiti
 ## Limits
 
 The benchmark is synthetic, with fixed upper-panel questions and lower-panel controls. Equal area/shape does not remove position/content confounding. The full source set retains M2's 23 unique images among 24 records and no cross-split duplicates at the default seed. Blur/noise/segmentation answerability is intentionally unknown. No GPU/local-server, Anthropic live, uncertainty interval, real-data benchmark, resume, or dashboard validation is claimed. Those distinctions are preserved in the support matrix; M4 has not begun.
+
+## PR delivery
+
+[PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) is open from `feat/m3-controlled-perturbations`, based on `030ea0e`. Implementation commit `156fca9` was pushed and its remote hash verified. Latest-head CI is tracked on the PR; merge remains blocked by required live validation. GitHub reported main unprotected; no repository settings were changed. An initial push was rejected by email privacy protection; the unpushed commit was amended using the same account's established noreply address from earlier repository commits, without changing identity configuration or disabling protection.
