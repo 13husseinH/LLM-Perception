@@ -53,6 +53,8 @@ def main() -> None:
     multimodal.add_argument("--dry-run", action="store_true")
     offline = sub.add_parser("multimodal-report", help="Recompute M2 metrics without inference")
     offline.add_argument("--run", required=True, type=Path)
+    reliability = sub.add_parser("reliability-report", help="Analyze an M3 observation CSV offline")
+    reliability.add_argument("--observations", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.command == "multimodal":
@@ -99,6 +101,10 @@ def main() -> None:
                 raise RuntimeError(
                     "Experiment completed with operational failures; inspect run artifacts"
                 )
+        elif args.command == "reliability-report":
+            from xai_vision.reliability_report import report
+
+            print(json.dumps(report(args.observations), indent=2))
         elif args.command == "multimodal-report":
             from xai_vision.multimodal import recompute
 
