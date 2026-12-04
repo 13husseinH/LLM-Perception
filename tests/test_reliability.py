@@ -134,6 +134,7 @@ def test_conditional_selection_and_failures():
     assert metrics["perturbed_accuracy"]["contrast"]["value"] == 1 / 3
     assert metrics["accuracy_given_correct"]["contrast"]["value"] == 1 / 2
     assert metrics["accuracy_given_correct"]["pair_coverage"]["value"] == 2 / 4
+    assert metrics["consistency_given_correct"]["contrast"]["value"] == 1 / 2
     assert metrics["abstention_difference"]["contrast"]["value"] == 1
 
 

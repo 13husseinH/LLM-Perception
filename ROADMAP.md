@@ -21,7 +21,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
 | M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation and evidence merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14), [#15](https://github.com/13husseinH/XAI-Vision/pull/15)); cooldown fix merged ([#17](https://github.com/13husseinH/XAI-Vision/pull/17)) | fix/m3-provider-cooldowns; merged M3 at 29e077b |
-| M4 | complete | in_progress | local_commits | not_opened | feat/m4-reliability-metrics; M3 |
+| M4 | complete | [Offline validation](docs/m4-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/18/checks) | remote_verified | open ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
 | M7 | not_started | not_started | not_started | not_opened | release/m7-public-release; M6 |
@@ -30,7 +30,7 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-M4 runs offline against the 300 published M3 observations. The feature branch starts from merged PR #17 at `4e29eac`. See the [M4 validation and metric definitions](docs/m4-validation.md) for pair eligibility, image-clustered intervals, fixture evidence and coverage limitations. M5 awaits separate authorization.
+M4 is open for review in [PR #18](https://github.com/13husseinH/XAI-Vision/pull/18), based on merged PR #17 at `4e29eac`. The [validation report](docs/m4-validation.md) accounts for 300 published observations and 41/120 qualifying primary provider pairs. Local verification includes the full offline suite, lint, formatting, types, build, installed CLI and redacted repository hooks. The [PR checks](https://github.com/13husseinH/XAI-Vision/pull/18/checks) track CI on the latest revision. M5 awaits separate authorization.
 
 ## Shared delivery requirements
 

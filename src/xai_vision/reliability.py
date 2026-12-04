@@ -28,6 +28,7 @@ POPULATIONS = {
     "end_to_end_success": "planned requests with known answerability",
     "pair_coverage": "all candidate pairs",
     "consistency": "pairs with two substantive answers",
+    "consistency_given_correct": "pairs with a correct original and a substantive control answer",
     "perturbed_accuracy": "pairs with two responses and answerable perturbed condition",
     "accuracy_given_correct": "observed perturbed responses with a correct original answer",
     "abstention_difference": "matched relevant/control pairs with two observed responses",
@@ -165,7 +166,7 @@ def paired(metric: str, pairs: Pairs, score: Callable[[Response, Response], int 
             exclusions["operational_failure_on_either_side"] += 1
         elif metric == "provider_success_difference":
             exclusions["uncertain_annotation"] += 1
-        elif metric == "accuracy_given_correct":
+        elif metric in {"accuracy_given_correct", "consistency_given_correct"} and not a.correct:
             exclusions["original_not_correct"] += 1
         else:
             exclusions["ineligible_response_status"] += 1
@@ -195,6 +196,11 @@ def controls(rows: list[Response]) -> dict:
                 "perturbed_accuracy",
                 original,
                 lambda a, b: b.correct if a.observed and b.observed else None,
+            ),
+            "consistency_given_correct": paired(
+                "consistency_given_correct",
+                original,
+                lambda a, b: a.answer == b.answer if a.correct and b.outcome == "answer" else None,
             ),
             "accuracy_given_correct": paired(
                 "accuracy_given_correct",
