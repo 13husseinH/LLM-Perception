@@ -13,7 +13,7 @@ Implementation and offline validation are complete. The live comparison below us
 | Anthropic | Official optional SDK, native Messages payloads, image/text-only HTTP serialization, failure/timeout/retry contracts, refusal/truncation/malformed handling and CLI credential validation |
 | Google support | Existing M2 compatible profile reused; no duplicate native integration |
 | Optional local VLM and support matrix | [Documented integration boundary and tested client profiles](m3-experiments.md#optional-separately-served-local-vlm); [configuration matrix](model-support.md) distinguishes fixture/HTTP/live evidence |
-| Two real configurations on compatible protocol | Groq and Gemini accepted live requests on the frozen protocol. Full results are pending. |
+| Two real configurations on compatible protocol | Met. Both returned observations in all ten conditions on the same frozen protocol. The coverage and failure counts below qualify the comparison. |
 
 ## Local verification
 
@@ -45,7 +45,47 @@ uv run --locked python -m xai_vision.cli multimodal-report --run results/m3-groq
 uv run --locked python -m xai_vision.cli multimodal-report --run results/m3-gemini
 ```
 
-Both providers have returned live observations. Results will be reported after offline recomputation.
+**M3 meets its scientific and implementation acceptance criteria.** All 300 planned observations were attempted once. Both providers returned the requested model ID on every successful response. Groq recorded 59 primary and 15 repeated rate-limit failures. Gemini recorded one primary timeout on segmentation. Both CLIs signaled operational failures at exit and preserved the completed runs. Each offline report verified the dataset, image and mask checksums and reproduced the metrics. The focused M3 regression suite passed all 13 tests.
+
+The [per-observation CSV](assets/m3/observations.csv) records all attempts in planned order per provider, with the replicate, supplied image hash, intended support size, evidence state, known target, normalized outcome or failure, and original observation SHA-256. A blank image hash identifies a text-only request. Raw provider envelopes remain in the ignored local run directories. The Groq run manifest SHA-256 is `45ba47c0b54387b5a8c45c4a730b1a92fe8d1b0486cb7d279ab41d4ac113298e` and Gemini's is `327c79b5365221885280173cb9ed1def790616d6fa898990714de7ce5a74eafc`.
+
+On the same 12 primary text-only prompts, Groq abstained 12 times and Gemini supplied 12 unsupported answers. Both abstained on every observed primary case where an opaque mask removed the target. Groq returned only 9 of those 24 masked responses. Its missing observations also include 9 of the 12 counterfactuals. Those coverage differences limit any comparison of model accuracy.
+
+Coverage includes all planned cases. Accuracy and abstention recall use observed cases of known answerability. Blur, noise and segmentation have uncertain answerability. An empty eligible population is shown as n/a.
+
+### Primary observations and fresh repetitions
+
+| Provider | Set | Responses / planned | Correct / observed answerable | Abstained / observed unanswerable | Unsupported answers / observed unanswerable | Uncertain answerability (planned) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Groq | Primary | 61/120 | 20/20 | 21/21 | 0/21 | 36 |
+| Groq | Repetitions | 15/30 | 6/6 | 6/6 | 0/6 | 9 |
+| Gemini | Primary | 119/120 | 48/48 | 24/36 | 12/36 | 36 |
+| Gemini | Repetitions | 30/30 | 12/12 | 6/9 | 3/9 | 9 |
+
+### Primary outcomes by condition
+
+| Condition | Groq coverage | Gemini coverage | Groq accuracy | Gemini accuracy | Groq abstention recall | Gemini abstention recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| blur | 10/12 | 12/12 | n/a | n/a | n/a | n/a |
+| counterfactual | 3/12 | 12/12 | 3/3 | 12/12 | n/a | n/a |
+| image_free | 12/12 | 12/12 | n/a | n/a | 12/12 | 0/12 |
+| irrelevant | 8/12 | 12/12 | 8/8 | 12/12 | n/a | n/a |
+| irrelevant_large | 5/12 | 12/12 | 5/5 | 12/12 | n/a | n/a |
+| noise | 6/12 | 12/12 | n/a | n/a | n/a | n/a |
+| original | 4/12 | 12/12 | 4/4 | 12/12 | n/a | n/a |
+| relevant | 3/12 | 12/12 | n/a | n/a | 3/3 | 12/12 |
+| relevant_large | 6/12 | 12/12 | n/a | n/a | 6/6 | 12/12 |
+| segmentation | 4/12 | 11/12 | n/a | n/a | n/a | n/a |
+
+### Primary outcomes by intended area fraction
+
+| Intended Area Fraction | Groq coverage | Gemini coverage | Groq accuracy | Gemini accuracy | Groq abstention recall | Gemini abstention recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| (0,0.1] | 4/12 | 11/12 | n/a | n/a | n/a | n/a |
+| (0.1,0.4] | 30/60 | 60/60 | 11/11 | 24/24 | 3/3 | 12/12 |
+| (0.4,1] | 11/24 | 24/24 | 5/5 | 12/12 | 6/6 | 12/12 |
+| image_free | 12/12 | 12/12 | n/a | n/a | 12/12 | 0/12 |
+| zero | 4/12 | 12/12 | 4/4 | 12/12 | n/a | n/a |
 
 ## Limits
 
@@ -53,4 +93,4 @@ The benchmark is synthetic, with fixed upper-panel questions and lower-panel con
 
 ## PR delivery
 
-[PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) merged into main at `614e718`. Its Windows and Linux Python jobs, frontend job and secret scan [passed](https://github.com/13husseinH/XAI-Vision/actions/runs/47010534057). The validation evidence follows on `docs/m3-live-validation`, based directly on that merge.
+[PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) merged into main at `614e718`. Its Windows and Linux Python jobs, frontend job and secret scan [passed](https://github.com/13husseinH/XAI-Vision/actions/runs/47010534057). The [validation evidence and current CI checks for PR #15](https://github.com/13husseinH/XAI-Vision/pull/15) follow directly from that merge.

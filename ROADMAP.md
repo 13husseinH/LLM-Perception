@@ -20,7 +20,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
-| M3 | complete | in_progress ([live comparison](docs/m3-validation.md)) | remote_verified | merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14)) | feat/m3-controlled-perturbations; M2 |
+| M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14)), [evidence PR #15](https://github.com/13husseinH/XAI-Vision/pull/15) | feat/m3-controlled-perturbations; M2 |
 | M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
@@ -31,8 +31,8 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 ### Active handoff
 
 - M3 implementation merged in [PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) at `614e718`. Local main and the evidence branch start from that verified merge. The implementation PR passed CI.
-- Both confirmed no-cost accounts are running the frozen synthetic-only comparison with a $0 paid budget. Dataset and plan hashes match across providers. The [validation record](docs/m3-validation.md) includes the settings, prior offline checks and remaining live evidence.
-- The follow-up branch is `docs/m3-live-validation` against main. M4 remains unstarted.
+- The [live comparison](docs/m3-validation.md) completes the M3 acceptance evidence. Groq and Gemini each attempted 120 primary and 30 repeat observations using identical synthetic inputs, one attempt per observation and a $0 paid budget. Groq returned 61 primary and 15 repeat responses, with 74 rate limits. Gemini returned 119 primary and 30 repeat responses, with one timeout. Both reports recomputed offline.
+- [Evidence PR #15 and latest checks](https://github.com/13husseinH/XAI-Vision/pull/15) track delivery from `docs/m3-live-validation` against main. M4 reliability metrics is the next milestone and remains unstarted.
 
 ## Shared delivery requirements
 
@@ -120,7 +120,7 @@ Tasks:
 - [x] Add Anthropic support using the common contract suite and record effective image/generation settings; Google-compatible support moved to M2 under explicit user authorization, with native Google integration only if a concrete capability requires it.
 - [x] Document optional separately served local VLM path and tested dependency profiles; no mandatory GPU environment.
 - [x] Maintain implemented/mock-tested/live-tested model configuration matrix.
-- [ ] Validate at least two real generative configurations across available adapters on a compatible protocol.
+- [x] Validate at least two real generative configurations across available adapters on a compatible protocol.
 
 **Acceptance:** support/clipping/geometry/reproducibility invariants hold; controls meet area/overlap rules; adapter additions do not alter scientific engine logic; unsupported parameters fail; two-model comparison records deviations and actual evidence.
 
