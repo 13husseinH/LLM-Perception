@@ -1,6 +1,6 @@
 # M3 validation and delivery
 
-Implementation and offline validation are complete. **Required live validation is blocked; M3 must remain unmerged.** The M2 pilots do not substitute for the new controlled protocol.
+Implementation and offline validation are complete. The live comparison below uses the M3 protocol on the merged implementation.
 
 ## Acceptance evidence
 
@@ -13,7 +13,7 @@ Implementation and offline validation are complete. **Required live validation i
 | Anthropic | Official optional SDK, native Messages payloads, image/text-only HTTP serialization, failure/timeout/retry contracts, refusal/truncation/malformed handling and CLI credential validation |
 | Google support | Existing M2 compatible profile reused; no duplicate native integration |
 | Optional local VLM and support matrix | [Documented integration boundary and tested client profiles](m3-experiments.md#optional-separately-served-local-vlm); [configuration matrix](model-support.md) distinguishes fixture/HTTP/live evidence |
-| Two real configurations on compatible protocol | **Blocked** on credentials and current no-cost confirmation; frozen Groq/Gemini configurations prepared |
+| Two real configurations on compatible protocol | Groq and Gemini accepted live requests on the frozen protocol. Full results are pending. |
 
 ## Local verification
 
@@ -28,23 +28,24 @@ Implementation and offline validation are complete. **Required live validation i
 
 The actual CLI mock pilot is retained locally in ignored `results/m3-mock-final`. It completed 120 primary and 30 fresh repeated observations, and offline recomputation succeeded. Primary known-answerable accuracy is 48/48; known-unanswerable abstention is 36/36; all 120 requests returned outcomes. The 36 uncertain-answerability observations remain in coverage: the simple pixel reader produces 12 invalid answers among those cases, preserved as invalid rather than reclassified. Repeats have 12/12 correct known-answerable and 9/9 abstained known-unanswerable cases, with nine uncertain cases and three invalid outputs. These are fixture results, not learned-model performance.
 
-## Exact live blocker and completion steps
+## Live comparison on 2026-12-04
 
-The user confirmed Groq and Gemini no-cost tiers and authorized synthetic-only M3 validation at a $0 budget via `uv run --env-file .env`. However, the supplied `C:\Users\hhg51\Downloads\XAI-Vision\.env` remained absent on recheck; no relevant credentials were available in the process or Windows user environment. The remaining blocker is credential availability, not spending approval. No M3 live requests, paid calls or credential values were produced during this implementation.
+Both pilots used the clean merge commit `614e718f96dbcae28c5a20743fb35c0862bcb7f3`, Python 3.12.16, OpenAI SDK 2.54.0 and seed 20261128. The account owner confirmed no-cost use for both projects. Each approved local configuration differs from its committed example only in the two consent flags. The paid budget was $0. Provider billing is unavailable in the run artifacts.
 
-To finish, provide credentials through an environment available to the CLI or a local ignored dotenv file, using the already confirmed no-cost Groq/Gemini projects, with enough quota for **150 attempts per provider (135 image requests, 15 text-only requests)**. Give the agent only the variable names/file path and billing confirmation, never secret values in chat. If those models are unavailable, a replacement configuration requires capability review and a recorded protocol deviation; do not silently relabel it. Paid use needs a separately approved budget and conservative per-attempt cost bound.
+The dataset manifests match byte for byte across providers (SHA-256 `86659ca44dfe509f15fd05c55131f78283bad17294250828b3ddad4c430a130f`). They identify the prompts, expected answers, images and masks by condition. The shuffled plans also match (SHA-256 `94c36aa4cef73add688c39ca10af17b3d2af53034f1eef0e54fc47f7f02226a2`). Each plan covers 12 synthetic scenes across ten conditions, with 120 primary observations and 30 fresh repetitions on scenes 00, 08 and 16. Of the 150 planned requests, 135 contain a synthetic 256 by 256 RGB PNG and 15 are text-only controls.
 
-Then create ignored local copies of `examples/m3-groq.json` and `examples/m3-gemini.json`, setting only `allow_external` and `free_tier_confirmed` true after confirmation, keeping `max_spend_usd` zero. Execute the frozen pilot with new output directories:
+Both configurations use temperature 0, a 128-token output cap, one attempt per observation, a 120-second timeout and a two-hour deadline. Groq requests `qwen/qwen3.8-27b` with thinking disabled and 20-second spacing. Gemini requests `gemini-3.1-flash-lite` with minimal thinking and five-second spacing. Each provider processes one request at a time.
+
+The runs use the ignored configurations and output directories from the [experiment guide](m3-experiments.md). After setting the consent flags on copies of the examples, use new output directories for each run.
 
 ```text
-uv run --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m3-groq-approved.json --dry-run
-uv run --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m3-groq-approved.json
-uv run --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m3-gemini-approved.json
+uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m3-groq-approved.json
+uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m3-gemini-approved.json
 uv run --locked python -m xai_vision.cli multimodal-report --run results/m3-groq
 uv run --locked python -m xai_vision.cli multimodal-report --run results/m3-gemini
 ```
 
-Retain observations, failures, effective model IDs/settings, hashes and repetitions separately. Compare protocol/seed/selection/input hashes before reporting coverage and per-condition/area outcomes; record thinking and pacing deviations. Do not erase quota/timeouts or pool follow-ups into original results. Update this record and the support matrix with actual evidence, rerun affected checks, push, verify all latest-head CI/review requirements, then merge and fast-forward local main. Until then, the PR stays open and main remains unchanged.
+Both providers have returned live observations. Results will be reported after offline recomputation.
 
 ## Limits
 
@@ -52,4 +53,4 @@ The benchmark is synthetic, with fixed upper-panel questions and lower-panel con
 
 ## PR delivery
 
-[PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) is open from `feat/m3-controlled-perturbations`, based on `030ea0e`. Implementation commit `156fca9` was pushed and its remote hash verified. Latest-head CI is tracked on the PR; merge remains blocked by required live validation. GitHub reported main unprotected; no repository settings were changed. An initial push was rejected by email privacy protection; the unpushed commit was amended using the same account's established noreply address from earlier repository commits, without changing identity configuration or disabling protection.
+[PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) merged into main at `614e718`. Its Windows and Linux Python jobs, frontend job and secret scan [passed](https://github.com/13husseinH/XAI-Vision/actions/runs/47010534057). The validation evidence follows on `docs/m3-live-validation`, based directly on that merge.
