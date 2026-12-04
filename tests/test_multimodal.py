@@ -306,6 +306,31 @@ def test_budget_cancellation_deadline_and_retry_after():
     assert obs.failure.code == "budget" and not obs.attempts
 
 
+@pytest.mark.parametrize("delay", [4, 121])
+def test_retry_after_delays_next_observation_without_retry(delay):
+    error = ProviderError(RequestFailure(code="rate_limit", retryable=True), delay)
+    adapter = Scripted([error, None])
+    executor, first, timer = execute(adapter, RequestPolicy(max_attempts=1))
+    assert first.failure.code == "rate_limit" and len(first.attempts) == 1
+    assert timer.value == 0
+    c = generate_scenes(1)[0][3]
+    second = executor.execute(c, 1, None)
+    assert timer.value == delay
+    assert adapter.calls == 2 and second.response is not None
+    assert len(second.attempts) == 1
+
+
+@pytest.mark.parametrize("delay", [121, float("inf")])
+def test_retry_after_beyond_deadline_prevents_next_observation(delay):
+    error = ProviderError(RequestFailure(code="rate_limit", retryable=True), delay)
+    adapter = Scripted([error, None])
+    executor, first, timer = execute(adapter, RequestPolicy(max_attempts=1, deadline_seconds=120))
+    assert first.failure.code == "rate_limit"
+    second = executor.execute(generate_scenes(1)[0][3], 1, None)
+    assert second.failure.code == "deadline" and not second.attempts
+    assert adapter.calls == 1 and timer.value == 0
+
+
 def metric(group, name):
     return next(m for m in group["metrics"] if m["id"] == name)
 

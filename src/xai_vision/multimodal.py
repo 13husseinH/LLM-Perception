@@ -172,7 +172,10 @@ class Executor:
                     else None,
                 )
             )
-            self.next_call = self.clock() + p.interval_seconds
+            # Retry-After also constrains the next observation when this one has
+            # exhausted its attempts or its delay exceeds the retry limit.
+            cooldown = retry_delay if math.isfinite(retry_delay) else math.inf
+            self.next_call = self.clock() + max(p.interval_seconds, cooldown)
             if response is not None or failure is None or not failure.retryable:
                 break
             backoff = min(p.max_retry_delay_seconds, 2 ** (number - 1) + random.random())

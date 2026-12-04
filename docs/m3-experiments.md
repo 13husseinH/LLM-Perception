@@ -50,6 +50,8 @@ Anthropic uses its native official SDK and Messages API, not an OpenAI compatibi
 
 Primary references checked during implementation: [Anthropic Messages](https://platform.claude.com/docs/en/api/messages), [Haiku 4.5 capabilities](https://platform.claude.com/docs/en/models/haiku-4-5/overview), [model lifecycle](https://platform.claude.com/docs/en/about-claude/model-deprecations), [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), and [Groq billing](https://console.groq.com/docs/billing-faqs). Google-compatible support was already delivered in M2 and is reused unchanged.
 
+Provider `Retry-After` delays constrain both retries and subsequent observations. A delay beyond the configured retry limit makes the current observation nonretryable, but does not permit sending a different observation during the cooldown. If the cooldown extends beyond the run deadline, remaining observations receive deadline outcomes without provider calls. This transport correction was identified during M3 live validation; scientific inputs and metric semantics are unchanged.
+
 ## Optional separately served local VLM
 
 Keep model serving in a separate environment/process on literal loopback. Select a vision-capable server/model only after checking its model license, hardware needs and image/text-only contract. Pin the server version, model revision, tokenizer/template, image resizing, generation settings and weights hash in a local deployment manifest. Do not enable remote model code or install GPU packages into the locked XAI-Vision environment.
