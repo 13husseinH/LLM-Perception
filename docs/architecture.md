@@ -20,6 +20,8 @@ M2 adds `generative_contracts.py`, `generative_adapters.py`, `scenes.py`, `gener
 
 M3 adds `perturbations.py` for explicit binary support and `controlled_scenes.py` for the separately versioned controlled protocol. Native Anthropic transport is an optional `anthropic` extra. The common executor remains provider-independent. M3 reports retain evidence status, uncertain answerability, support artifacts and area strata; see [M3 experiments](m3-experiments.md) and [ADR 0007](decisions/0007-controlled-evidence.md). Live comparison status is separate from implementation in [M3 validation](m3-validation.md).
 
+M8 adds `answer_parsing.py`, a pure, versioned parser (`leading-answer-1.0`) for the [M8 protocol](m8-protocol.md). It reads one returned response, never the condition, and doesn't replace `generative_metrics.normalize`. The strict `bounded-token-1.0` parser stays the one recorded in M5 and M7 journals.
+
 ## Target system
 
 ```mermaid
