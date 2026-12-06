@@ -25,6 +25,8 @@ def execute(
     free_tier_confirmed: bool = False,
     max_new: int = 100,
     cancelled: Callable[[], bool] = lambda: False,
+    mock_interval_seconds: float = 0,
+    on_commit: Callable[[], None] | None = None,
 ) -> dict:
     manifest, views = load_benchmark(manifest_path)
     profile = adapter.describe()
@@ -36,7 +38,9 @@ def execute(
     if not 0 <= replicate <= 999 or not 0 <= max_new <= 100:
         raise ValueError("Invalid replicate or request limit")
     protocol, plan = request_plan(manifest, profile, replicate)
-    interval = 6 if external else 0
+    if not 0 <= mock_interval_seconds <= 1 or (external and mock_interval_seconds):
+        raise ValueError("Invalid local fixture pacing")
+    interval = 6 if external else mock_interval_seconds
     settings = dict(
         protocol=protocol,
         profile=profile,
@@ -139,6 +143,8 @@ def execute(
                     save_case(db, row)
                     set_meta(db, "progress", progress)
                 sent += 1
+                if on_commit is not None:
+                    on_commit()
             else:
                 progress["status"] = "finished"
         except KeyboardInterrupt:

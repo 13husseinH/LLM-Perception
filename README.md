@@ -89,6 +89,8 @@ M4 adds offline reliability reports with metric denominators, operational failur
 
 M5 adds a frozen benchmark of 50 CC0 museum photographs, transactional SQLite resume and portable JSON/CSV results. [Run the museum benchmark](docs/m5-benchmark.md).
 
+Open the local dashboard at `/dashboard` to inspect an image beside its control, filter failures, compare saved runs, and download JSON, CSV or HTML. Both recorded M5 runs are included. [Dashboard setup and walkthrough](docs/m6-dashboard.md)
+
 [Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
 
 MIT licensed. VLMEvalKit is a read-only architectural reference, not a runtime dependency or fork. Model and dataset rights are separate from source licensing. CI badges/logs for a private repository may require sign-in.
