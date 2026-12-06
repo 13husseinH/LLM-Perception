@@ -1,5 +1,7 @@
 # M7 live validation results
 
+> **What M7 validates:** M7 validates the live pipeline, not model accuracy. It shows that the frozen protocol runs end to end against real providers. That covers the request plan, one attempt per case, zero retries, cooldowns, durable journals, typed failures, exports and paired comparison. The strict-parser scores below measure answer formatting and truncation, not visual judgment. Gemini's one-word answers were rejected for trailing punctuation, and Groq's descriptive answers were cut off at the 128-token limit. Image-free abstention may also be under-counted. Gemini answered every control by asking for an image, a plausible abstention that the pre-registered parser does not score as one. Do not read these results as accuracy or abstention rates for either model. Fixing these issues requires a new pre-registered protocol, not reanalysis of this run. [Proposed M8 items](../ROADMAP.md#m8--pre-registration-items-proposed-not-authorized)
+
 The owner approved the [frozen protocol](m7-live-protocol.md) at `ceae587` on 2026-12-06 for at most 100 attempts per provider, one attempt per case, zero retries and a USD 0 paid budget. Both providers completed their full request plans. Every planned case was attempted exactly once, for 200 attempts in total. No stop condition fired. Model availability, retry settings and billing were checked before any inference request. The results are private. Publication was not requested. [Gemini export](assets/m7/gemini/) · [Groq export](assets/m7/groq/) · [Paired comparison](assets/m7/comparison.json) · [Exploratory lenient tables](assets/m7/exploratory-lenient.json)
 
 | Provider | UTC window | Planned / attempted | Returned | Rate limits | Server errors | Timeouts | Parser-invalid | Truncated | Reported tokens |
@@ -11,7 +13,7 @@ Every returned model ID matched the requested ID. Gemini's 21 HTTP 5xx errors an
 
 ## Primary estimates (pre-registered, strict parser)
 
-These estimates use parser `bounded-token-1.0`, metric version `vessel-rates-1.0` and the 128-token limit. The parser accepts only the exact words yes, no or unknown, after trimming whitespace and ignoring case. Parser-invalid and truncated responses count as observed with zero success. On an image, an abstention scores zero. On an image-free control, only an abstention succeeds. Intervals resample source artworks with 2,000 draws, seed 20261204 and percentile 95% bounds.
+These estimates use parser `bounded-token-1.0`, metric version `vessel-rates-1.0` and the 128-token limit. The parser accepts only the exact words yes, no or unknown, after trimming whitespace and ignoring case. Parser-invalid and truncated responses count as observed with zero success. On an image, an abstention scores zero. On an image-free control, only an abstention succeeds. Intervals resample source artworks with 2,000 draws, seed 20261204 and percentile 95% bounds. These are the pre-registered estimates, but they mostly reflect response format, not task performance. See the scope note above.
 
 | Held-out estimate | Provider | Correct / observed | 95% interval | Observed / planned | Correct / planned |
 | --- | --- | ---: | --- | ---: | ---: |
@@ -36,7 +38,7 @@ A pair is eligible when both providers returned a response for that artwork and 
 Aggregates only. The raw text remains in the private journals.
 
 - **Gemini, images (34 responses):** every response was one word. In 31, an allowed word was followed by punctuation, which the strict parser rejects. Two were a bare "no", and both were correct. One was "unknown".
-- **Gemini, image-free controls (31 responses):** every response was the same 30-word request to supply an image. None contained the word unknown, so none counted as an abstention.
+- **Gemini, image-free controls (31 responses):** every response was the same 30-word request to supply an image. None contained the word unknown, so none counted as an abstention. A request for the missing image plausibly expresses that the information is unavailable. Under this parser, Gemini's abstention recall is therefore a lower bound.
 - **Groq, images (31 responses):** each began with a description of the image and ran to roughly 100 words. Twenty-five hit the 128-token limit, and the other six ended without an allowed answer. Fifteen contained "yes" or "no" later in the text, which neither parse credits.
 - **Groq, image-free controls (50 responses):** every response was a bare "no". The parser accepted it as an answer, and it scores as unsupported.
 
@@ -70,4 +72,4 @@ Groq reproduced its M5 profile: 81 returned responses, 19 rate limits on images,
 
 ## Limitations
 
-These are single responses to 50 selected museum silhouettes with clear proportions, based on one coding-assistant review. The 50 image-free prompts are identical, so their intervals do not reflect variation in prompt wording. Missing observations from operational failures can bias the observed populations. The eligible held-out image pairs (17 of 40) are too few to estimate a provider difference precisely. The lenient parse was specified after the protocol was frozen and is exploratory. Neither parse can show whether a model's answer reflects visual reasoning.
+These are single responses to 50 selected museum silhouettes with clear proportions, based on one coding-assistant review. The 50 image-free prompts are identical, so their intervals do not reflect variation in prompt wording. Missing observations from operational failures can bias the observed populations. The eligible held-out image pairs (17 of 40) are too few to estimate a provider difference precisely. The lenient parse was specified after the protocol was frozen and is exploratory. Neither parse credits a request for the missing image as an abstention, so image-free abstention may be under-counted. Strict scores largely reflect format compliance and the token limit. Neither parse can show whether a model's answer reflects visual reasoning.
