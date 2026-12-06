@@ -115,11 +115,27 @@ def test_cli_resolves_selected_variable_at_execution(
         (None, "bad fixture", None),
     ],
 )
-def test_gemini_precedence_and_validation(
-    tmp_path, monkeypatch, capsys, preferred, fallback, expected
+@pytest.mark.parametrize(
+    "provider,model,project_name,standard_name",
+    [
+        ("gemini", "gemini-3.1-flash-lite", "XAI_GEMINI_API_KEY", "GEMINI_API_KEY"),
+        ("groq", "qwen/qwen3.8-27b", "XAI_GROQ_API_KEY", "GROQ_API_KEY"),
+    ],
+)
+def test_project_key_precedence_and_validation(
+    tmp_path,
+    monkeypatch,
+    capsys,
+    preferred,
+    fallback,
+    expected,
+    provider,
+    model,
+    project_name,
+    standard_name,
 ):
     config = MultimodalConfig(
-        model=GenerativeModel(provider="gemini", model="gemini-3.1-flash-lite"),
+        model=GenerativeModel(provider=provider, model=model),
         policy=RequestPolicy(allow_external=True, free_tier_confirmed=True),
     )
     path = tmp_path / "config.json"
@@ -128,7 +144,7 @@ def test_gemini_precedence_and_validation(
     monkeypatch.setattr(
         sys, "argv", ["xai-vision", "multimodal", "--config", str(path), "--output", str(output)]
     )
-    for name, value in (("XAI_GEMINI_API_KEY", preferred), ("GEMINI_API_KEY", fallback)):
+    for name, value in ((project_name, preferred), (standard_name, fallback)):
         if value is None:
             monkeypatch.delenv(name, raising=False)
         else:
@@ -149,15 +165,15 @@ def test_gemini_precedence_and_validation(
     assert captured_keys == ([] if expected is None else [expected])
     captured = capsys.readouterr()
     if expected is None:
-        assert "XAI_GEMINI_API_KEY or GEMINI_API_KEY" in captured.err
+        assert f"{project_name} or {standard_name}" in captured.err
     else:
         assert "client boundary reached" in captured.err
     for value in (preferred, fallback):
         if value and value.strip():
             assert value not in captured.out + captured.err
     assert not output.exists()
-    assert os.environ.get("XAI_GEMINI_API_KEY") == preferred
-    assert os.environ.get("GEMINI_API_KEY") == fallback
+    assert os.environ.get(project_name) == preferred
+    assert os.environ.get(standard_name) == fallback
 
 
 @pytest.mark.parametrize("inherited", [None, "process-fixture", ""])

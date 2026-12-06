@@ -19,7 +19,7 @@ ENDPOINTS = {
 }
 API_KEY_VARIABLES = {
     "openai": ("OPENAI_API_KEY",),
-    "groq": ("GROQ_API_KEY",),
+    "groq": ("XAI_GROQ_API_KEY", "GROQ_API_KEY"),
     "gemini": ("XAI_GEMINI_API_KEY", "GEMINI_API_KEY"),
     "anthropic": ("ANTHROPIC_API_KEY",),
 }

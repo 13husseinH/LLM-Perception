@@ -46,7 +46,7 @@ Only these declared profiles are accepted. Unsupported models, extra configurati
 
 The OpenAI profile is a legacy HTTP-contract target, not a recommended new deployment: [OpenAI's deprecation reference](https://developers.openai.com/api/docs/deprecations) schedules GPT-4.1 mini shutdown for 2027-01-14. Only Groq is selected for this milestone's live experiment. A replacement OpenAI profile requires explicit capability and live validation rather than silently renaming the model.
 
-The CLI reads credentials from the process environment at execution time. Gemini prefers `XAI_GEMINI_API_KEY` and falls back to `GEMINI_API_KEY` only when the project variable is unset. A blank or malformed project value fails validation instead of silently switching accounts. Groq uses `GROQ_API_KEY`; OpenAI uses `OPENAI_API_KEY`. It does not load files or mutate the environment on import. Mock runs, reports and dry runs need no credentials. Missing, blank, whitespace-containing, non-ASCII and legacy `replace-locally` placeholder values fail before client creation; errors name the supported variables without showing their values. Validation deliberately avoids provider-specific key prefixes/lengths; the provider checks authenticity.
+The CLI reads credentials from the process environment at execution time. Groq prefers `XAI_GROQ_API_KEY` and Gemini prefers `XAI_GEMINI_API_KEY`. Each uses its standard fallback (`GROQ_API_KEY` or `GEMINI_API_KEY`) only when its project variable is unset. A blank or malformed project value fails validation instead of silently switching accounts. OpenAI uses `OPENAI_API_KEY`. It does not load files or mutate the environment on import. Mock runs, reports and dry runs need no credentials. Missing, blank, whitespace-containing, non-ASCII and legacy `replace-locally` placeholder values fail before client creation; errors name the supported variables without showing their values. Validation deliberately avoids provider-specific key prefixes/lengths; the provider checks authenticity.
 
 For optional dotenv support, copy the root `.env.example` to ignored `.env`, fill only the provider you use, and explicitly ask uv to load it:
 
@@ -54,12 +54,12 @@ For optional dotenv support, copy the root `.env.example` to ignored `.env`, fil
 uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m2-live-config.json
 ```
 
-[uv's dotenv support](https://docs.astral.sh/uv/concepts/configuration-files/#environment-variable-files) needs no Python dependency. Existing process variables take precedence, even if empty or invalid; unset a stale variable to use its file value. Plain `uv run` does not load `.env` unless `UV_ENV_FILE` is configured; `--no-env-file` disables loading. Gemini variable priority applies after dotenv loading: even a project key loaded from the file takes precedence over an inherited standard fallback. Leave the commented project-key line in `.env.example` unset when using only the standard fallback. No private launcher or alias mapping is needed.
+[uv's dotenv support](https://docs.astral.sh/uv/concepts/configuration-files/#environment-variable-files) needs no Python dependency. Existing process variables take precedence, even if empty or invalid; unset a stale variable to use its file value. Plain `uv run` does not load `.env` unless `UV_ENV_FILE` is configured; `--no-env-file` disables loading. For Groq and Gemini, a project key loaded from the file takes precedence over an inherited standard fallback. Leave the commented project-key line in `.env.example` unset when using only the standard fallback. No private launcher or alias mapping is needed.
 
 On Windows, restart the terminal and Codex after changing user environment variables so new processes inherit them. Alternatively, refresh the desired variable in the current shell without displaying it (the application itself uses portable process-environment lookup, not the Windows registry):
 
 ```powershell
-$env:XAI_GEMINI_API_KEY = [Environment]::GetEnvironmentVariable('XAI_GEMINI_API_KEY', 'User')
+$env:XAI_GROQ_API_KEY = [Environment]::GetEnvironmentVariable('XAI_GROQ_API_KEY', 'User')
 ```
 
 Copy `examples/m2-groq.json` to an ignored local configuration. Set `allow_external` and `free_tier_confirmed` to true only after authorizing transmission and verifying that the account is on the free tier with paid usage disabled. Keep `max_spend_usd` at zero. The configuration flags do not change provider billing settings or independently verify the account tier.
