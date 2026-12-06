@@ -1,6 +1,8 @@
 # Proposed M7 live validation
 
-**Decision requested:** authorize one fresh, private run of the frozen protocol below on each named free-tier account, with paid usage disabled. No M7 live run has started. M5 used a separate authorization.
+**Status:** the owner approved this protocol as frozen at `ceae587` on 2026-12-06, and both runs completed. The only change to the text below is that the pre-run note saying no M7 live run had started was removed. [Results](m7-live-results.md)
+
+**Decision requested:** authorize one fresh, private run of the frozen protocol below on each named free-tier account, with paid usage disabled. M5 used a separate authorization.
 
 | Provider | Exact requested model | Thinking | Images | Image-free controls | Maximum attempts | Estimated paid cost | Maximum paid cost |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |

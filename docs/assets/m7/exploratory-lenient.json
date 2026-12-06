@@ -1,0 +1,230 @@
+{
+  "gemini": {
+    "commit": "ceae5872142099f976c6f2f5b11f5d704717b8ff",
+    "dirty": false,
+    "packages": {
+      "pillow": "13.0.0",
+      "pydantic": "2.14.4",
+      "xai-vision": "0.3.0rc1"
+    },
+    "python": "3.12.16",
+    "progress": "finished",
+    "returned_models": {
+      "gemini-3.1-flash-lite": 65
+    },
+    "states": {
+      "responded": 65,
+      "uncertain": 14,
+      "failed": 21
+    },
+    "total_tokens_reported": 40807,
+    "max_retry_after": 0,
+    "first_start": 1796582451.8329086,
+    "last_finish": 1796583594.151812,
+    "cells": {
+      "development/original": {
+        "planned": 10,
+        "attempted": 10,
+        "observed": 6,
+        "pending": 0,
+        "failures": {
+          "server": 3,
+          "timeout": 1
+        },
+        "strict_status": {
+          "invalid": 6
+        },
+        "strict_correct": 0,
+        "lenient_correct": 4,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 4,
+        "lenient_status": {
+          "answer": 6
+        }
+      },
+      "development/image_free": {
+        "planned": 10,
+        "attempted": 10,
+        "observed": 5,
+        "pending": 0,
+        "failures": {
+          "timeout": 4,
+          "server": 1
+        },
+        "strict_status": {
+          "invalid": 5
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "invalid": 5
+        }
+      },
+      "held_out/original": {
+        "planned": 40,
+        "attempted": 40,
+        "observed": 28,
+        "pending": 0,
+        "failures": {
+          "server": 9,
+          "timeout": 3
+        },
+        "strict_status": {
+          "invalid": 25,
+          "abstention": 1,
+          "answer": 2
+        },
+        "strict_correct": 2,
+        "lenient_correct": 26,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 24,
+        "lenient_status": {
+          "answer": 27,
+          "abstention": 1
+        }
+      },
+      "held_out/image_free": {
+        "planned": 40,
+        "attempted": 40,
+        "observed": 26,
+        "pending": 0,
+        "failures": {
+          "timeout": 6,
+          "server": 8
+        },
+        "strict_status": {
+          "invalid": 26
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "invalid": 26
+        }
+      }
+    }
+  },
+  "groq": {
+    "commit": "ceae5872142099f976c6f2f5b11f5d704717b8ff",
+    "dirty": false,
+    "packages": {
+      "pillow": "13.0.0",
+      "pydantic": "2.14.4",
+      "xai-vision": "0.3.0rc1"
+    },
+    "python": "3.12.16",
+    "progress": "finished",
+    "returned_models": {
+      "qwen/qwen3.8-27b": 81
+    },
+    "states": {
+      "responded": 81,
+      "failed": 19
+    },
+    "total_tokens_reported": 47858,
+    "max_retry_after": 14.0,
+    "first_start": 1796583612.3199399,
+    "last_finish": 1796584321.5391738,
+    "cells": {
+      "development/original": {
+        "planned": 10,
+        "attempted": 10,
+        "observed": 7,
+        "pending": 0,
+        "failures": {
+          "rate_limit": 3
+        },
+        "strict_status": {
+          "truncated": 6,
+          "invalid": 1
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "invalid": 7
+        }
+      },
+      "development/image_free": {
+        "planned": 10,
+        "attempted": 10,
+        "observed": 10,
+        "pending": 0,
+        "failures": {},
+        "strict_status": {
+          "answer": 10
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "answer": 10
+        }
+      },
+      "held_out/original": {
+        "planned": 40,
+        "attempted": 40,
+        "observed": 24,
+        "pending": 0,
+        "failures": {
+          "rate_limit": 16
+        },
+        "strict_status": {
+          "truncated": 19,
+          "invalid": 5
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "invalid": 24
+        }
+      },
+      "held_out/image_free": {
+        "planned": 40,
+        "attempted": 40,
+        "observed": 40,
+        "pending": 0,
+        "failures": {},
+        "strict_status": {
+          "answer": 40
+        },
+        "strict_correct": 0,
+        "lenient_correct": 0,
+        "lenient_gain_from_truncated": 0,
+        "lenient_gain_from_strict_invalid": 0,
+        "lenient_status": {
+          "answer": 40
+        }
+      }
+    }
+  },
+  "lenient_paired_gemini_minus_groq": {
+    "development/original": {
+      "eligible": 4,
+      "candidate": 10,
+      "lenient_diff_pp": 50.0
+    },
+    "development/image_free": {
+      "eligible": 5,
+      "candidate": 10,
+      "lenient_diff_pp": 0.0
+    },
+    "held_out/original": {
+      "eligible": 17,
+      "candidate": 40,
+      "lenient_diff_pp": 88.24
+    },
+    "held_out/image_free": {
+      "eligible": 26,
+      "candidate": 40,
+      "lenient_diff_pp": 0.0
+    }
+  }
+}

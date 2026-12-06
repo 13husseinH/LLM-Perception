@@ -75,7 +75,7 @@ python scripts/check_wheel.py --dist dist/m7-verified
 
 Both platforms used the installed console entry point and passed every offline example above. Times include a fresh venv, dependency installation and the CLI checks. They depend on the host and dependency cache. The base Windows environment had 18 installed packages including XAI-Vision. No GPU or pretrained download was needed. A separate native Windows build passed the same checks (47.2 s wheel, 39.8 s sdist). The designated wheel also reproduced the eight M5 reference files from the private journals in a clean Windows environment. Linux used the committed portable reference evidence. The private journals stayed on the workstation.
 
-The local Python regression suite passed 206 tests with 92.49% coverage. Other operating systems, Python versions, GPU execution and fresh live-provider behavior remain unverified for this candidate. [Platform CI](https://github.com/13husseinH/XAI-Vision/pull/23/checks)
+The local Python regression suite passed 206 tests with 92.49% coverage. Other operating systems, Python versions and GPU execution remain unverified for this candidate. Fresh live-provider results are in the [M7 live validation](m7-live-results.md). [Platform CI](https://github.com/13husseinH/XAI-Vision/pull/23/checks)
 
 ## Distribution and rights review
 
@@ -89,4 +89,4 @@ Redacted Gitleaks scans found zero leaks in the unpacked Windows builds and in t
 
 ## Release decision
 
-The candidate is private. Fresh live-model evidence is pending approval of the [proposed validation protocol](m7-live-protocol.md). Public distribution, a GitHub release and registry publication require separate authorization.
+The candidate is private. The approved [validation protocol](m7-live-protocol.md) ran in full on both providers: 200 attempts, no retries and a USD 0 budget. [Results](m7-live-results.md) Public distribution, a GitHub release, registry publication and publication of results require separate authorization.

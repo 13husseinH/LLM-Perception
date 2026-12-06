@@ -30,7 +30,7 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-M7 prepares private candidate `0.3.0rc1` from main at `526ea89`. All eight M5 export files matched exactly on regeneration from the saved journals. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux. [Private draft PR #23](https://github.com/13husseinH/XAI-Vision/pull/23) is open for review. [Candidate evidence](docs/m7-candidate.md) · [Proposed live protocol for approval](docs/m7-live-protocol.md)
+M7 prepares private candidate `0.3.0rc1` from main at `526ea89`. All eight M5 export files matched exactly on regeneration from the saved journals. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux. [Private draft PR #23](https://github.com/13husseinH/XAI-Vision/pull/23) is open for review. The approved live protocol ran at `ceae587` on 2026-12-06. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. Gemini returned 65/100 responses (21 server errors, 14 timeouts) and Groq returned 81/100 (19 rate limits). On strict held-out images, Gemini scored 2/28 and Groq 0/24. An exploratory lenient parse gives Gemini 26/28. Publishing results, merging and releasing still require authorization. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
 
 ## Shared delivery requirements
 

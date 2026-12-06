@@ -1,0 +1,281 @@
+{
+  "export_version": "museum-report-1.0",
+  "run": {
+    "code": {
+      "commit": "ceae5872142099f976c6f2f5b11f5d704717b8ff",
+      "dirty": false,
+      "source_sha256": "3c87ce6bd011cc1037d244bca48f9b06fae9c23076751604a2c63860a78b6e9c"
+    },
+    "packages": {
+      "pillow": "13.0.0",
+      "pydantic": "2.14.4",
+      "xai-vision": "0.3.0rc1"
+    },
+    "plan_sha256": "fdbb294deab7159f26733d982238ae763cb95ff2703ac3140061a8589c7c75a7",
+    "python": "3.12.16",
+    "settings": {
+      "concurrency": 1,
+      "free_tier_confirmed": true,
+      "interval_seconds": 6,
+      "max_attempts": 1,
+      "max_requests": 100,
+      "max_spend_usd": 0,
+      "profile": {
+        "adapter_version": "1.0",
+        "capabilities": [
+          "one_png",
+          "text_only",
+          "bounded_text"
+        ],
+        "endpoint": "https://api.groq.com/openai/v1",
+        "image_policy": "256x256 RGB PNG; provider internal transforms unknown",
+        "model": "qwen/qwen3.8-27b",
+        "provider": "groq",
+        "reasoning_effort": "none",
+        "sdk": "2.54.0",
+        "sdk_retries": 0,
+        "settings": {
+          "max_completion_tokens": 128,
+          "schema_version": "1.0",
+          "temperature": 0.0
+        }
+      },
+      "protocol": {
+        "conditions": [
+          "original",
+          "image_free"
+        ],
+        "dataset": "cma-vessel-1.0",
+        "manifest_sha256": "4eacfc151110a37cba2e5c13aa9a93d54bfac68828402e4d4bc0bf257ec12d9b",
+        "metric_version": "vessel-rates-1.0",
+        "parser": "bounded-token-1.0",
+        "prompt": "In this image, is the vessel taller than it is wide? Include its visible lid and handles. Answer yes, no, or unknown. Answer unknown if the image does not provide enough information.",
+        "replicate": 0
+      },
+      "timeout_seconds": 30
+    },
+    "started_at": 1796583612.3077953
+  },
+  "progress": {
+    "next_allowed": 1796584326.7693582,
+    "status": "finished"
+  },
+  "groups": [
+    {
+      "split": "development",
+      "condition": "original",
+      "planned": 10,
+      "responses": 7,
+      "coverage": 0.7,
+      "correct": 0,
+      "observed_success": 0.0,
+      "end_to_end_success": 0.0,
+      "metrics": [
+        {
+          "id": "coverage",
+          "version": "2.0",
+          "population": "all planned requests",
+          "numerator": 7,
+          "denominator": 10,
+          "candidates": 10,
+          "excluded": 0,
+          "eligible_images": 10,
+          "value": 0.7,
+          "unavailable_reason": null,
+          "ci95": [
+            0.4,
+            0.9
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        },
+        {
+          "id": "accuracy",
+          "version": "2.0",
+          "population": "observed answerable requests",
+          "numerator": 0,
+          "denominator": 7,
+          "candidates": 10,
+          "excluded": 3,
+          "eligible_images": 7,
+          "value": 0.0,
+          "unavailable_reason": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        }
+      ],
+      "outcomes": {
+        "rate_limit": 3,
+        "truncated": 6,
+        "invalid": 1
+      }
+    },
+    {
+      "split": "development",
+      "condition": "image_free",
+      "planned": 10,
+      "responses": 10,
+      "coverage": 1.0,
+      "correct": 0,
+      "observed_success": 0.0,
+      "end_to_end_success": 0.0,
+      "metrics": [
+        {
+          "id": "coverage",
+          "version": "2.0",
+          "population": "all planned requests",
+          "numerator": 10,
+          "denominator": 10,
+          "candidates": 10,
+          "excluded": 0,
+          "eligible_images": 10,
+          "value": 1.0,
+          "unavailable_reason": null,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        },
+        {
+          "id": "abstention_recall",
+          "version": "2.0",
+          "population": "observed unanswerable requests",
+          "numerator": 0,
+          "denominator": 10,
+          "candidates": 10,
+          "excluded": 0,
+          "eligible_images": 10,
+          "value": 0.0,
+          "unavailable_reason": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        }
+      ],
+      "outcomes": {
+        "answer": 10
+      }
+    },
+    {
+      "split": "held_out",
+      "condition": "original",
+      "planned": 40,
+      "responses": 24,
+      "coverage": 0.6,
+      "correct": 0,
+      "observed_success": 0.0,
+      "end_to_end_success": 0.0,
+      "metrics": [
+        {
+          "id": "coverage",
+          "version": "2.0",
+          "population": "all planned requests",
+          "numerator": 24,
+          "denominator": 40,
+          "candidates": 40,
+          "excluded": 0,
+          "eligible_images": 40,
+          "value": 0.6,
+          "unavailable_reason": null,
+          "ci95": [
+            0.45,
+            0.75
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        },
+        {
+          "id": "accuracy",
+          "version": "2.0",
+          "population": "observed answerable requests",
+          "numerator": 0,
+          "denominator": 24,
+          "candidates": 40,
+          "excluded": 16,
+          "eligible_images": 24,
+          "value": 0.0,
+          "unavailable_reason": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        }
+      ],
+      "outcomes": {
+        "rate_limit": 16,
+        "truncated": 19,
+        "invalid": 5
+      }
+    },
+    {
+      "split": "held_out",
+      "condition": "image_free",
+      "planned": 40,
+      "responses": 40,
+      "coverage": 1.0,
+      "correct": 0,
+      "observed_success": 0.0,
+      "end_to_end_success": 0.0,
+      "metrics": [
+        {
+          "id": "coverage",
+          "version": "2.0",
+          "population": "all planned requests",
+          "numerator": 40,
+          "denominator": 40,
+          "candidates": 40,
+          "excluded": 0,
+          "eligible_images": 40,
+          "value": 1.0,
+          "unavailable_reason": null,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        },
+        {
+          "id": "abstention_recall",
+          "version": "2.0",
+          "population": "observed unanswerable requests",
+          "numerator": 0,
+          "denominator": 40,
+          "candidates": 40,
+          "excluded": 0,
+          "eligible_images": 40,
+          "value": 0.0,
+          "unavailable_reason": null,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "ci_unavailable_reason": null,
+          "nonempty_draws": 2000
+        }
+      ],
+      "outcomes": {
+        "answer": 40
+      }
+    }
+  ],
+  "bootstrap": {
+    "unit": "source artwork ID",
+    "draws": 2000,
+    "seed": 20261204,
+    "method": "PCG64 percentile 95%, linear quantiles"
+  },
+  "actual_cost_usd": null,
+  "limitations": "One response per case. Selected clear museum silhouettes. Identical image-free prompts. Quota failures can change the observed population."
+}
