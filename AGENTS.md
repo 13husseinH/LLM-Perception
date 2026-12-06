@@ -29,10 +29,11 @@ Before interrupting, investigate alternatives and complete independent work. Exp
 - Use feature branches and PRs; respect protected `main`. Determine permission to open, review, merge, publish, or perform other GitHub operations from the current user prompt. Do not treat these guidelines as either a permanent prohibition or blanket authorization. If the current prompt authorizes opening or merging, perform it without asking again.
 - Never bypass branch protection, required checks/reviews, or security controls. Do not force-push or rewrite shared history without explicit authorization.
 - Use the existing Git identity and authenticated GitHub account. Do not add AI identities as co-authors, assignees, or reviewers or change identity configuration.
+- For XAI-Vision PR writes, use the GitHub CLI (`gh`) authenticated as `13husseinH`. Verify the account before writing. Create and merge PRs directly through `gh` to avoid ChatGPT Codex Connector attribution. If the PR's attribution cannot be verified, stop before merging.
 - Never discard, overwrite, or commit unrelated user changes.
 - Start independent work from the latest appropriate base. Prefer one cohesive descriptive branch/PR per milestone.
 - Use focused Conventional Commits. Review the final diff, run applicable checks, push the authorized branch to the verified XAI-Vision remote, and verify its remote commit.
-- If PR creation is not authorized, provide a URL-encoded prefilled PR link. If authorized, open or resume the actual PR and report its URL. If merge is authorized, verify all required checks on the latest head and applicable review/merge requirements, merge through GitHub without bypass, verify the merge, and fast-forward local `main`. Never substitute a prefilled link for an authorized actual PR.
+- If PR creation is not authorized, provide a URL-encoded prefilled PR link. If authorized, open or resume the actual PR and report its URL. If merge is authorized, verify all required checks on the latest head and applicable review/merge requirements, merge through GitHub without bypass using squash and merge, delete the merged head branch, verify the merge, and fast-forward local `main`. Never substitute a prefilled link for an authorized actual PR.
 - For unmerged dependencies, use safe documented stacking; identify base, dependencies, and merge order. Do not silently bypass prerequisites.
 - If pushing is blocked, finish local work and commits, report delivery blocked, and provide exact remaining commands.
 
