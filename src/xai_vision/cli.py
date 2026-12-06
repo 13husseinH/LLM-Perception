@@ -55,9 +55,76 @@ def main() -> None:
     offline.add_argument("--run", required=True, type=Path)
     reliability = sub.add_parser("reliability-report", help="Analyze an M3 observation CSV offline")
     reliability.add_argument("--observations", required=True, type=Path)
+    benchmark = sub.add_parser("benchmark", help="Run or resume the frozen M5 museum benchmark")
+    benchmark.add_argument("--manifest", required=True, type=Path)
+    benchmark.add_argument("--database", required=True, type=Path)
+    benchmark.add_argument("--provider", choices=("mock", "groq", "gemini"), default="mock")
+    benchmark.add_argument("--confirm-free-tier", action="store_true")
+    benchmark.add_argument("--max-new", type=int, default=100)
+    benchmark.add_argument("--replicate", type=int, default=0)
+    publication = sub.add_parser("benchmark-export", help="Export a verified journal offline")
+    publication.add_argument("--database", required=True, type=Path)
+    publication.add_argument("--output", required=True, type=Path)
+    comparison = sub.add_parser("benchmark-compare", help="Compare compatible M5 exports")
+    comparison.add_argument("exports", nargs=2, type=Path)
     args = parser.parse_args()
     try:
-        if args.command == "multimodal":
+        if args.command == "benchmark":
+            from xai_vision.benchmark_runner import execute
+            from xai_vision.generative_adapters import (
+                API_KEY_VARIABLES,
+                ChatCompletionsAdapter,
+                GenerativeAdapter,
+                MockGenerative,
+            )
+            from xai_vision.generative_contracts import GenerativeModel
+
+            provider = args.provider
+            model = GenerativeModel(
+                provider=provider,
+                model={
+                    "gemini": "gemini-3.1-flash-lite",
+                    "groq": "qwen/qwen3.8-27b",
+                    "mock": "mock-abstain",
+                }[provider],
+            )
+            bench_adapter: GenerativeAdapter
+            if provider == "mock":
+                bench_adapter = MockGenerative(model)
+            else:
+                if not args.confirm_free_tier:
+                    raise ValueError(
+                        "Confirm external transmission and zero paid budget with --confirm-free-tier"
+                    )
+                key = next(
+                    (os.environ[n] for n in API_KEY_VARIABLES[provider] if n in os.environ), ""
+                )
+                bench_adapter = ChatCompletionsAdapter(model, key)
+            try:
+                print(
+                    json.dumps(
+                        execute(
+                            args.manifest,
+                            args.database,
+                            bench_adapter,
+                            replicate=args.replicate,
+                            free_tier_confirmed=args.confirm_free_tier,
+                            max_new=args.max_new,
+                        )
+                    )
+                )
+            finally:
+                bench_adapter.close()
+        elif args.command == "benchmark-export":
+            from xai_vision.benchmark_report import export
+
+            export(args.database, args.output)
+            print(args.output)
+        elif args.command == "benchmark-compare":
+            from xai_vision.benchmark_report import compare
+
+            print(json.dumps(compare(*args.exports), indent=2))
+        elif args.command == "multimodal":
             from xai_vision.generative_adapters import (
                 API_KEY_VARIABLES,
                 AnthropicAdapter,
