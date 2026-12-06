@@ -22,15 +22,15 @@ Full milestone completion requires implementation and mandatory validation compl
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
 | M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation and evidence merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14), [#15](https://github.com/13husseinH/XAI-Vision/pull/15)); cooldown fix merged ([#17](https://github.com/13husseinH/XAI-Vision/pull/17)) | fix/m3-provider-cooldowns; merged M3 at 29e077b |
 | M4 | complete | [Offline validation](docs/m4-validation.md) and [CI](https://github.com/13husseinH/XAI-Vision/actions/runs/47399825949) complete | remote_verified | merged ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
-| M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | [PR #19 live merge state](https://github.com/13husseinH/XAI-Vision/pull/19) | feat/m5-reproducible-benchmarks; merged M4 |
-| M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
+| M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | merged ([#19](https://github.com/13husseinH/XAI-Vision/pull/19)) | feat/m5-reproducible-benchmarks; merged M4 |
+| M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, CI pending | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
 | M7 | not_started | not_started | not_started | not_opened | release/m7-public-release; M6 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
 ### Active handoff
 
-M5 is delivered in [PR #19](https://github.com/13husseinH/XAI-Vision/pull/19), based on the M4 merge at `659256c`. The [validation report](docs/m5-validation.md) accounts for 200 attempts on 50 frozen CC0 photographs and their image-free controls. Gemini returned 100 responses. Groq returned 81 responses and 19 rate limits. Both finished journals resumed with zero requests. The [benchmark guide](docs/m5-benchmark.md) covers source verification, interruption recovery and portable exports. M6 awaits separate authorization.
+M6 builds on the verified M5 merge at `abe5ced`. The local dashboard and API inspect both saved runs, compare compatible pairs, export portable reports and launch cancellable local fixtures. Browser workflows exercised 19 recorded rate limits, partial cancellation, completed jobs and incompatible comparisons. [Dashboard guide and validation](docs/m6-dashboard.md)
 
 ## Shared delivery requirements
 
@@ -168,12 +168,12 @@ Tasks:
 
 **Objective/scope:** inspect experiments without notebooks. Dependency: M5. Components: local run API/jobs, React components, export/reporting and E2E tests.
 
-- [ ] Add run browsing, side-by-side conditions/responses, evidence overlays and failure filters.
-- [ ] Display raw/normalized answers, denominators, uncertainty, operational coverage and incompatible protocols.
-- [ ] Add local job/progress/cancel endpoints around the shared engine.
-- [ ] Add safe privacy-aware JSON/CSV/HTML export, including escaping and spreadsheet-formula safety where applicable.
-- [ ] Split components; introduce TypeScript for new contract-heavy code if justified, not as an unrelated rewrite.
-- [ ] Add accessible loading/empty/error/cancelled states and mock-driven Playwright workflows.
+- [x] Add run browsing, side-by-side conditions/responses, evidence overlays and failure filters.
+- [x] Display raw/normalized answers, denominators, uncertainty, operational coverage and incompatible protocols.
+- [x] Add local job/progress/cancel endpoints around the shared engine.
+- [x] Add safe privacy-aware JSON/CSV/HTML export, including escaping and spreadsheet-formula safety where applicable.
+- [x] Split components; introduce TypeScript for new contract-heavy code if justified, not as an unrelated rewrite.
+- [x] Add accessible loading/empty/error/cancelled states and mock-driven Playwright workflows.
 
 **Acceptance:** user runs an experiment, inspects failures, compares compatible results and exports evidence; pending/cancelled work never appears complete; mismatches prevent default ranking; model text is untrusted; historical schema/metric versions remain visible.
 

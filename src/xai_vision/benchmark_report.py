@@ -11,7 +11,7 @@ from uuid import uuid4
 from xai_vision.benchmark import canonical_json, digest
 from xai_vision.benchmark_state import get_meta, journal, snapshot
 from xai_vision.reliability import DRAWS, SEED, estimate
-from xai_vision.storage import atomic_write, json_bytes
+from xai_vision.storage import atomic_write, json_bytes, safe_child
 
 
 def success(row: dict) -> int | None:
@@ -127,27 +127,49 @@ def export(database: Path, output: Path) -> dict:
     return report
 
 
+def read_snapshot(path: Path) -> tuple[dict, list[dict]]:
+    """Read a checksummed portable snapshot without opening an execution journal."""
+
+    def read(name: str, limit: int) -> bytes:
+        with safe_child(path, name).open("rb") as stream:
+            value = stream.read(limit + 1)
+        if len(value) > limit:
+            raise ValueError("Snapshot exceeds size limit")
+        return value
+
+    checksums = json.loads(read("checksums.json", 4096))
+    if not isinstance(checksums, dict) or set(checksums) != {
+        "report.json",
+        "observations.json",
+        "observations.csv",
+    }:
+        raise ValueError("Unexpected export files")
+    content = {name: read(name, 2 * 1024 * 1024) for name in checksums}
+    if any(digest(raw) != checksums[name] for name, raw in content.items()):
+        raise ValueError("Export checksum mismatch")
+    bundle = json.loads(content["observations.json"])
+    if not isinstance(bundle, dict) or bundle.get("version") != "1.0":
+        raise ValueError("Unknown observation export version")
+    return json.loads(content["report.json"]), bundle["observations"]
+
+
 def compare(first: Path, second: Path) -> dict:
+    return compare_snapshots(read_snapshot(first), read_snapshot(second))
+
+
+def compare_snapshots(first: tuple[dict, list[dict]], second: tuple[dict, list[dict]]) -> dict:
     reports = []
     observations = []
-    for path in (first, second):
-        checksums = json.loads((path / "checksums.json").read_bytes())
-        if set(checksums) != {"report.json", "observations.json", "observations.csv"}:
-            raise ValueError("Unexpected export files")
-        content = {name: (path / name).read_bytes() for name in checksums}
-        if any(digest(raw) != checksums[name] for name, raw in content.items()):
-            raise ValueError("Export checksum mismatch")
-        bundle = json.loads(content["observations.json"])
-        if bundle.get("version") != "1.0":
-            raise ValueError("Unknown observation export version")
+    for report, rows in (first, second):
         cases = {
-            (r["sample_id"], r["split"], r["condition"], r["expected"]): success(r)
-            for r in bundle["observations"]
+            (r["sample_id"], r["split"], r["condition"], r["expected"], r["image_sha256"]): success(
+                r
+            )
+            for r in rows
         }
-        if len(cases) != 100 or len(bundle["observations"]) != 100:
+        if len(cases) != 100 or len(rows) != 100:
             raise ValueError("Incomplete or duplicated comparison cases")
         observations.append(cases)
-        report = json.loads(content["report.json"])
         if (
             report["export_version"] != "museum-report-1.0"
             or report["progress"]["status"] != "finished"
@@ -155,13 +177,19 @@ def compare(first: Path, second: Path) -> dict:
             raise ValueError("Comparison requires finished compatible exports")
         reports.append(report)
     if reports[0]["run"]["settings"]["protocol"] != reports[1]["run"]["settings"]["protocol"]:
-        raise ValueError("Incompatible dataset, prompt, conditions, metrics or replicate")
+        left_protocol, right_protocol = (r["run"]["settings"]["protocol"] for r in reports)
+        differences = sorted(
+            k
+            for k in left_protocol.keys() | right_protocol
+            if left_protocol.get(k) != right_protocol.get(k)
+        )
+        raise ValueError("Incompatible protocol fields: " + ", ".join(differences))
     profiles = [r["run"]["settings"]["profile"] for r in reports]
     if any(profiles[0].get(k) != profiles[1].get(k) for k in ("settings", "image_policy")):
         raise ValueError("Incompatible requested generation or image settings")
     left, right = observations
     if left.keys() != right.keys():
-        raise ValueError("Comparison case identities or labels differ")
+        raise ValueError("Comparison case identities, input image hashes or labels differ")
     paired = []
     for split in ("development", "held_out"):
         for condition in ("original", "image_free"):

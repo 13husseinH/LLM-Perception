@@ -10,6 +10,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from backend.dashboard import router as dashboard_router
 from backend.limits import BodyLimitMiddleware
 from backend.schemas import AnalyzeResponse
 from backend.service import analyze_image
@@ -27,6 +28,7 @@ _INFERENCE_LOCK = Lock()
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="XAI-Vision API")
+app.include_router(dashboard_router)
 app.add_middleware(BodyLimitMiddleware, max_bytes=11 * 1024 * 1024)
 app.add_middleware(
     CORSMiddleware,

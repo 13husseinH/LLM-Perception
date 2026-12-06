@@ -69,9 +69,11 @@ npm run lint
 npm run format:check
 npm run test:run
 npm run build
+npx --no-install playwright install chromium --only-shell
+npm run test:e2e
 ```
 
-Frontend behavioral coverage targets App.jsx; bootstrap, CSS and configuration are validated by build/lint rather than artificially counted as component behavior. Thresholds: 85% lines/statements/functions and 80% branches. Tests mock network responses.
+Component coverage includes the classifier and dashboard components and the dashboard API client. Thresholds are 85% for lines, statements and functions and 80% for branches. Vitest uses mock responses. Playwright starts the installed Python API on port 18173 and Vite on 14173, reads the committed M5 runs and creates offline fixture jobs under ignored `frontend/test-results/`. On Linux, use `playwright install --with-deps chromium --only-shell` via npx if system browser libraries are missing. [Dashboard walkthrough](docs/m6-dashboard.md)
 
 Formatting fixes: `uv run --locked ruff check --fix .`, `uv run --locked ruff format .`, and frontend `npm run format`. Review the diff.
 
