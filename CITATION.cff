@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite XAI-Vision and identify the package version or Git commit used."
+type: software
+title: XAI-Vision
+authors:
+  - given-names: Hussein
+    family-names: Haidar Ahmad
+repository-code: "https://github.com/13husseinH/XAI-Vision"
+license: MIT

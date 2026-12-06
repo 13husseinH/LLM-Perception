@@ -1,0 +1,564 @@
+{
+  "configurations": [
+    {
+      "profile": {
+        "adapter_version": "1.0",
+        "capabilities": [
+          "one_png",
+          "text_only",
+          "bounded_text"
+        ],
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "image_policy": "256x256 RGB PNG; provider internal transforms unknown",
+        "model": "gemini-3.1-flash-lite",
+        "provider": "gemini",
+        "reasoning_effort": "minimal",
+        "sdk": "2.54.0",
+        "sdk_retries": 0,
+        "settings": {
+          "max_completion_tokens": 128,
+          "schema_version": "1.0",
+          "temperature": 0.0
+        }
+      },
+      "groups": [
+        {
+          "split": "development",
+          "condition": "original",
+          "planned": 10,
+          "responses": 6,
+          "coverage": 0.6,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 6,
+              "denominator": 10,
+              "candidates": 10,
+              "excluded": 0,
+              "eligible_images": 10,
+              "value": 0.6,
+              "unavailable_reason": null,
+              "ci95": [
+                0.3,
+                0.9
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "accuracy",
+              "version": "2.0",
+              "population": "observed answerable requests",
+              "numerator": 0,
+              "denominator": 6,
+              "candidates": 10,
+              "excluded": 4,
+              "eligible_images": 6,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "server": 3,
+            "invalid": 6,
+            "timeout": 1
+          }
+        },
+        {
+          "split": "development",
+          "condition": "image_free",
+          "planned": 10,
+          "responses": 5,
+          "coverage": 0.5,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 5,
+              "denominator": 10,
+              "candidates": 10,
+              "excluded": 0,
+              "eligible_images": 10,
+              "value": 0.5,
+              "unavailable_reason": null,
+              "ci95": [
+                0.2,
+                0.8
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "abstention_recall",
+              "version": "2.0",
+              "population": "observed unanswerable requests",
+              "numerator": 0,
+              "denominator": 5,
+              "candidates": 10,
+              "excluded": 5,
+              "eligible_images": 5,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 1998
+            }
+          ],
+          "outcomes": {
+            "timeout": 4,
+            "invalid": 5,
+            "server": 1
+          }
+        },
+        {
+          "split": "held_out",
+          "condition": "original",
+          "planned": 40,
+          "responses": 28,
+          "coverage": 0.7,
+          "correct": 2,
+          "observed_success": 0.07142857142857142,
+          "end_to_end_success": 0.05,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 28,
+              "denominator": 40,
+              "candidates": 40,
+              "excluded": 0,
+              "eligible_images": 40,
+              "value": 0.7,
+              "unavailable_reason": null,
+              "ci95": [
+                0.55,
+                0.85
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "accuracy",
+              "version": "2.0",
+              "population": "observed answerable requests",
+              "numerator": 2,
+              "denominator": 28,
+              "candidates": 40,
+              "excluded": 12,
+              "eligible_images": 28,
+              "value": 0.07142857142857142,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.17857142857142858
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "server": 9,
+            "timeout": 3,
+            "invalid": 25,
+            "answer": 2,
+            "abstention": 1
+          }
+        },
+        {
+          "split": "held_out",
+          "condition": "image_free",
+          "planned": 40,
+          "responses": 26,
+          "coverage": 0.65,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 26,
+              "denominator": 40,
+              "candidates": 40,
+              "excluded": 0,
+              "eligible_images": 40,
+              "value": 0.65,
+              "unavailable_reason": null,
+              "ci95": [
+                0.5,
+                0.8
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "abstention_recall",
+              "version": "2.0",
+              "population": "observed unanswerable requests",
+              "numerator": 0,
+              "denominator": 26,
+              "candidates": 40,
+              "excluded": 14,
+              "eligible_images": 26,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "invalid": 26,
+            "server": 8,
+            "timeout": 6
+          }
+        }
+      ]
+    },
+    {
+      "profile": {
+        "adapter_version": "1.0",
+        "capabilities": [
+          "one_png",
+          "text_only",
+          "bounded_text"
+        ],
+        "endpoint": "https://api.groq.com/openai/v1",
+        "image_policy": "256x256 RGB PNG; provider internal transforms unknown",
+        "model": "qwen/qwen3.8-27b",
+        "provider": "groq",
+        "reasoning_effort": "none",
+        "sdk": "2.54.0",
+        "sdk_retries": 0,
+        "settings": {
+          "max_completion_tokens": 128,
+          "schema_version": "1.0",
+          "temperature": 0.0
+        }
+      },
+      "groups": [
+        {
+          "split": "development",
+          "condition": "original",
+          "planned": 10,
+          "responses": 7,
+          "coverage": 0.7,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 7,
+              "denominator": 10,
+              "candidates": 10,
+              "excluded": 0,
+              "eligible_images": 10,
+              "value": 0.7,
+              "unavailable_reason": null,
+              "ci95": [
+                0.4,
+                0.9
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "accuracy",
+              "version": "2.0",
+              "population": "observed answerable requests",
+              "numerator": 0,
+              "denominator": 7,
+              "candidates": 10,
+              "excluded": 3,
+              "eligible_images": 7,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "rate_limit": 3,
+            "truncated": 6,
+            "invalid": 1
+          }
+        },
+        {
+          "split": "development",
+          "condition": "image_free",
+          "planned": 10,
+          "responses": 10,
+          "coverage": 1.0,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 10,
+              "denominator": 10,
+              "candidates": 10,
+              "excluded": 0,
+              "eligible_images": 10,
+              "value": 1.0,
+              "unavailable_reason": null,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "abstention_recall",
+              "version": "2.0",
+              "population": "observed unanswerable requests",
+              "numerator": 0,
+              "denominator": 10,
+              "candidates": 10,
+              "excluded": 0,
+              "eligible_images": 10,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "answer": 10
+          }
+        },
+        {
+          "split": "held_out",
+          "condition": "original",
+          "planned": 40,
+          "responses": 24,
+          "coverage": 0.6,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 24,
+              "denominator": 40,
+              "candidates": 40,
+              "excluded": 0,
+              "eligible_images": 40,
+              "value": 0.6,
+              "unavailable_reason": null,
+              "ci95": [
+                0.45,
+                0.75
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "accuracy",
+              "version": "2.0",
+              "population": "observed answerable requests",
+              "numerator": 0,
+              "denominator": 24,
+              "candidates": 40,
+              "excluded": 16,
+              "eligible_images": 24,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "rate_limit": 16,
+            "truncated": 19,
+            "invalid": 5
+          }
+        },
+        {
+          "split": "held_out",
+          "condition": "image_free",
+          "planned": 40,
+          "responses": 40,
+          "coverage": 1.0,
+          "correct": 0,
+          "observed_success": 0.0,
+          "end_to_end_success": 0.0,
+          "metrics": [
+            {
+              "id": "coverage",
+              "version": "2.0",
+              "population": "all planned requests",
+              "numerator": 40,
+              "denominator": 40,
+              "candidates": 40,
+              "excluded": 0,
+              "eligible_images": 40,
+              "value": 1.0,
+              "unavailable_reason": null,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            },
+            {
+              "id": "abstention_recall",
+              "version": "2.0",
+              "population": "observed unanswerable requests",
+              "numerator": 0,
+              "denominator": 40,
+              "candidates": 40,
+              "excluded": 0,
+              "eligible_images": 40,
+              "value": 0.0,
+              "unavailable_reason": null,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null,
+              "nonempty_draws": 2000
+            }
+          ],
+          "outcomes": {
+            "answer": 40
+          }
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "split": "development",
+      "condition": "original",
+      "first_minus_second": {
+        "id": "provider_success_difference",
+        "version": "2.0",
+        "population": "matched provider pairs with known labels and two responses",
+        "numerator": 0,
+        "denominator": 4,
+        "candidates": 10,
+        "excluded": 6,
+        "eligible_images": 4,
+        "value": 0.0,
+        "unavailable_reason": null,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_unavailable_reason": null,
+        "nonempty_draws": 1982
+      }
+    },
+    {
+      "split": "development",
+      "condition": "image_free",
+      "first_minus_second": {
+        "id": "provider_success_difference",
+        "version": "2.0",
+        "population": "matched provider pairs with known labels and two responses",
+        "numerator": 0,
+        "denominator": 5,
+        "candidates": 10,
+        "excluded": 5,
+        "eligible_images": 5,
+        "value": 0.0,
+        "unavailable_reason": null,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_unavailable_reason": null,
+        "nonempty_draws": 1998
+      }
+    },
+    {
+      "split": "held_out",
+      "condition": "original",
+      "first_minus_second": {
+        "id": "provider_success_difference",
+        "version": "2.0",
+        "population": "matched provider pairs with known labels and two responses",
+        "numerator": 2,
+        "denominator": 17,
+        "candidates": 40,
+        "excluded": 23,
+        "eligible_images": 17,
+        "value": 0.11764705882352941,
+        "unavailable_reason": null,
+        "ci95": [
+          0.0,
+          0.2857142857142857
+        ],
+        "ci_unavailable_reason": null,
+        "nonempty_draws": 2000
+      }
+    },
+    {
+      "split": "held_out",
+      "condition": "image_free",
+      "first_minus_second": {
+        "id": "provider_success_difference",
+        "version": "2.0",
+        "population": "matched provider pairs with known labels and two responses",
+        "numerator": 0,
+        "denominator": 26,
+        "candidates": 40,
+        "excluded": 14,
+        "eligible_images": 26,
+        "value": 0.0,
+        "unavailable_reason": null,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "ci_unavailable_reason": null,
+        "nonempty_draws": 2000
+      }
+    }
+  ]
+}

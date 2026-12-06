@@ -56,9 +56,12 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 uv run --locked --extra classifiers --extra multimodal --extra anthropic python -m pytest
 uv build
+uv run --locked python scripts/audit_distributions.py
 uv run --locked python scripts/check_wheel.py
 uv run --locked pre-commit run --all-files
 ```
+
+The distribution checks install the wheel and sdist into separate temporary environments with locked base dependencies. For a private candidate, verify the decompressed archives with Gitleaks and retain the two tested files and their hashes. [M7 verification commands](docs/m7-candidate.md)
 
 Python tests include branch coverage for all backend and src/xai_vision files with an 85% floor. This is a regression floor, not a scientific-validity claim; M0 measured 100%; M1 results are in docs/m1-validation.md. No application files are hidden from coverage. Type checking covers every application module; only torchvision's unavailable typing metadata is explicitly accommodated.
 

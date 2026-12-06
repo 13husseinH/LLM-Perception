@@ -24,13 +24,13 @@ Full milestone completion requires implementation and mandatory validation compl
 | M4 | complete | [Offline validation](docs/m4-validation.md) and [CI](https://github.com/13husseinH/XAI-Vision/actions/runs/47399825949) complete | remote_verified | merged ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
 | M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | merged ([#19](https://github.com/13husseinH/XAI-Vision/pull/19)) | feat/m5-reproducible-benchmarks; merged M4 |
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
-| M7 | not_started | not_started | not_started | not_opened | release/m7-public-release; M6 |
+| M7 | in_progress (private candidate prepared) | [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md). [Live pipeline validated](docs/m7-live-results.md); this is not a model-accuracy validation | remote_verified | [PR #23 live state](https://github.com/13husseinH/XAI-Vision/pull/23) | release/m7-private-candidate; merged M6 and #22 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
 ### Active handoff
 
-M6 builds on the verified M5 merge at `abe5ced`. The local dashboard and API inspect both saved runs, compare compatible pairs, export portable reports and launch cancellable local fixtures. Browser workflows exercised 19 recorded rate limits, partial cancellation, completed jobs and incompatible comparisons. [Dashboard guide and validation](docs/m6-dashboard.md)
+M7 prepares private candidate `0.3.0rc1` from main at `526ea89`. All eight M5 export files matched exactly on regeneration from the saved journals. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux. [Private draft PR #23](https://github.com/13husseinH/XAI-Vision/pull/23) is open for review. The approved live protocol ran at `ceae587` on 2026-12-06. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. Gemini returned 65/100 responses (21 server errors, 14 timeouts) and Groq returned 81/100 (19 rate limits). On strict held-out images, Gemini scored 2/28 and Groq 0/24. An exploratory lenient parse gives Gemini 26/28. These runs validate the live pipeline, not model accuracy. Strict scores reflect formatting and truncation, and image-free abstention may be under-counted. The fixes are proposed below as M8 pre-registration items. PR #23 is marked ready for review. Publishing results, merging and releasing still require authorization. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
 
 ## Shared delivery requirements
 
@@ -186,18 +186,28 @@ Tasks:
 **Objective/scope:** credible installable release and empirical evidence. Dependency: M6 and approved experiment resources. Components: release artifacts, packaging, reports, support matrix and optional CPU container.
 
 - [ ] Freeze/run release protocol on approved real models; publish actual results, uncertainty, limitations and provenance when publication is authorized.
-- [ ] Audit rights/notices, sensitive artifacts, dependencies and security boundaries.
-- [ ] Validate clean Windows/Linux package install, built-package CLI and documented examples.
-- [ ] Finalize platform/model validation matrix and measured performance/resource guidance.
-- [ ] Add CPU Docker only if useful; Compose only for a real multiservice requirement.
-- [ ] Establish one package-version source, changelog, accurate CITATION.cff and release notes; never invent authorship/DOI.
-- [ ] Prepare versioned artifacts and release candidate. Public visibility changes, registry publishing and release publication require explicit authorization consistent with the user's merge workflow.
+- [x] Audit rights/notices, sensitive artifacts, dependencies and security boundaries.
+- [x] Validate clean Windows/Linux package install, built-package CLI and documented examples.
+- [x] Finalize platform/model validation matrix and measured performance/resource guidance.
+- [ ] Add CPU Docker only if useful; Compose only for a real multiservice requirement. Deferred for this CLI candidate; the base install runs on CPU on both target platforms.
+- [x] Establish one package-version source, changelog, accurate CITATION.cff and release notes; never invent authorship/DOI.
+- [x] Prepare versioned artifacts and release candidate. Public visibility changes, registry publishing and release publication require explicit authorization consistent with the user's merge workflow.
 
 **Acceptance:** documented local results reproduce within declared tolerances; claims trace to evidence; install/build/E2E checks pass; no unresolved critical rights/security issue; mock-only support labeled; release contents exclude private data/secrets.
 
 **Tests:** full regression, clean installation, optional container smoke, real-provider validation, distribution contents and report reproduction.
 
 **Deliverables:** release candidate, empirical report, distribution/citation/release docs. **Non-goals:** unrestricted hosted inference. **Blockers:** live resources, rights, publishing permissions or private-repository release decision; do not fabricate substitutes or make a private repository public implicitly.
+
+## M8 — Pre-registration items (proposed, not authorized)
+
+**Objective/scope:** a follow-up live protocol that can estimate model accuracy and abstention, not just pipeline behavior. Dependency: approved M7 evidence. M8 is not authorized. These items record what must be frozen before any new responses are collected. [M7 scope note](docs/m7-live-results.md)
+
+- [ ] **Answer formatting:** pre-specify the primary parser's handling of case, whitespace, trailing punctuation and a leading answer word in a longer reply. M7's strict parser rejected Gemini's one-word answers that carried punctuation. If the strict rule stays primary, pre-register a sensitivity parse.
+- [ ] **Truncation and token limit:** justify the completion-token limit or change the prompt so the answer comes first. Pre-specify how truncated outputs are scored. At M7's 128-token limit, 25 of Groq's 31 descriptive image responses were truncated.
+- [ ] **Abstention definition:** decide before collecting data whether a request for the missing image, or a statement that no image was provided, counts as abstention on image-free controls. Freeze the classification rule and the review or adjudication procedure. M7's parser did not credit Gemini's request-for-an-image replies, so image-free abstention may be under-counted.
+
+**Acceptance:** the protocol, parser, scoring and analysis are frozen and approved before any live request. Prior M7 responses are not reanalyzed to tune these rules.
 
 ## Practices introduced only when useful
 
