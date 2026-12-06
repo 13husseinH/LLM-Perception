@@ -3,9 +3,10 @@
 import csv
 import io
 import json
-import tempfile
+import shutil
 from collections import Counter
 from pathlib import Path
+from uuid import uuid4
 
 from xai_vision.benchmark import canonical_json, digest
 from xai_vision.benchmark_state import get_meta, journal, snapshot
@@ -112,11 +113,17 @@ def export(database: Path, output: Path) -> dict:
             raise ValueError("Export destination contains a different snapshot")
         return report
     output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        staging = Path(tmp) / "snapshot"
+    # Create a sibling with the destination parent's inherited permissions. On
+    # Windows a private temp parent would carry its owner-only ACL into the export.
+    staging = output.parent / f".m5-export-{uuid4().hex}"
+    staging.mkdir()
+    try:
         for k, v in files.items():
             atomic_write(staging / k, v)
         staging.rename(output)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
     return report
 
 

@@ -2,6 +2,8 @@
 
 Each of the 50 photographs has two planned observations per model. The original asks whether the visible vessel is taller than it is wide. The same prompt without the photograph calls for an abstention. Ten photographs form the development split and 40 form the held-out split. Each split contains equal numbers of tall and wide vessels.
 
+Gemini and Groq completed the frozen request plan. [Live outcomes and verification](m5-validation.md)
+
 ## Reproduce a run offline
 
 From the repository root, use the locked environment. The manifest and the 50 exact model views are in the checkout. The first command stops after three mock requests. The second resumes the same journal. Running it again after completion issues zero additional requests.

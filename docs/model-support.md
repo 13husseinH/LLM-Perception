@@ -17,3 +17,5 @@ Support is configuration-specific. HTTP fixtures establish serialization/error b
 Client environment: Python 3.12, locked CPU torch/torchvision; optional OpenAI SDK 2.54.0 and Anthropic SDK 0.125.0. New Anthropic dependency and docstring-parser 0.18.0 are MIT licensed, inspected from installed metadata; no upstream source was copied. All cloud profiles send a single 256x256 RGB PNG or no image, with bounded output and sequential requests. Provider-internal transforms remain unknown. See [M3 configuration details](m3-experiments.md).
 
 The [M3 comparison](m3-validation.md) records matched input hashes, provider settings, operational failures and condition-specific outcomes.
+
+M5 tested the same Groq and Gemini configurations on 50 reviewed CC0 museum photographs and 50 image-free controls per provider. Gemini returned 100/100 responses. Groq returned 81/100 with 19 rate limits on original images. [M5 outcomes by condition and split](m5-validation.md)

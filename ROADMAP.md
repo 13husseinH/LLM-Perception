@@ -22,7 +22,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
 | M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation and evidence merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14), [#15](https://github.com/13husseinH/XAI-Vision/pull/15)); cooldown fix merged ([#17](https://github.com/13husseinH/XAI-Vision/pull/17)) | fix/m3-provider-cooldowns; merged M3 at 29e077b |
 | M4 | complete | [Offline validation](docs/m4-validation.md) and [CI](https://github.com/13husseinH/XAI-Vision/actions/runs/47399825949) complete | remote_verified | merged ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
-| M5 | complete | in_progress | local_commits | not_opened | feat/m5-reproducible-benchmarks; merged M4 |
+| M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | [PR #19 live merge state](https://github.com/13husseinH/XAI-Vision/pull/19) | feat/m5-reproducible-benchmarks; merged M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
 | M7 | not_started | not_started | not_started | not_opened | release/m7-public-release; M6 |
 
@@ -30,7 +30,7 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-M5 builds on the verified M4 merge at `659256c`. Selection was preregistered at `1a86ffc` and the 50 CC0 photographs were frozen at `a473208`. Both confirmed free-tier providers are executing the same 100 planned cases each at runner commit `80c0f83`. The crash test preserves three completed cases, closes one interrupted call as uncertain and sends the remaining 96 on resume. See the [benchmark guide](docs/m5-benchmark.md).
+M5 is delivered in [PR #19](https://github.com/13husseinH/XAI-Vision/pull/19), based on the M4 merge at `659256c`. The [validation report](docs/m5-validation.md) accounts for 200 attempts on 50 frozen CC0 photographs and their image-free controls. Gemini returned 100 responses. Groq returned 81 responses and 19 rate limits. Both finished journals resumed with zero requests. The [benchmark guide](docs/m5-benchmark.md) covers source verification, interruption recovery and portable exports. M6 awaits separate authorization.
 
 ## Shared delivery requirements
 
@@ -156,7 +156,7 @@ Tasks:
 - [x] Handle uncertain remote completion explicitly; do not promise exactly-once billing/execution.
 - [x] Validate aliases, paths, unknown fields and artifact versions; add comparison compatibility checks.
 - [x] Export portable JSON/CSV and protocol-complete report. Add VLMEvalKit import/export only for a concrete useful comparison.
-- [ ] Execute the real benchmark on approved real models and retain traceable artifacts.
+- [x] Execute the real benchmark on approved real models and retain traceable artifacts.
 
 **Acceptance:** interrupted runs preserve committed results; changed inputs/settings invalidate cache; new repetitions are independent observations; failure/cancel/uncertain statuses survive recovery; dataset hash mismatch fails; rights/selection documented; real results trace to raw evidence.
 
