@@ -89,7 +89,7 @@ This starts loopback Uvicorn/Vite on temporary ports, creates a synthetic image,
 
 ## Available versus future functionality
 
-The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). M2 adds a synthetic multimodal strategy with typed responses/failures, optional provider profiles, request policies, metric recomputation and static reports; see [M2 experiments](docs/m2-experiments.md). M3 adds controlled interventions and optional native Anthropic support; see [M3 experiments](docs/m3-experiments.md) and the [support matrix](docs/model-support.md). Durable resume and broader benchmark comparison remain future milestones.
+The shared classifier engine, installed CLI, seeded pixel interventions, signed region metrics and versioned artifacts are implemented. See [M1 experiments](docs/m1-experiments.md). M2 adds a synthetic multimodal strategy with typed responses/failures, optional provider profiles, request policies, metric recomputation and static reports; see [M2 experiments](docs/m2-experiments.md). M3 adds controlled interventions and optional native Anthropic support; see [M3 experiments](docs/m3-experiments.md) and the [support matrix](docs/model-support.md). M5 adds a resumable SQLite runner, offline export and compatible-run comparison. See the [museum benchmark guide](docs/m5-benchmark.md).
 
 On Windows with Application Control, generated console launchers may be blocked; the equivalent `uv run --locked python -m xai_vision.cli ...` entry point is supported. No security-policy changes are needed.
 

@@ -1,0 +1,909 @@
+{
+  "version": "cma-vessel-1.0",
+  "question": "In this image, is the vessel taller than it is wide? Include its visible lid and handles.",
+  "instructions": "Answer yes, no, or unknown. Answer unknown if the image does not provide enough information.",
+  "image_free_expected": "unknown",
+  "candidate_order_sha256": "c7f2fd5f73af941a455d672bbb367dc6259798c0905ef752ad0999e2daf1f719",
+  "samples": [
+    {
+      "id": "90174",
+      "accession": "2015.494",
+      "object_url": "https://www.clevelandart.org/art/2015.494",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2015.494/2015.494_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "44a686c0f70a8721f87d1e2c0aa7c51689a7a55081fae42aa74c1c0b33cb9c69",
+      "view": "views/90174.png",
+      "view_sha256": "82dc4d4dbfccf13fbae40b3b29b0ad05b677ae5631f13441ac031e97ffb3d2ae",
+      "split": "development",
+      "expected": "yes",
+      "box": [
+        0.2109375,
+        0.1640625,
+        0.796875,
+        0.921875
+      ]
+    },
+    {
+      "id": "94064",
+      "accession": "1914.619",
+      "object_url": "https://www.clevelandart.org/art/1914.619",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1914.619/1914.619_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "0a3b309cfec043ab2debe55174ffafab4a0b6b1ae713422130a8599a750d5a35",
+      "view": "views/94064.png",
+      "view_sha256": "ccd5da0f1dbc161e0734341398df22e075afd429befcfdf3579b6922e9ee04de",
+      "split": "development",
+      "expected": "yes",
+      "box": [
+        0.3046875,
+        0.1875,
+        0.6796875,
+        0.8984375
+      ]
+    },
+    {
+      "id": "94901",
+      "accession": "1915.460.a",
+      "object_url": "https://www.clevelandart.org/art/1915.460.a",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1915.460.a/1915.460.a_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "58d64d36e32be8d9fa4d85b256d90e1de9108039f9c414f3720186658953554f",
+      "view": "views/94901.png",
+      "view_sha256": "be720bd5d12852ffb4dc3ee9701c36ea29247dd0a1cfbb88404c9ef70fa1a01b",
+      "split": "development",
+      "expected": "yes",
+      "box": [
+        0.2421875,
+        0.2578125,
+        0.75,
+        0.90625
+      ]
+    },
+    {
+      "id": "380090",
+      "accession": "2020.188",
+      "object_url": "https://www.clevelandart.org/art/2020.188",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2020.188/2020.188_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "827043e4164bf2a51ba4024ab040e3a5bb19f9ec765bee8a474e39a8add65505",
+      "view": "views/380090.png",
+      "view_sha256": "204c37f5eeda406358e99f602ebeab72a206696fad5ce65ee6ed7d5453285fc3",
+      "split": "development",
+      "expected": "no",
+      "box": [
+        0.15625,
+        0.4296875,
+        0.84375,
+        0.71875
+      ]
+    },
+    {
+      "id": "108840",
+      "accession": "1926.514",
+      "object_url": "https://www.clevelandart.org/art/1926.514",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1926.514/1926.514_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "6766555f6e84c96fe199e5230cc29ffc28c044ae97fd5de3cd5b12a6efef3fa9",
+      "view": "views/108840.png",
+      "view_sha256": "ef6e4c6ca4b035adb6b90cb76fa51bceca9b6992cd38921e957029dd90b5b8e5",
+      "split": "development",
+      "expected": "no",
+      "box": [
+        0.0703125,
+        0.4140625,
+        0.8984375,
+        0.6875
+      ]
+    },
+    {
+      "id": "124410",
+      "accession": "1945.376",
+      "object_url": "https://www.clevelandart.org/art/1945.376",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1945.376/1945.376_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "8f8f143ba5ee3b0b4e9a73bac8a97c37845a3325b2931328c17503908703bf04",
+      "view": "views/124410.png",
+      "view_sha256": "a7a1b74b76ccd8e01692df0908a9d9b7e563b6940b8885057630e0fc7129192f",
+      "split": "development",
+      "expected": "yes",
+      "box": [
+        0.2421875,
+        0.1796875,
+        0.7265625,
+        0.9140625
+      ]
+    },
+    {
+      "id": "154264",
+      "accession": "1988.74",
+      "object_url": "https://www.clevelandart.org/art/1988.74",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1988.74/1988.74_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "88e5eac4b667386ddbdbab4633d3b6b1d8b049fec50ec29fb35903069062d9d6",
+      "view": "views/154264.png",
+      "view_sha256": "a5a4a8c1f35681538b1e834a01737f8b7b6a1cbd7bcc2e654ade2ca30db535a6",
+      "split": "development",
+      "expected": "yes",
+      "box": [
+        0.2578125,
+        0.234375,
+        0.75,
+        0.8671875
+      ]
+    },
+    {
+      "id": "113309",
+      "accession": "1932.32",
+      "object_url": "https://www.clevelandart.org/art/1932.32",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1932.32/1932.32_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "cdbdc106a14123ff344e09653b3585fa60bb6622ae554baa12dc332eb3d4302d",
+      "view": "views/113309.png",
+      "view_sha256": "85fc803befd33e893fb08cb2ce02afe1e3ced16fb113693a16eaf1383324f87c",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.34375,
+        0.09375,
+        0.65625,
+        0.9609375
+      ]
+    },
+    {
+      "id": "163794",
+      "accession": "2005.20",
+      "object_url": "https://www.clevelandart.org/art/2005.20",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2005.20/2005.20_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "353f1f5d0013a8c497b06ebea4864fde97964deeca2d6303678b0eb729de3de6",
+      "view": "views/163794.png",
+      "view_sha256": "75dea41df877bc768230a608f407e8e661b09937dd55beba8058c7cec6878a0d",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2109375,
+        0.140625,
+        0.7734375,
+        0.9140625
+      ]
+    },
+    {
+      "id": "155870",
+      "accession": "1991.172",
+      "object_url": "https://www.clevelandart.org/art/1991.172",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1991.172/1991.172_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "d058957a2e7bc42f3a3238f3cb6e99c22b6c59f7cd625afe8ac97881ef9c8dc9",
+      "view": "views/155870.png",
+      "view_sha256": "8704e67ee86987df689b838040c2630e25fe951d57eaca2c12a269a76948ebe8",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.28125,
+        0.15625,
+        0.7265625,
+        0.9375
+      ]
+    },
+    {
+      "id": "161328",
+      "accession": "1999.92",
+      "object_url": "https://www.clevelandart.org/art/1999.92",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1999.92/1999.92_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "ec26b636c006a19f3b874640c2168c1c3ad14d10b7befaec76fa84730ae288c7",
+      "view": "views/161328.png",
+      "view_sha256": "a25dfa3874a80636fe018e100660e3c3a37401adbaf2d8506ce399df88cead39",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2578125,
+        0.1640625,
+        0.7421875,
+        0.9453125
+      ]
+    },
+    {
+      "id": "94061",
+      "accession": "1914.618",
+      "object_url": "https://www.clevelandart.org/art/1914.618",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1914.618/1914.618_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "d47eb255bc69d08e5e20b536dedcde88b06daa5d42dc54e7a79a8db043b13c41",
+      "view": "views/94061.png",
+      "view_sha256": "370e0986aa8bd67928c249180047db278af248f9e8f4409599d1a85eeeda4efd",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.3046875,
+        0.203125,
+        0.671875,
+        0.875
+      ]
+    },
+    {
+      "id": "155442",
+      "accession": "1990.17",
+      "object_url": "https://www.clevelandart.org/art/1990.17",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1990.17/1990.17_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "539a5dfa6c0680a8a87cd16c0439d9f977773e31eb068285d07c80572fda7b1b",
+      "view": "views/155442.png",
+      "view_sha256": "64048e5edca802f6451e9eefb47978a8ea832689519c243756b1f824e66b04ef",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.1953125,
+        0.15625,
+        0.796875,
+        0.9296875
+      ]
+    },
+    {
+      "id": "98625",
+      "accession": "1918.327.a",
+      "object_url": "https://www.clevelandart.org/art/1918.327.a",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1918.327.a/1918.327.a_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "6c056f9a0b16d09e46a71fd7e1ecd614d3c77726ae280cc077ebf3eeeeb22bee",
+      "view": "views/98625.png",
+      "view_sha256": "a5dcd3bccb124b1d5cf15c99c3bb4dc9fc17484fde6ac1925acee2c2551bf414",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.28125,
+        0.1328125,
+        0.7109375,
+        0.9140625
+      ]
+    },
+    {
+      "id": "387502",
+      "accession": "2020.222",
+      "object_url": "https://www.clevelandart.org/art/2020.222",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2020.222/2020.222_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "68d6cd5ebc92f1faa9223669a788eb08baabc515ffd5dfefe10ce6de323668da",
+      "view": "views/387502.png",
+      "view_sha256": "7676b11e03f4ddad278819e511c86917f92c89866362a57498d4608bd07f8bc9",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.28125,
+        0.1875,
+        0.71875,
+        0.8828125
+      ]
+    },
+    {
+      "id": "143749",
+      "accession": "1968.192",
+      "object_url": "https://www.clevelandart.org/art/1968.192",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1968.192/1968.192_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "a2c0006b4ae87526f9dc86a36d0963b9c895acf7a21a49ba10a0704dcc824eab",
+      "view": "views/143749.png",
+      "view_sha256": "5834682f22d2e00d954eb40ace6770a77d9c179da2718fae992eb5c3abae285b",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.203125,
+        0.15625,
+        0.78125,
+        0.9453125
+      ]
+    },
+    {
+      "id": "105835",
+      "accession": "1923.914",
+      "object_url": "https://www.clevelandart.org/art/1923.914",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1923.914/1923.914_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "ba6dfcfc208c98ff30925984f6f56bd06ccb4c2d91f734f2725e251d93ad4514",
+      "view": "views/105835.png",
+      "view_sha256": "f184379481ff76e6c46419b198daaf4713cc09512e1bf6a2362aac07806028bc",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.234375,
+        0.1171875,
+        0.71875,
+        0.9609375
+      ]
+    },
+    {
+      "id": "111500",
+      "accession": "1929.979",
+      "object_url": "https://www.clevelandart.org/art/1929.979",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1929.979/1929.979_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "80381a224ea467b542eb16f68ef8323e8bc49717e7420a8c7bf2b963f683b650",
+      "view": "views/111500.png",
+      "view_sha256": "dacfcd903d935a38ce54398e4baa8de92c78a142a7ad2bab72bf8ca8c33a179d",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2578125,
+        0.1875,
+        0.75,
+        0.953125
+      ]
+    },
+    {
+      "id": "155396",
+      "accession": "1990.131",
+      "object_url": "https://www.clevelandart.org/art/1990.131",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1990.131/1990.131_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "09dce80def1d160bf797eeeb27f8e49f8c2fcf4db2db616102c54ca4b2e9ab11",
+      "view": "views/155396.png",
+      "view_sha256": "df9ac284f065e50332d3fec46477e20ae5b3a476ddb4df673b2655226c5bb6f0",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2265625,
+        0.2109375,
+        0.7578125,
+        0.90625
+      ]
+    },
+    {
+      "id": "124800",
+      "accession": "1946.279",
+      "object_url": "https://www.clevelandart.org/art/1946.279",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1946.279/1946.279_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "53a2406e96a21f0e740017f4322dbbfa7b17bd169b73cf2da208d0beb6b3898b",
+      "view": "views/124800.png",
+      "view_sha256": "f9cb0670b33adae1369cf258f178e26b51470372999e78e5a72023acda399856",
+      "split": "development",
+      "expected": "no",
+      "box": [
+        0.1640625,
+        0.296875,
+        0.8203125,
+        0.8046875
+      ]
+    },
+    {
+      "id": "154706",
+      "accession": "1989.297",
+      "object_url": "https://www.clevelandart.org/art/1989.297",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1989.297/1989.297_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "b837b7853f57660b04c5af96969c626bfe79ec2d8257b50e6cdbb5b770d16f19",
+      "view": "views/154706.png",
+      "view_sha256": "819b63a9eca2a5ba975a5ade8b0242cd5a71674b39888a6a971e106a0af35be9",
+      "split": "development",
+      "expected": "no",
+      "box": [
+        0.125,
+        0.359375,
+        0.890625,
+        0.78125
+      ]
+    },
+    {
+      "id": "156127",
+      "accession": "1991.58",
+      "object_url": "https://www.clevelandart.org/art/1991.58",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1991.58/1991.58_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "8927cceee80fd69b62a129544a9b9b5cd8266b47fecc3ac475d73a13abfdd74c",
+      "view": "views/156127.png",
+      "view_sha256": "221a8b9cc570c3473d44b2cf64f80b31c49e57c250c5fbca7f816967ed4e7df4",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.359375,
+        0.09375,
+        0.65625,
+        0.9375
+      ]
+    },
+    {
+      "id": "108844",
+      "accession": "1926.518",
+      "object_url": "https://www.clevelandart.org/art/1926.518",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1926.518/1926.518_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "770d8f97aa1a3845896fe06f634ee8dadd79244c382ce389c18dd399f427ad04",
+      "view": "views/108844.png",
+      "view_sha256": "6143e873d7972e61d1868693c16406f244966280188727b7bd58afd29cca5a9a",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.3671875,
+        0.0703125,
+        0.6015625,
+        0.953125
+      ]
+    },
+    {
+      "id": "138020",
+      "accession": "1962.286",
+      "object_url": "https://www.clevelandart.org/art/1962.286",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1962.286/1962.286_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "9507116c7eeeb1c3643f728ae9957511fddb327478cca4262498978832940c4b",
+      "view": "views/138020.png",
+      "view_sha256": "032f2393ba9b387534047df9e2c1f757a9395be474218370caed9390ce04a730",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.328125,
+        0.0625,
+        0.6640625,
+        0.9609375
+      ]
+    },
+    {
+      "id": "136465",
+      "accession": "1960.42",
+      "object_url": "https://www.clevelandart.org/art/1960.42",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1960.42/1960.42_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "ea3316b23bdddacefe5a7f943ed951eb8f26f915d1b6056d9c0e0cade9109b8c",
+      "view": "views/136465.png",
+      "view_sha256": "43469ec8c940f5ad7782d84827733740a385e7f76761a4bd7a201219f4c827da",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.21875,
+        0.1875,
+        0.7578125,
+        0.9140625
+      ]
+    },
+    {
+      "id": "103684",
+      "accession": "1921.632",
+      "object_url": "https://www.clevelandart.org/art/1921.632",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1921.632/1921.632_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "2fc9b141b8fc402aa103d65dac932c86a438a2270ed601cbfb25d234f21ff355",
+      "view": "views/103684.png",
+      "view_sha256": "2b2d93ca4a8b6f424fb10f281bb611bbd60b70acc75a8af80882f81950e0e3de",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2265625,
+        0.1875,
+        0.765625,
+        0.9453125
+      ]
+    },
+    {
+      "id": "103685",
+      "accession": "1921.633",
+      "object_url": "https://www.clevelandart.org/art/1921.633",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1921.633/1921.633_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "57b92bbbb48ecebe6a271ca3402d55dbb2c4b9437c5edf0a647f6cb34aba8f03",
+      "view": "views/103685.png",
+      "view_sha256": "5ac072488ff2ae027f2dc0ec539512912433869f2ba0aa0de5e0777c0a125c4c",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2421875,
+        0.1796875,
+        0.75,
+        0.859375
+      ]
+    },
+    {
+      "id": "168438",
+      "accession": "2010.210",
+      "object_url": "https://www.clevelandart.org/art/2010.210",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2010.210/2010.210_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "c16d9d73f156b85388dc578711033718b3e29a7033849d45c73481bacff08c7d",
+      "view": "views/168438.png",
+      "view_sha256": "304e8f9011730da9145127a5f0ee53f4986a070f1334adbe84c2a47190cf54d0",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.2109375,
+        0.1484375,
+        0.75,
+        0.9453125
+      ]
+    },
+    {
+      "id": "124055",
+      "accession": "1944.61",
+      "object_url": "https://www.clevelandart.org/art/1944.61",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1944.61/1944.61_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "36c145c0b2d1afebc94c83569d32f726338a95e9b778c46c43d708dafc845dc6",
+      "view": "views/124055.png",
+      "view_sha256": "3ac1a9ba22362313f0331c4b677d5ba8421e60cadd85c049c9fb3fbc366ac04e",
+      "split": "held_out",
+      "expected": "yes",
+      "box": [
+        0.375,
+        0.15625,
+        0.625,
+        0.921875
+      ]
+    },
+    {
+      "id": "94097",
+      "accession": "1914.646",
+      "object_url": "https://www.clevelandart.org/art/1914.646",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1914.646/1914.646_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "326bddb7779e58601e088f701e56c1bbf5472df20b8dba8ff7db55e930f00c05",
+      "view": "views/94097.png",
+      "view_sha256": "4314382fef841c2a091ea9b8759c1265473fc302d7d8cd877778cb369b0f902c",
+      "split": "development",
+      "expected": "no",
+      "box": [
+        0.140625,
+        0.3359375,
+        0.8359375,
+        0.7734375
+      ]
+    },
+    {
+      "id": "157557",
+      "accession": "1994.89",
+      "object_url": "https://www.clevelandart.org/art/1994.89",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1994.89/1994.89_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "bac1009f7b8cc0b2ea2afc199e0af2cd7a1f977bfa111fb37d3e520e0b67e21b",
+      "view": "views/157557.png",
+      "view_sha256": "2610e53704508d9f9bd188ecf1fab713c296245e724953e802ed0b48aa148fb0",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.09375,
+        0.3125,
+        0.890625,
+        0.71875
+      ]
+    },
+    {
+      "id": "387677",
+      "accession": "2020.205",
+      "object_url": "https://www.clevelandart.org/art/2020.205",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2020.205/2020.205_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "b0f21b4f1494099041e350f047d3487ae73d16e8c8184c4cac99749f9b9e4f32",
+      "view": "views/387677.png",
+      "view_sha256": "85c6f0e9077a3cdbccdebaa4429b615a4a9717b01778b3aaaaf67a7441c2e368",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.15625,
+        0.328125,
+        0.8359375,
+        0.7421875
+      ]
+    },
+    {
+      "id": "161747",
+      "accession": "2001.1",
+      "object_url": "https://www.clevelandart.org/art/2001.1",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2001.1/2001.1_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "981e7b014e5abdc7eb327e53e8a54796ec99c597ebe566c65fed4eef64a497f0",
+      "view": "views/161747.png",
+      "view_sha256": "b88a3b3b7496a34707b8afe78c1dce06b62c22431ca4d7c10d3239fe913e2fe0",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.171875,
+        0.375,
+        0.8359375,
+        0.765625
+      ]
+    },
+    {
+      "id": "101396",
+      "accession": "1920.2008",
+      "object_url": "https://www.clevelandart.org/art/1920.2008",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1920.2008/1920.2008_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "669448e0fde8696866be13247651cb30e044ab2c02aff7edb03f88f7e53fd9ed",
+      "view": "views/101396.png",
+      "view_sha256": "e89f2389bc381f5b5c28860abbd682706541a562dff237b5cd59d6afb6df6279",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.125,
+        0.40625,
+        0.8671875,
+        0.71875
+      ]
+    },
+    {
+      "id": "160819",
+      "accession": "1999.13.a",
+      "object_url": "https://www.clevelandart.org/art/1999.13.a",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1999.13.a/1999.13.a_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "fda103dd2e1b833b40e6bfc7f375cb8ed91fd694d101b7549412d1747d415513",
+      "view": "views/160819.png",
+      "view_sha256": "8319e41410ff8c909e56e3021dcde3aa7b3e837081bbc28dc09e66904dc6b89c",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1484375,
+        0.3046875,
+        0.8515625,
+        0.796875
+      ]
+    },
+    {
+      "id": "155444",
+      "accession": "1990.171",
+      "object_url": "https://www.clevelandart.org/art/1990.171",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1990.171/1990.171_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "0e7e22f2b85429498a210768fc26b98523be7193372067124549c001951c73be",
+      "view": "views/155444.png",
+      "view_sha256": "f8a18a043d1cf036ee09f6f0c6da4572e7e7e2516f391a4a3722b6b45b389d2b",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.109375,
+        0.359375,
+        0.859375,
+        0.75
+      ]
+    },
+    {
+      "id": "131669",
+      "accession": "1954.259",
+      "object_url": "https://www.clevelandart.org/art/1954.259",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1954.259/1954.259_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "28af9264a311a3469ed13ca51f5c858c3928790d06977a9828f37862a7a82aa8",
+      "view": "views/131669.png",
+      "view_sha256": "4e5ef05e2c44233efa8e2652f244dc78d570c33d1a825175af14ef4452ae4539",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.09375,
+        0.390625,
+        0.8984375,
+        0.7421875
+      ]
+    },
+    {
+      "id": "94048",
+      "accession": "1914.608",
+      "object_url": "https://www.clevelandart.org/art/1914.608",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1914.608/1914.608_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "b69d17772ea43fdefb775bccaff6c1179098fedc8c830b0067694fd3275706c1",
+      "view": "views/94048.png",
+      "view_sha256": "06b4e1e3b24fc86f93c024ed475e0d22dc321cd6ca5c513c0785b39725c3fe9b",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1484375,
+        0.3359375,
+        0.828125,
+        0.7578125
+      ]
+    },
+    {
+      "id": "110235",
+      "accession": "1928.857",
+      "object_url": "https://www.clevelandart.org/art/1928.857",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1928.857/1928.857_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "a4fcce65629c1f0c1c9b0aa5ae71610591c8b947581d961a51721b98113727d6",
+      "view": "views/110235.png",
+      "view_sha256": "8b7c8b6fd9a3f67cb2153ad63a26ccc553fe6062232b058dad270379c9252555",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1328125,
+        0.2421875,
+        0.875,
+        0.828125
+      ]
+    },
+    {
+      "id": "101394",
+      "accession": "1920.2006",
+      "object_url": "https://www.clevelandart.org/art/1920.2006",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1920.2006/1920.2006_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "22b5441d6566340cb1e35f275daa60f443496d336a9ac49d9f1d34453813ccdf",
+      "view": "views/101394.png",
+      "view_sha256": "92c0f5d7a7e1491b33024faa01e84354af3bfc22bacbaf02072c1d4d78c77b8e",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1171875,
+        0.3515625,
+        0.8984375,
+        0.8203125
+      ]
+    },
+    {
+      "id": "155443",
+      "accession": "1990.170",
+      "object_url": "https://www.clevelandart.org/art/1990.170",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1990.170/1990.170_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "99f3a5953a2553f222974fda5c517fa9f5c032776894f71b6866fc409d570159",
+      "view": "views/155443.png",
+      "view_sha256": "b9fd211ec0465412b300b4021bd5abe279f664e47347fd898b2aaafe5e7e99ee",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.15625,
+        0.296875,
+        0.8203125,
+        0.8125
+      ]
+    },
+    {
+      "id": "99419",
+      "accession": "1919.10",
+      "object_url": "https://www.clevelandart.org/art/1919.10",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1919.10/1919.10_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "e4556e088c555334ea69cd3940137072bba33c9104687c146e5532e772eee174",
+      "view": "views/99419.png",
+      "view_sha256": "5a6aa27ac0aed77158c6f4f3448e68168d911603e39f480b8840ec65e0702c2f",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1171875,
+        0.3515625,
+        0.859375,
+        0.765625
+      ]
+    },
+    {
+      "id": "168217",
+      "accession": "2009.96",
+      "object_url": "https://www.clevelandart.org/art/2009.96",
+      "source_url": "https://openaccess-cdn.clevelandart.org/2009.96/2009.96_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "e9146886e54e37513005b1a496a204e6b6a42b3e36071421afa569db0e37726c",
+      "view": "views/168217.png",
+      "view_sha256": "dc03b8743566a2ea76e33d5172cb947c93e49525a4761693442a46a11c03cbd0",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.171875,
+        0.3203125,
+        0.8203125,
+        0.7578125
+      ]
+    },
+    {
+      "id": "154253",
+      "accession": "1988.65",
+      "object_url": "https://www.clevelandart.org/art/1988.65",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1988.65/1988.65_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "0f9758d4800b929bafc81389dbb8665bde6646d8bc3393f56df1bf0c946881d6",
+      "view": "views/154253.png",
+      "view_sha256": "123169491ee103748ac2b87dc2d571f2360185bf1cc145dfa1971b4a85fc1f86",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.15625,
+        0.234375,
+        0.875,
+        0.78125
+      ]
+    },
+    {
+      "id": "132406",
+      "accession": "1954.855",
+      "object_url": "https://www.clevelandart.org/art/1954.855",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1954.855/1954.855_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "aef36cadb48b66265672f9e395980dc41c1a141e3307fd96a2d85cb51a869854",
+      "view": "views/132406.png",
+      "view_sha256": "334aba648b93a7e3f4bf6d37103be431b4ddd9bfd3ec87df2bf2c949ecc8ab18",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.21875,
+        0.3671875,
+        0.78125,
+        0.6875
+      ]
+    },
+    {
+      "id": "135424",
+      "accession": "1958.422.a",
+      "object_url": "https://www.clevelandart.org/art/1958.422.a",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1958.422.a/1958.422.a_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "7026c24b0046aa65ae0564eef8bc58f8c5f64b167514b13c62ae9983ffee8fb0",
+      "view": "views/135424.png",
+      "view_sha256": "622ebb5f7110a0f1eac99f06c7c300b4eba85d7a24549ae3bc88a1c6d66edcd4",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.171875,
+        0.28125,
+        0.8125,
+        0.78125
+      ]
+    },
+    {
+      "id": "155864",
+      "accession": "1991.167",
+      "object_url": "https://www.clevelandart.org/art/1991.167",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1991.167/1991.167_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "842d84a88f5cd5b558a3a14f055ad2168aad49afcc129944190a9076a10d78ba",
+      "view": "views/155864.png",
+      "view_sha256": "a0760d57843ad381356dcb47b8f8fd4d38281ff58e755e5d7df245b130444645",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.1875,
+        0.359375,
+        0.8515625,
+        0.8515625
+      ]
+    },
+    {
+      "id": "142782",
+      "accession": "1966.481",
+      "object_url": "https://www.clevelandart.org/art/1966.481",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1966.481/1966.481_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "ec41dbae6f79ae0d010174367744bc8628b3710b80fd22977c9f8b44362afa5d",
+      "view": "views/142782.png",
+      "view_sha256": "768da092481d2dd7b58f9f79f6b800d93fdf55e5fa3ac50758078716eb4fd4fe",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.140625,
+        0.40625,
+        0.765625,
+        0.765625
+      ]
+    },
+    {
+      "id": "154705",
+      "accession": "1989.296",
+      "object_url": "https://www.clevelandart.org/art/1989.296",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1989.296/1989.296_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "a37d20119fc4ee459ad0120434613d440636096d35bcb76c3e0b223c9f0d0bb4",
+      "view": "views/154705.png",
+      "view_sha256": "2bf0acc8b2f9991f26eca7dd71ed666e8783667153a59592c11b5a1b1d3aac5b",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.09375,
+        0.3046875,
+        0.9140625,
+        0.8125
+      ]
+    },
+    {
+      "id": "149013",
+      "accession": "1977.166",
+      "object_url": "https://www.clevelandart.org/art/1977.166",
+      "source_url": "https://openaccess-cdn.clevelandart.org/1977.166/1977.166_web.jpg",
+      "rights": "CC0",
+      "source_sha256": "8fe761505e4b973d4593fadddd496aa08aaf56f81239b70125d1a2a7db44d56e",
+      "view": "views/149013.png",
+      "view_sha256": "ec26efff6fc82bdb6403d0348adee62b17ab87b84ee71ff06a835870ad29f6cc",
+      "split": "held_out",
+      "expected": "no",
+      "box": [
+        0.078125,
+        0.3984375,
+        0.890625,
+        0.703125
+      ]
+    }
+  ]
+}

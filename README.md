@@ -85,7 +85,9 @@ Run `uv run --locked python -m xai_vision.cli multimodal --config examples/m3-mo
 
 ## Scope and contributing
 
-M4 adds offline reliability reports with metric denominators, operational failures, eligible pair counts and source-image bootstrap intervals. The [M4 validation report](docs/m4-validation.md) includes a reproducible command and the results for the published [M3 provider comparison](docs/m3-validation.md). Real-data benchmarks, durable resume and a comparison dashboard remain planned.
+M4 adds offline reliability reports with metric denominators, operational failures, eligible pair counts and source-image bootstrap intervals. The [M4 validation report](docs/m4-validation.md) includes a reproducible command and the results for the published [M3 provider comparison](docs/m3-validation.md).
+
+M5 adds a frozen benchmark of 50 CC0 museum photographs, transactional SQLite resume and portable JSON/CSV results. [Run the museum benchmark](docs/m5-benchmark.md).
 
 [Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
 
