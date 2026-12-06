@@ -3,6 +3,7 @@
 import math
 import platform
 import time
+from collections import Counter
 from collections.abc import Callable
 from importlib.metadata import version
 from pathlib import Path
@@ -48,6 +49,7 @@ def execute(
         free_tier_confirmed=free_tier_confirmed,
     )
     with journal(database) as db:
+        code = code_identity(manifest_path.parent)
         if not db.execute("SELECT 1 FROM meta LIMIT 1").fetchone():
             if db.execute("SELECT 1 FROM cases LIMIT 1").fetchone():
                 raise ValueError("Orphaned benchmark records")
@@ -62,7 +64,7 @@ def execute(
                         plan_sha256=digest(
                             canonical_json(sorted(plan, key=lambda r: r["id"])).encode()
                         ),
-                        code=code_identity(manifest_path.parent),
+                        code=code,
                         started_at=time.time(),
                         python=platform.python_version(),
                         packages={
@@ -74,6 +76,11 @@ def execute(
         meta, rows = snapshot(db)
         if settings != meta["settings"]:
             raise ValueError("Run settings changed; cached observations are incompatible")
+        if (
+            any(r["state"] == "pending" for r in rows)
+            and code["source_sha256"] != meta["code"]["source_sha256"]
+        ):
+            raise ValueError("Execution code changed; resume with the recorded runner")
         indexed = {row["plan"]["id"]: row for row in rows}
         progress = get_meta(db, "progress")
         sent = 0
@@ -140,4 +147,9 @@ def execute(
         finally:
             with db:
                 set_meta(db, "progress", progress)
-        return dict(status=progress["status"], new_attempts=sent, planned=len(plan))
+        return dict(
+            status=progress["status"],
+            new_attempts=sent,
+            planned=len(plan),
+            states=dict(Counter(r["state"] for r in rows)),
+        )

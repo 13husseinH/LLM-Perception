@@ -68,8 +68,13 @@ execute(Path(sys.argv[1]), Path(sys.argv[2]), Crash(GenerativeModel(model='mock-
     export(separate, tmp_path / "second")
     with pytest.raises(ValueError, match="Incompatible"):
         compare(tmp_path / "snapshot", tmp_path / "second")
-    assert len(compare(tmp_path / "snapshot", tmp_path / "snapshot")) == 2
+    comparison = compare(tmp_path / "snapshot", tmp_path / "snapshot")
+    assert len(comparison["configurations"]) == 2
+    assert sum(g["first_minus_second"]["denominator"] for g in comparison["paired"]) == 99
+    assert all(g["first_minus_second"]["value"] == 0 for g in comparison["paired"])
     (tmp_path / "snapshot" / "observations.csv").write_text("changed")
+    with pytest.raises(ValueError, match="Export checksum"):
+        compare(tmp_path / "snapshot", tmp_path / "snapshot")
     with pytest.raises(ValueError, match="different snapshot"):
         export(database, tmp_path / "snapshot")
 
@@ -129,5 +134,7 @@ def test_loader_and_schema_boundaries(tmp_path):
         assert db.execute("SELECT length(checksum) FROM cases").fetchone() == (64,)
         assert db.execute("PRAGMA user_version").fetchone() == (2,)
         db.execute("PRAGMA user_version=99")
+    with sqlite3.connect(str(path) + ".v1-backup") as original:
+        assert original.execute("PRAGMA user_version").fetchone() == (1,)
     with pytest.raises(ValueError, match="Unsupported"), journal(path):
         pass

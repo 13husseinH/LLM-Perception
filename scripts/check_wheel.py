@@ -79,7 +79,39 @@ def main() -> None:
             env=env,
         )
         assert json.loads(output)["primary_provider_contrasts"][0]["contrast"]["denominator"] == 41
-        print("Installed classifier, M2, M3 and M4 CLI checks passed outside checkout")
+        manifest = Path("benchmarks/cma-vessel-v1/manifest.json").resolve()
+        benchmark = [
+            sys.executable,
+            "-m",
+            "xai_vision.cli",
+            "benchmark",
+            "--manifest",
+            str(manifest),
+            "--database",
+            "museum.sqlite",
+        ]
+        for limit, new in ((2, 2), (100, 98), (100, 0)):
+            result = subprocess.check_output(
+                [*benchmark, "--max-new", str(limit)], cwd=folder, env=env
+            )
+            assert json.loads(result)["new_attempts"] == new
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "xai_vision.cli",
+                "benchmark-export",
+                "--database",
+                "museum.sqlite",
+                "--output",
+                "museum-export",
+            ],
+            cwd=folder,
+            env=env,
+            check=True,
+        )
+        assert (folder / "museum-export/checksums.json").is_file()
+        print("Installed classifier and M2–M5 CLI checks passed outside checkout")
 
 
 if __name__ == "__main__":

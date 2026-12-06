@@ -7,10 +7,14 @@ from contextlib import closing, contextmanager
 from pathlib import Path
 
 from xai_vision.benchmark import canonical_json, digest
+from xai_vision.storage import atomic_write
 
 
 @contextmanager
 def journal(path: Path) -> Iterator[sqlite3.Connection]:
+    path = path.resolve()
+    if path.name.endswith((".lock", ".v1-backup")) or (path.exists() and path.stat().st_nlink > 1):
+        raise ValueError("Use a unique benchmark database path")
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(str(path) + ".lock", timeout=0)) as lease:
         try:
@@ -23,6 +27,13 @@ def journal(path: Path) -> Iterator[sqlite3.Connection]:
                     raise ValueError("SQLite integrity check failed")
                 db.execute("BEGIN IMMEDIATE")
                 version = db.execute("PRAGMA user_version").fetchone()[0]
+                if version == 1:
+                    original = db.serialize()
+                    backup = path.with_name(path.name + ".v1-backup")
+                    if backup.exists() and backup.read_bytes() != original:
+                        raise ValueError("Existing journal migration backup differs")
+                    if not backup.exists():
+                        atomic_write(backup, original)
                 if version == 0:
                     if db.execute("SELECT count(*) FROM sqlite_master").fetchone()[0]:
                         raise ValueError("Unrecognized unversioned database")
