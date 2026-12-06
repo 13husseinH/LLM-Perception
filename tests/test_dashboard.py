@@ -128,14 +128,24 @@ def test_incompatible_damaged_and_partial_snapshots(client, tmp_path):
     assert client.get("runs").json()["errors"][0]["id"] == "saved-alternate"
 
 
-def wait_job(client, job_id):
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
+# A job makes 100 durable SQLite commits. That takes about 2 s locally but has
+# exceeded 10 s on shared Windows CI runners, so the deadline is generous. Polling
+# returns as soon as the job ends, so a passing run does not wait for it.
+JOB_DEADLINE_SECONDS = 60
+
+
+def wait_job(client, job_id, timeout=JOB_DEADLINE_SECONDS):
+    deadline = time.monotonic() + timeout
+    while True:
         value = client.get("jobs/" + job_id).json()
         if value["status"] not in {"queued", "running", "cancelling"}:
             return value
-        time.sleep(0.025)
-    pytest.fail("Local job did not finish")
+        if time.monotonic() >= deadline:
+            pytest.fail(
+                f"Local job did not finish within {timeout} s: "
+                f"{value['status']}, {value['processed']} of {value['planned']} processed"
+            )
+        time.sleep(0.1)
 
 
 def test_job_lifecycle(client, monkeypatch):
