@@ -53,15 +53,39 @@ xai-vision benchmark-compare <checkout>/docs/assets/m5/gemini <checkout>/docs/as
 
 The harness dry-runs all five checked-in external multimodal profiles. It repeats the second museum command to verify 2, 98 and then 0 fresh mock attempts. It verifies HTML output, the M4 denominator of 41 and all four M5 paired denominators. The regression suite also exercises the local dashboard, keyboard interaction, cancellation and exports in CI. Historical pretrained CPU checks are linked in the support matrix. This pass uses saved evidence and mocks.
 
+## Verified files and platform results
+
+The two files below are the designated private candidate. They come from the Ubuntu job for PR head `d4e1bf3`. The exact downloaded bytes were audited and installed again on Windows 11. Use these hashes to identify the tested pair across independent builds. The workstation copy is in `dist/m7-verified/`. The private CI download expires on 2026-12-13. [Build and Linux test log](https://github.com/13husseinH/XAI-Vision/actions/runs/47681891809/job/146184622881) · [Private CI download](https://github.com/13husseinH/XAI-Vision/actions/runs/47681891809/artifacts/16001570654)
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `xai_vision-0.3.0rc1-py3-none-any.whl` | 55,486 | `6297fbee42201e836edea6cff6a63d1554177fd4e6e98591be737055eb394465` |
+| `xai_vision-0.3.0rc1.tar.gz` | 49,615 | `5f13e0baed3e43e2e6465bff6414eba7df0003a07f5a9c93836f17d6db2d31f4` |
+
+| Target, CPython 3.12.16 | Commands | Wheel | Source distribution |
+| --- | --- | --- | --- |
+| Linux x86-64, glibc 2.43, GitHub-hosted Ubuntu | `uv build`, `uv run --locked python scripts/audit_distributions.py`, `uv run --locked python scripts/check_wheel.py` | Passed, 23.4 s | Passed, 24.2 s |
+| Windows 11 x86-64, build 26300, same Linux-built files | Download and run the two verification commands below | Passed, 40.6 s | Passed, 43.0 s |
+
+```text
+gh run download 47681891809 --repo 13husseinH/XAI-Vision --name private-python-candidate --dir dist/m7-verified
+python scripts/audit_distributions.py --dist dist/m7-verified --gitleaks gitleaks
+python scripts/check_wheel.py --dist dist/m7-verified
+```
+
+Both platforms used the installed console entry point and passed every offline example above. Times include a fresh venv, dependency installation and the CLI checks. They depend on the host and dependency cache. The base Windows environment had 18 installed packages including XAI-Vision. No GPU or pretrained download was needed. A separate native Windows build passed the same checks (47.2 s wheel, 39.8 s sdist). The designated wheel also reproduced the eight M5 reference files from the private journals in a clean Windows environment. Linux used the committed portable reference evidence. The private journals stayed on the workstation.
+
+The local Python regression suite passed 206 tests with 92.49% coverage. Other operating systems, Python versions, GPU execution and fresh live-provider behavior remain unverified for this candidate. [Platform CI](https://github.com/13husseinH/XAI-Vision/pull/23/checks)
+
 ## Distribution and rights review
 
-The previous source distribution included tests requiring absent checkout fixtures. The candidate omits those tests from the sdist and keeps them in the checkout and CI. Both distributions now declare the MIT license expression and carry the exact project license. The sdist includes citation metadata and release notes. The named author is supported by the repository license and commit history. No DOI or release date is asserted.
+The previous source distribution included tests requiring absent checkout fixtures. The candidate omits those tests from the sdist and keeps them in the checkout and CI. Both distributions now declare the MIT license expression and carry the exact project license. The sdist includes citation metadata and release notes. The citation file passed the CFF 1.2.0 schema check with cffconvert 2.0.0. The named author is supported by the repository license and commit history. No DOI or release date is asserted.
 
 The archive inspection checks every member, including name uniqueness, regular-file types and the bytes of all 24 package modules. The archives contain no vendored provider SDKs, VLMEvalKit source, frontend dependencies, pretrained weights, pictures, datasets, journals, credentials, model responses or personal workstation files. The code-level dependency review found no adapted upstream source requiring an additional notice. The separately installed dependencies retain their own notices. Direct base dependency metadata identifies NumPy's compound permissive license expression, Pydantic and FastAPI (MIT), Pillow (MIT-CMU), python-multipart (Apache-2.0) and Uvicorn (BSD-3-Clause). The optional provider and classifier packages remain separate distributions. [Reuse policy and provenance](decisions/0001-independent-framework.md)
 
 All 50 original museum JPEG hashes, model-view hashes and reconstructed RGB arrays passed `python scripts/verify_m5_sources.py --originals data/m5-originals`. The item-level CC0 and attribution review is recorded in the frozen manifest. The Python distributions do not redistribute the collection. [Image rights and selection](m5-selection.md)
 
-The redacted Gitleaks scan found zero leaks in both unpacked Windows-built archives. The npm audit reported zero known vulnerabilities. Python's local environment audit checked 82 of 85 distributions directly. The three skips were the local project and two CPU wheels. Auditing matching upstream Torch 2.14.1 and torchvision 0.29.1 versions separately found zero known advisories. This version-level check does not independently attest the CPU binaries.
+Redacted Gitleaks scans found zero leaks in the unpacked Windows builds and in the designated Linux-built pair. The wheel RECORD inventory matched all member paths. Every payload hash and size matched, and the RECORD self-entry had empty digest and size fields. Disposable negative controls confirmed rejection of an inserted file and a changed RECORD digest. The npm audit reported zero known vulnerabilities. Python's local environment audit checked 82 of 85 distributions directly. The three skips were the local project and two CPU wheels. Auditing matching upstream Torch 2.14.1 and torchvision 0.29.1 versions separately found zero known advisories. This version-level check does not independently attest the CPU binaries.
 
 ## Release decision
 

@@ -1,7 +1,10 @@
 """Check the contents and license metadata of both Python distributions."""
 
 import argparse
+import base64
+import csv
 import hashlib
+import io
 import stat
 import subprocess
 import tarfile
@@ -23,7 +26,11 @@ def check_members(contents: dict[str, bytes], sources: dict[str, Path], metadata
             f"Unexpected or missing archive members: {sorted(contents.keys() ^ wanted)}"
         )
     for name, path in sources.items():
-        if contents[name] != path.read_bytes():
+        content, expected = contents[name], path.read_bytes()
+        if path == ROOT / "LICENSE":
+            # Older Windows checkouts may still use CRLF for this text file.
+            content, expected = content.replace(b"\r\n", b"\n"), expected.replace(b"\r\n", b"\n")
+        if content != expected:
             raise ValueError(f"Source or license bytes differ: {name}")
 
 
@@ -36,6 +43,18 @@ def check_metadata(payload: bytes) -> None:
         fields.get_all("License-File"),
     ) != (PROJECT["name"], PROJECT["version"], PROJECT["license"], ["LICENSE"]):
         raise ValueError("Incorrect package or license metadata")
+
+
+def check_record(contents: dict[str, bytes], name: str) -> None:
+    rows = list(csv.reader(io.StringIO(contents[name].decode("utf-8"))))
+    if len(rows) != len(contents) or {row[0] for row in rows} != contents.keys():
+        raise ValueError("Wheel RECORD inventory differs from archive contents")
+    for path, checksum, size in rows:
+        payload = contents[path]
+        encoded = base64.urlsafe_b64encode(hashlib.sha256(payload).digest()).rstrip(b"=").decode()
+        expected = ("", "") if path == name else ("sha256=" + encoded, str(len(payload)))
+        if (checksum, size) != expected:
+            raise ValueError(f"Wheel RECORD mismatch: {path}")
 
 
 def scan_payloads(contents: dict[str, bytes], scanner: str) -> None:
@@ -61,7 +80,10 @@ def audit(folder: Path, scanner: str | None) -> None:
     with zipfile.ZipFile(wheel) as archive:
         members = {}
         for entry in archive.infolist():
-            if entry.filename in members or stat.S_ISLNK(entry.external_attr >> 16):
+            if entry.filename in members or stat.S_IFMT(entry.external_attr >> 16) not in (
+                0,
+                stat.S_IFREG,
+            ):
                 raise ValueError("Unexpected duplicate or linked wheel member")
             members[entry.filename] = archive.read(entry)
         files = {name.removeprefix("src/"): path for name, path in package.items()}
@@ -75,6 +97,7 @@ def audit(folder: Path, scanner: str | None) -> None:
             },
         )
         check_metadata(members[info + "METADATA"])
+        check_record(members, info + "RECORD")
         if scanner:
             scan_payloads(members, scanner)
     with tarfile.open(source) as archive:

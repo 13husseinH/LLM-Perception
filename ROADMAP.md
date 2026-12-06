@@ -24,13 +24,13 @@ Full milestone completion requires implementation and mandatory validation compl
 | M4 | complete | [Offline validation](docs/m4-validation.md) and [CI](https://github.com/13husseinH/XAI-Vision/actions/runs/47399825949) complete | remote_verified | merged ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
 | M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | merged ([#19](https://github.com/13husseinH/XAI-Vision/pull/19)) | feat/m5-reproducible-benchmarks; merged M4 |
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
-| M7 | private candidate in progress | [Offline reproduction and distribution checks](docs/m7-candidate.md); live protocol awaiting approval | in progress | not_opened | release/m7-private-candidate; merged M6 and #22 |
+| M7 | in_progress (private candidate prepared) | [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); live validation pending approval | remote_verified | [draft PR #23](https://github.com/13husseinH/XAI-Vision/pull/23) | release/m7-private-candidate; merged M6 and #22 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
 ### Active handoff
 
-M7 prepares private candidate `0.3.0rc1` from main at `526ea89`. All eight M5 export files matched exactly on regeneration from the saved journals. Clean Windows package installs and offline CLI checks passed. [Candidate evidence](docs/m7-candidate.md) · [Proposed live protocol for approval](docs/m7-live-protocol.md)
+M7 prepares private candidate `0.3.0rc1` from main at `526ea89`. All eight M5 export files matched exactly on regeneration from the saved journals. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux. [Private draft PR #23](https://github.com/13husseinH/XAI-Vision/pull/23) is open for review. [Candidate evidence](docs/m7-candidate.md) · [Proposed live protocol for approval](docs/m7-live-protocol.md)
 
 ## Shared delivery requirements
 
@@ -186,12 +186,12 @@ Tasks:
 **Objective/scope:** credible installable release and empirical evidence. Dependency: M6 and approved experiment resources. Components: release artifacts, packaging, reports, support matrix and optional CPU container.
 
 - [ ] Freeze/run release protocol on approved real models; publish actual results, uncertainty, limitations and provenance when publication is authorized.
-- [ ] Audit rights/notices, sensitive artifacts, dependencies and security boundaries.
-- [ ] Validate clean Windows/Linux package install, built-package CLI and documented examples.
-- [ ] Finalize platform/model validation matrix and measured performance/resource guidance.
-- [ ] Add CPU Docker only if useful; Compose only for a real multiservice requirement.
-- [ ] Establish one package-version source, changelog, accurate CITATION.cff and release notes; never invent authorship/DOI.
-- [ ] Prepare versioned artifacts and release candidate. Public visibility changes, registry publishing and release publication require explicit authorization consistent with the user's merge workflow.
+- [x] Audit rights/notices, sensitive artifacts, dependencies and security boundaries.
+- [x] Validate clean Windows/Linux package install, built-package CLI and documented examples.
+- [x] Finalize platform/model validation matrix and measured performance/resource guidance.
+- [ ] Add CPU Docker only if useful; Compose only for a real multiservice requirement. Deferred for this CLI candidate; the base install runs on CPU on both target platforms.
+- [x] Establish one package-version source, changelog, accurate CITATION.cff and release notes; never invent authorship/DOI.
+- [x] Prepare versioned artifacts and release candidate. Public visibility changes, registry publishing and release publication require explicit authorization consistent with the user's merge workflow.
 
 **Acceptance:** documented local results reproduce within declared tolerances; claims trace to evidence; install/build/E2E checks pass; no unresolved critical rights/security issue; mock-only support labeled; release contents exclude private data/secrets.
 

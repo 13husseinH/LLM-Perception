@@ -19,3 +19,5 @@ Client environment: Python 3.12, locked CPU torch/torchvision; optional OpenAI S
 The [M3 comparison](m3-validation.md) records matched input hashes, provider settings, operational failures and condition-specific outcomes.
 
 M5 tested the same Groq and Gemini configurations on 50 reviewed CC0 museum photographs and 50 image-free controls per provider. Gemini returned 100/100 responses. Groq returned 81/100 with 19 rate limits on original images. [M5 outcomes by condition and split](m5-validation.md)
+
+M7 verified clean CPython 3.12.16 installs of the same candidate wheel and sdist on Windows 11 x86-64 and Ubuntu x86-64, using CPU fixtures and saved reports. It reproduced the historical M5 runs from local journals. Fresh provider validation is pending approval. [Platform results, resource measurements and tested hashes](m7-candidate.md#verified-files-and-platform-results)
