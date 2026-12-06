@@ -20,8 +20,8 @@ Full milestone completion requires implementation and mandatory validation compl
 | M0 | complete | complete | remote_verified | merged | chore/m0-project-foundation; approved Pre-M0 docs |
 | M1 | complete | complete | remote_verified | merged ([#8](https://github.com/13husseinH/XAI-Vision/pull/8)) | feat/m1-evaluation-core; M0 |
 | M2 | complete | complete ([CI evidence](https://github.com/13husseinH/XAI-Vision/actions/runs/46223339218)) | remote_verified | [#11 live merge state](https://github.com/13husseinH/XAI-Vision/pull/11) | feat/m2-multimodal-evidence; merged M1 |
-| M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation and evidence merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14), [#15](https://github.com/13husseinH/XAI-Vision/pull/15)); cooldown fix separate | fix/m3-provider-cooldowns; merged M3 at 29e077b |
-| M4 | not_started | not_started | not_started | not_opened | feat/m4-reliability-metrics; M3 |
+| M3 | complete | complete ([live comparison](docs/m3-validation.md)) | remote_verified | implementation and evidence merged ([#14](https://github.com/13husseinH/XAI-Vision/pull/14), [#15](https://github.com/13husseinH/XAI-Vision/pull/15)); cooldown fix merged ([#17](https://github.com/13husseinH/XAI-Vision/pull/17)) | fix/m3-provider-cooldowns; merged M3 at 29e077b |
+| M4 | complete | [Offline validation](docs/m4-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/18/checks) | remote_verified | open ([#18](https://github.com/13husseinH/XAI-Vision/pull/18)) | feat/m4-reliability-metrics; merged M3 |
 | M5 | not_started | not_started | not_started | not_opened | feat/m5-reproducible-benchmarks; M4 |
 | M6 | not_started | not_started | not_started | not_opened | feat/m6-comparison-dashboard; M5 |
 | M7 | not_started | not_started | not_started | not_opened | release/m7-public-release; M6 |
@@ -30,9 +30,7 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-- M3 implementation and evidence are merged through [PR #14](https://github.com/13husseinH/XAI-Vision/pull/14) and [PR #15](https://github.com/13husseinH/XAI-Vision/pull/15), at `29e077b`. Evidence-head [CI passed](https://github.com/13husseinH/XAI-Vision/actions/runs/47286397858). The published 300-row export was independently checked against its coverage counts; both providers have primary responses in all ten conditions.
-- The current $0 synthetic-only validation request loaded credentials through `uv run --env-file .env` without displaying values. Runtime-interrupted and additional partial runs remain local and separate. On discovering the intervening merged evidence, duplicate pilots were stopped; no further live calls are running. See the [follow-up record](docs/m3-validation.md#follow-up-transport-validation).
-- Follow-up branch `fix/m3-provider-cooldowns` starts from `29e077b` and fixes a live-discovered `Retry-After` scheduling defect without changing scientific inputs. All 170 offline tests pass (96.39% coverage), with lint/format/type checks, build/installed CLI checks and redacted hooks passing. Delivery uses this [prefilled PR link](https://github.com/13husseinH/XAI-Vision/compare/main...fix/m3-provider-cooldowns?expand=1&title=fix%3A%20honor%20provider%20cooldowns%20across%20observations&body=Honor%20Retry-After%20across%20observations%20and%20bound%20waiting%20by%20the%20run%20deadline.%20Preserve%20merged%20M3%20evidence.%0A%0AValidation%3A%20170%20offline%20tests%2C%2096.39%25%20coverage%2C%20lint%2Fformat%2Ftypes%2C%20build%2Finstalled%20CLI%20and%20redacted%20hooks%20passed.%20No%20post-fix%20live%20run%20is%20claimed.%0A%0ABase%3A%20main%20at%2029e077b.%20M4%20untouched); [branch CI](https://github.com/13husseinH/XAI-Vision/actions?query=branch%3Afix%2Fm3-provider-cooldowns) tracks the latest head. The current prompt does not request a new PR or merge. M4 is the recommended next milestone and remains unstarted.
+M4 is open for review in [PR #18](https://github.com/13husseinH/XAI-Vision/pull/18), based on merged PR #17 at `4e29eac`. The [validation report](docs/m4-validation.md) accounts for 300 published observations and 41/120 qualifying primary provider pairs. Local verification includes the full offline suite, lint, formatting, types, build, installed CLI and redacted repository hooks. The [PR checks](https://github.com/13husseinH/XAI-Vision/pull/18/checks) track CI on the latest revision. M5 awaits separate authorization.
 
 ## Shared delivery requirements
 
@@ -132,14 +130,14 @@ Tasks:
 
 **Objective/scope:** defensible metrics/populations/uncertainty. Dependency: M3. Components: versioned metric registry, statistical analysis, pathological fixtures and validation report.
 
-- [ ] Implement full methodology with metric IDs/versions, eligible populations, numerators/denominators and explicit unavailable results.
-- [ ] Separate operational coverage from scientific outcomes; reconcile invalid/refused/failed/abstained counts.
-- [ ] Add paired contrasts, conditional/unconditional results, image-clustered confidence intervals and repeated-response summaries.
-- [ ] Add bounded object-presence metrics and localization where annotation supports it.
-- [ ] Validate faithfulness with held-out/alternative interventions, not the ranking's own scores.
-- [ ] Test known relevant/irrelevant dependencies, image-ignoring, always-answer, always-abstain and intermittently failing models.
-- [ ] Recompute metrics from stored observations without inference; evaluate available real-pilot artifacts.
-- [ ] Keep calibration optional and restricted to suitable labeled probabilities; no unjustified composite reliability score.
+- [x] Implement full methodology with metric IDs/versions, eligible populations, numerators/denominators and explicit unavailable results.
+- [x] Separate operational coverage from scientific outcomes; reconcile invalid/refused/failed/abstained counts.
+- [x] Add paired contrasts, conditional/unconditional results, image-clustered confidence intervals and repeated-response summaries.
+- [x] Add bounded object-presence metrics and localization where annotation supports it.
+- [x] Validate faithfulness with held-out/alternative interventions, not the ranking's own scores.
+- [x] Test known relevant/irrelevant dependencies, image-ignoring, always-answer, always-abstain and intermittently failing models.
+- [x] Recompute metrics from stored observations without inference; evaluate available real-pilot artifacts.
+- [x] Keep calibration optional and restricted to suitable labeled probabilities; no unjustified composite reliability score.
 
 **Acceptance:** hand-calculated results match; zero denominators unavailable; populations reconcile; clustered resampling preserves dependence; pathological failures appear as expected; versions permit reproducible offline recomputation.
 

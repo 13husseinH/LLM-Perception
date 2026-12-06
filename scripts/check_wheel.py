@@ -1,5 +1,6 @@
 """Verify built wheel imports and CLI execution away from checkout root."""
 
+import json
 import os
 import subprocess
 import sys
@@ -64,9 +65,21 @@ def main() -> None:
             check=True,
         )
         assert (folder / "m3/report.html").is_file()
-        print(
-            "Built wheel import and classifier, M2 and M3 offline CLI experiments passed outside checkout"
+        export = Path("docs/assets/m3/observations.csv").resolve()
+        output = subprocess.check_output(
+            [
+                sys.executable,
+                "-m",
+                "xai_vision.cli",
+                "reliability-report",
+                "--observations",
+                str(export),
+            ],
+            cwd=folder,
+            env=env,
         )
+        assert json.loads(output)["primary_provider_contrasts"][0]["contrast"]["denominator"] == 41
+        print("Installed classifier, M2, M3 and M4 CLI checks passed outside checkout")
 
 
 if __name__ == "__main__":

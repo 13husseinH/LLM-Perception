@@ -85,7 +85,7 @@ Run `uv run --locked python -m xai_vision.cli multimodal --config examples/m3-mo
 
 ## Scope and contributing
 
-M1 implements classifier experiments; M2 adds the synthetic multimodal experiment. M3 implements richer controlled perturbations, explicit evidence/answerability records, area strata and Anthropic transport; its required live comparison status is in [M3 validation](docs/m3-validation.md). Real-data benchmarks, uncertainty-aware comparisons, durable resume and a comparison dashboard remain **planned**. Heatmaps summarize tested regions; synthetic answers and masking effects do not establish real-world reliability or internal reasoning.
+M4 adds offline reliability reports with metric denominators, operational failures, eligible pair counts and source-image bootstrap intervals. The [M4 validation report](docs/m4-validation.md) includes a reproducible command and the results for the published [M3 provider comparison](docs/m3-validation.md). Real-data benchmarks, durable resume and a comparison dashboard remain planned.
 
 [Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
 

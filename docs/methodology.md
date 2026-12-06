@@ -1,6 +1,6 @@
 # Scientific methodology
 
-Status: accepted specification, not a claim that these metrics are implemented or experimentally validated. This is a living document; semantic changes need explicit versions and relevant decision records. See [ROADMAP.md](../ROADMAP.md) for implementation/validation stages.
+This accepted specification defines the scientific populations and estimands. See the [M4 metric definitions and offline validation](m4-validation.md) for the implemented versions, tested populations and empirical limits.
 
 ## Purpose and limits
 
