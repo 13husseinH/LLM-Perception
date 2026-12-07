@@ -25,7 +25,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | merged ([#19](https://github.com/13husseinH/XAI-Vision/pull/19)) | feat/m5-reproducible-benchmarks; merged M4 |
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
 | M7 | complete (private candidate `0.3.0rc1`) | complete: [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); [live pipeline validated](docs/m7-live-results.md), not model accuracy | remote_verified | merged ([#23](https://github.com/13husseinH/XAI-Vision/pull/23)) | release/m7-private-candidate; merged M6 and #22 |
-| M8 | in_progress (live run not started) | pending: [protocol](docs/m8-protocol.md) approved and merged (#27); runner, supervisor and analysis verified offline with the mock provider only; live run pending pre-flight | remote_verified | [#27 merged](https://github.com/13husseinH/XAI-Vision/pull/27); runner support in a draft PR | feat/m8-runner-support; merged #27 |
+| M8 | live run complete (Gemini stopped early by protocol; continuing it needs an owner decision) | complete: [live results](docs/m8-live-results.md); no usable accuracy estimate for either provider | remote_verified | [#27](https://github.com/13husseinH/XAI-Vision/pull/27) and [#28](https://github.com/13husseinH/XAI-Vision/pull/28) merged; results in a draft PR | docs/m8-live-results; merged #28 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
@@ -41,12 +41,16 @@ M8 was authorized on 2026-12-06 as a pre-registration and implementation milesto
 
 The rules came from the prompt and synthetic fixtures. No M7 response was opened or rescored. The parser and abstention rule are implemented in `src/xai_vision/answer_parsing.py` and tested only against synthetic replies, including every fixture in the protocol.
 
-An attempt to start the live run on `f5683e9` was stopped before any provider contact, because that commit could only send 128-token, 30-second requests under the M7 stop rules. The `benchmark` command now takes `--max-completion-tokens` and `--timeout-seconds`. `scripts/supervise_m8.py` adds the pre-flight adapter check and every protocol stop rule, and `scripts/analyze_m8.py` reports both parsers. All were tested offline with the mock provider. Next steps:
-1. The owner reviews and merges the runner-support PR.
-2. Before the live run, the owner confirms that neither key's project or account has a billing method (pre-flight step 3) and decides on free-tier limits that couldn't be confirmed from published pages (step 4).
-3. The live run is authorized on the merged commit.
+Runner support was added in [#28](https://github.com/13husseinH/XAI-Vision/pull/28), merged as `d319b46`. Before #28 was merged, on 2026-12-07, the owner confirmed the literal reading of the operational-failure rule: the 20-attempt window and the consecutive count are not reset after the 30-minute pause. The protocol text is unchanged.
 
-No M8 request has been sent.
+The owner then confirmed that neither the Gemini project nor the Groq account has a billing method, chose to proceed without published free-tier limits, and authorized the live run at `d319b46`. It ran on 2026-12-07 ([results](docs/m8-live-results.md)):
+- **Gemini** was stopped by the second operational-failure trigger after 8 of 100 attempts: six server errors, one timeout and one response. Its 92 unsent cases stay pending. The literal reading of the window decided this stop.
+- **Groq** finished all 100 attempts, with 81 responses and 19 rate limits.
+  - **Images:** none of its image responses began with an answer word, so held-out image accuracy is 0 / 24 under both parsers.
+  - **Image-free controls:** it answered "no" to every control, so held-out abstention recall is 0 / 40.
+- No paired comparison reached the 20-pair floor.
+
+Next steps need owner decisions: whether to continue Gemini's pending cases, and whether to pre-register a follow-up protocol (for example, a prompt that asks for the answer first). Results stay private.
 
 ## Shared delivery requirements
 
@@ -227,8 +231,8 @@ The three items below are frozen in the approved protocol.
 - [x] Draft the protocol, including primary metrics, eligible pairs, sample size, the USD 0 budget, zero retries and stop conditions with an operational-failure rule ([M8 protocol](docs/m8-protocol.md)).
 - [x] Implement `leading-answer-1.0` and the missing-image abstention rule in `src/xai_vision/answer_parsing.py`. Test it on synthetic replies only, including every fixture documented in the protocol.
 - [x] Owner approval of the protocol at a named commit, which freezes it. Approved as written in #27 at `b1005a0`, merged as `f5683e9` on 2026-12-06.
-- [x] Runner, CLI and supervisor support for the M8 settings (512-token limit, 60-second timeout, both parsers) and stop rules, with offline tests. Verified with the mock provider and synthetic rows only.
-- [ ] Live run and results, only after separate authorization.
+- [x] Runner, CLI and supervisor support for the M8 settings (512-token limit, 60-second timeout, both parsers) and stop rules, with offline tests. Verified with the mock provider and synthetic rows only. Merged in #28. Owner decision, 2026-12-07: the operational-failure window is not reset after the pause (literal reading).
+- [x] Live run and results, only after separate authorization. Run on 2026-12-07 at `d319b46` ([results](docs/m8-live-results.md)). Gemini stopped early under the protocol, and Groq finished.
 
 **Acceptance:** the protocol, parser, scoring and analysis are frozen and approved before any live request. Prior M7 responses are not reanalyzed to tune these rules.
 
