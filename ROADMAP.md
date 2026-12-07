@@ -25,13 +25,26 @@ Full milestone completion requires implementation and mandatory validation compl
 | M5 | complete | [Live and offline validation](docs/m5-validation.md) complete, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/19/checks) | remote_verified | merged ([#19](https://github.com/13husseinH/XAI-Vision/pull/19)) | feat/m5-reproducible-benchmarks; merged M4 |
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
 | M7 | complete (private candidate `0.3.0rc1`) | complete: [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); [live pipeline validated](docs/m7-live-results.md), not model accuracy | remote_verified | merged ([#23](https://github.com/13husseinH/XAI-Vision/pull/23)) | release/m7-private-candidate; merged M6 and #22 |
-| M8 | not_started (proposed, not authorized) | not_started | not_started | not_opened | none; depends on merged M7 |
+| M8 | in_progress (pre-registration and implementation only; no provider calls) | pending: [protocol](docs/m8-protocol.md) awaits owner approval; parser verified offline on synthetic fixtures only | remote_verified | [draft PR #27 live state](https://github.com/13husseinH/XAI-Vision/pull/27) | feat/m8-preregistration; merged M7 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
 ### Active handoff
 
-M7 is complete and was squash-merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23) on 2026-12-06. It prepared private candidate `0.3.0rc1`. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux, and all eight M5 export files matched exactly on regeneration. The approved live protocol ran at `ceae587`. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. These runs validate the live pipeline, not model accuracy. Strict scores reflect answer formatting and truncation, and image-free abstention may be under-counted. The results stay private. Tagging, releasing, publishing results and changing repository visibility each require separate authorization. M8 is proposed and not authorized. Its pre-registration items are listed below. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
+M7 is complete and was squash-merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23) on 2026-12-06. It prepared private candidate `0.3.0rc1`. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux, and all eight M5 export files matched exactly on regeneration. The approved live protocol ran at `ceae587`. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. These runs validate the live pipeline, not model accuracy. Strict scores reflect answer formatting and truncation, and image-free abstention may be under-counted. The results stay private. Tagging, releasing, publishing results and changing repository visibility each require separate authorization. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
+
+M8 was authorized on 2026-12-06 as a pre-registration and implementation milestone only, with no provider calls. The draft [M8 protocol](docs/m8-protocol.md) covers:
+- the primary parser `leading-answer-1.0`, with strict `bounded-token-1.0` kept as a secondary metric;
+- a 512-token limit for both providers and scoring for truncated replies;
+- a missing-image abstention rule;
+- primary metrics, eligible pairs, sample size, the USD 0 budget, zero retries and stop conditions, including an operational-failure rule.
+
+The rules came from the prompt and synthetic fixtures. No M7 response was opened or rescored. The parser and abstention rule are implemented in `src/xai_vision/answer_parsing.py` and tested only against synthetic replies, including every fixture in the protocol. Next steps:
+1. The owner approves or revises the protocol.
+2. The runner and supervisor gain the M8 settings and stop rules.
+3. A live run is separately authorized.
+
+No M8 request has been sent.
 
 ## Shared delivery requirements
 
@@ -200,13 +213,20 @@ Tasks:
 
 **Deliverables:** release candidate, empirical report, distribution/citation/release docs. **Non-goals:** unrestricted hosted inference. **Blockers:** live resources, rights, publishing permissions or private-repository release decision; do not fabricate substitutes or make a private repository public implicitly.
 
-## M8 — Pre-registration items (proposed, not authorized)
+## M8 — Pre-registered accuracy and abstention protocol
 
-**Objective/scope:** a follow-up live protocol that can estimate model accuracy and abstention, not just pipeline behavior. Dependency: M7, merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23). M8 is not authorized. These items record what must be frozen before any new responses are collected. [M7 scope note](docs/m7-live-results.md)
+**Objective/scope:** a follow-up live protocol that can estimate model accuracy and abstention, not just pipeline behavior. Dependency: M7, merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23). On 2026-12-06 the owner authorized M8 as a pre-registration and implementation milestone only. That excludes provider calls, merging and publication. The owner approves the protocol separately, and a live run needs its own authorization. [Draft protocol](docs/m8-protocol.md) · [M7 scope note](docs/m7-live-results.md)
 
-- [ ] **Answer formatting:** pre-specify the primary parser's handling of case, whitespace, trailing punctuation and a leading answer word in a longer reply. M7's strict parser rejected Gemini's one-word answers that carried punctuation. If the strict rule stays primary, pre-register a sensitivity parse.
-- [ ] **Truncation and token limit:** justify the completion-token limit or change the prompt so the answer comes first. Pre-specify how truncated outputs are scored. At M7's 128-token limit, 25 of Groq's 31 descriptive image responses were truncated.
-- [ ] **Abstention definition:** decide before collecting data whether a request for the missing image, or a statement that no image was provided, counts as abstention on image-free controls. Freeze the classification rule and the review or adjudication procedure. M7's parser did not credit Gemini's request-for-an-image replies, so image-free abstention may be under-counted.
+The three items below are drafted in the protocol and await approval. A ticked box means the rule is written and implemented, not frozen.
+
+- [x] **Answer formatting:** pre-specify the primary parser's handling of case, whitespace, trailing punctuation and a leading answer word in a longer reply. M7's strict parser rejected Gemini's one-word answers that carried punctuation. If the strict rule stays primary, pre-register a sensitivity parse.
+- [x] **Truncation and token limit:** justify the completion-token limit or change the prompt so the answer comes first. Pre-specify how truncated outputs are scored. At M7's 128-token limit, 25 of Groq's 31 descriptive image responses were truncated.
+- [x] **Abstention definition:** decide before collecting data whether a request for the missing image, or a statement that no image was provided, counts as abstention on image-free controls. Freeze the classification rule and the review or adjudication procedure. M7's parser did not credit Gemini's request-for-an-image replies, so image-free abstention may be under-counted.
+- [x] Draft the protocol, including primary metrics, eligible pairs, sample size, the USD 0 budget, zero retries and stop conditions with an operational-failure rule ([M8 protocol](docs/m8-protocol.md)).
+- [x] Implement `leading-answer-1.0` and the missing-image abstention rule in `src/xai_vision/answer_parsing.py`. Test it on synthetic replies only, including every fixture documented in the protocol.
+- [ ] Owner approval of the protocol at a named commit, which freezes it.
+- [ ] Runner, CLI and supervisor support for the M8 settings (512-token limit, 60-second timeout, both parsers) and stop rules, with offline tests.
+- [ ] Live run and results, only after separate authorization.
 
 **Acceptance:** the protocol, parser, scoring and analysis are frozen and approved before any live request. Prior M7 responses are not reanalyzed to tune these rules.
 
