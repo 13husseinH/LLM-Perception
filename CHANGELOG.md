@@ -7,7 +7,12 @@
   - It counts an explicit statement that no image was supplied, or a request for one, as abstention.
   - It keeps an answer committed before a reply hit the token limit.
   - No run uses it yet. The strict `bounded-token-1.0` parser and existing journals and exports are unchanged.
-- Draft the M8 pre-registered protocol in `docs/m8-protocol.md`. It awaits owner approval, and no M8 provider request has been sent.
+- Add the M8 pre-registered protocol in `docs/m8-protocol.md`. The owner approved it on 2026-12-06 as merged in #27 (`f5683e9`).
+- Add `--max-completion-tokens` and `--timeout-seconds` to the `benchmark` command, so the M8 settings (512 tokens, 60 seconds) are reachable. The defaults stay at the M5/M7 values of 128 tokens and 30 seconds, so existing journals resume unchanged.
+- Add the M8 supervisor `scripts/supervise_m8.py` and analysis `scripts/analyze_m8.py`:
+  - The supervisor checks the live adapter before a run and applies every protocol stop rule, including the operational-failure pause and the 150-minute deadline.
+  - The analysis reports `leading-answer-1.0` as primary and `bounded-token-1.0` as secondary, and accepts only journals recorded with the M8 settings.
+  - Both were tested offline with the mock provider and synthetic rows only. No M8 provider request has been sent.
 
 ## 0.3.0rc1 (private candidate)
 

@@ -27,6 +27,7 @@ def execute(
     cancelled: Callable[[], bool] = lambda: False,
     mock_interval_seconds: float = 0,
     on_commit: Callable[[], None] | None = None,
+    timeout_seconds: float = 30,
 ) -> dict:
     manifest, views = load_benchmark(manifest_path)
     profile = adapter.describe()
@@ -40,11 +41,16 @@ def execute(
     protocol, plan = request_plan(manifest, profile, replicate)
     if not 0 <= mock_interval_seconds <= 1 or (external and mock_interval_seconds):
         raise ValueError("Invalid local fixture pacing")
+    if not 1 <= timeout_seconds <= 120:
+        raise ValueError("Request timeout must be between 1 and 120 seconds")
+    if float(timeout_seconds).is_integer():
+        # Record 30 and 30.0 identically, so existing journals resume.
+        timeout_seconds = int(timeout_seconds)
     interval = 6 if external else mock_interval_seconds
     settings = dict(
         protocol=protocol,
         profile=profile,
-        timeout_seconds=30,
+        timeout_seconds=timeout_seconds,
         interval_seconds=interval,
         max_requests=100,
         max_attempts=1,
@@ -119,7 +125,7 @@ def execute(
                     response = adapter.infer(
                         protocol["prompt"],
                         views[case["sample_id"]] if case["image_sha256"] else None,
-                        30,
+                        timeout_seconds,
                     )
                     row.update(
                         state="responded",
