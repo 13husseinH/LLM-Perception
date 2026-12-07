@@ -6,12 +6,16 @@ import json
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING, Literal
 
 from PIL import Image, ImageDraw
 
 from xai_vision.contracts import Dataset, Sample
 from xai_vision.imaging import png_bytes
 from xai_vision.storage import atomic_write, run
+
+if TYPE_CHECKING:
+    from xai_vision.generative_adapters import GenerativeAdapter
 
 
 def generate(destination: Path) -> None:
@@ -38,6 +42,41 @@ def generate(destination: Path) -> None:
     atomic_write(destination / "manifest.json", dataset.model_dump_json(indent=2).encode() + b"\n")
 
 
+BENCHMARK_MODELS = {
+    "gemini": "gemini-3.1-flash-lite",
+    "groq": "qwen/qwen3.8-27b",
+    "mock": "mock-abstain",
+}
+
+
+def benchmark_adapter(
+    provider: Literal["mock", "groq", "gemini"],
+    confirm_free_tier: bool,
+    max_completion_tokens: int = 128,
+) -> "GenerativeAdapter":
+    """Build the benchmark adapter. The M8 pre-flight inspects the same object a run uses."""
+    from xai_vision.generative_adapters import (
+        API_KEY_VARIABLES,
+        ChatCompletionsAdapter,
+        MockGenerative,
+    )
+    from xai_vision.generative_contracts import GenerationSettings, GenerativeModel
+
+    model = GenerativeModel(
+        provider=provider,
+        model=BENCHMARK_MODELS[provider],
+        settings=GenerationSettings(max_completion_tokens=max_completion_tokens),
+    )
+    if provider == "mock":
+        return MockGenerative(model)
+    if not confirm_free_tier:
+        raise ValueError(
+            "Confirm external transmission and zero paid budget with --confirm-free-tier"
+        )
+    key = next((os.environ[n] for n in API_KEY_VARIABLES[provider] if n in os.environ), "")
+    return ChatCompletionsAdapter(model, key)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="xai-vision")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -62,6 +101,18 @@ def main() -> None:
     benchmark.add_argument("--confirm-free-tier", action="store_true")
     benchmark.add_argument("--max-new", type=int, default=100)
     benchmark.add_argument("--replicate", type=int, default=0)
+    benchmark.add_argument(
+        "--max-completion-tokens",
+        type=int,
+        default=128,
+        help="Completion-token limit; 128 is the M5/M7 setting, 512 the M8 setting",
+    )
+    benchmark.add_argument(
+        "--timeout-seconds",
+        type=float,
+        default=30,
+        help="Per-request timeout; 30 is the M5/M7 setting, 60 the M8 setting",
+    )
     publication = sub.add_parser("benchmark-export", help="Export a verified journal offline")
     publication.add_argument("--database", required=True, type=Path)
     publication.add_argument("--output", required=True, type=Path)
@@ -71,35 +122,10 @@ def main() -> None:
     try:
         if args.command == "benchmark":
             from xai_vision.benchmark_runner import execute
-            from xai_vision.generative_adapters import (
-                API_KEY_VARIABLES,
-                ChatCompletionsAdapter,
-                GenerativeAdapter,
-                MockGenerative,
-            )
-            from xai_vision.generative_contracts import GenerativeModel
 
-            provider = args.provider
-            model = GenerativeModel(
-                provider=provider,
-                model={
-                    "gemini": "gemini-3.1-flash-lite",
-                    "groq": "qwen/qwen3.8-27b",
-                    "mock": "mock-abstain",
-                }[provider],
+            bench_adapter = benchmark_adapter(
+                args.provider, args.confirm_free_tier, args.max_completion_tokens
             )
-            bench_adapter: GenerativeAdapter
-            if provider == "mock":
-                bench_adapter = MockGenerative(model)
-            else:
-                if not args.confirm_free_tier:
-                    raise ValueError(
-                        "Confirm external transmission and zero paid budget with --confirm-free-tier"
-                    )
-                key = next(
-                    (os.environ[n] for n in API_KEY_VARIABLES[provider] if n in os.environ), ""
-                )
-                bench_adapter = ChatCompletionsAdapter(model, key)
             try:
                 print(
                     json.dumps(
@@ -110,6 +136,7 @@ def main() -> None:
                             replicate=args.replicate,
                             free_tier_confirmed=args.confirm_free_tier,
                             max_new=args.max_new,
+                            timeout_seconds=args.timeout_seconds,
                         )
                     )
                 )

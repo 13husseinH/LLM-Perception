@@ -22,6 +22,8 @@ M3 adds `perturbations.py` for explicit binary support and `controlled_scenes.py
 
 M8 adds `answer_parsing.py`, a pure, versioned parser (`leading-answer-1.0`) for the [M8 protocol](m8-protocol.md). It reads one returned response, never the condition, and doesn't replace `generative_metrics.normalize`. The strict `bounded-token-1.0` parser stays the one recorded in M5 and M7 journals.
 
+The `benchmark` command takes `--max-completion-tokens` and `--timeout-seconds`. Both are recorded in the journal's run settings, so a run can't resume with different values; the defaults keep the M5/M7 settings. The M8 run is driven by `scripts/supervise_m8.py`, which admits one request at a time through the CLI and applies the protocol's stop rules from the committed journal. `scripts/analyze_m8.py` computes the pre-registered estimates offline from the journals.
+
 ## Target system
 
 ```mermaid
