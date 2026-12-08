@@ -24,6 +24,8 @@ M8 adds `answer_parsing.py`, a pure, versioned parser (`leading-answer-1.0`) for
 
 The `benchmark` command takes `--max-completion-tokens` and `--timeout-seconds`. Both are recorded in the journal's run settings, so a run can't resume with different values; the defaults keep the M5/M7 settings. The M8 run is driven by `scripts/supervise_m8.py`, which admits one request at a time through the CLI and applies the protocol's stop rules from the committed journal. `scripts/analyze_m8.py` computes the pre-registered estimates offline from the journals.
 
+M9 adds versioned prompts to `benchmark.py`. `--prompt-version answer-first-1.0` keeps the manifest question and replaces its answer instructions, for the draft [M9 protocol](m9-protocol.md). A versioned prompt is recorded in the plan's protocol, so its cases get their own identifiers and a journal can't resume under another prompt. Without the flag, plans are byte-for-byte those of M5 to M8.
+
 ## Target system
 
 ```mermaid
