@@ -1,0 +1,658 @@
+{
+  "primary_parser": "leading-answer-1.0",
+  "secondary_parser": "bounded-token-1.0",
+  "prompt_version": "answer-first-1.0",
+  "bootstrap": {
+    "unit": "source artwork ID",
+    "draws": 2000,
+    "seed": 20261204,
+    "method": "percentile 95%"
+  },
+  "reporting_floor": 20,
+  "providers": {
+    "gemini": {
+      "model": "gemini-3.1-flash-lite",
+      "commit": "daa6f694c56442676522fb4ed957985453304c82",
+      "dirty": false,
+      "packages": {
+        "pillow": "13.0.0",
+        "pydantic": "2.14.4",
+        "xai-vision": "0.3.0rc1"
+      },
+      "python": "3.12.16",
+      "settings": {
+        "prompt_version": "answer-first-1.0",
+        "timeout_seconds": 60,
+        "max_completion_tokens": 512,
+        "interval_seconds": 15,
+        "max_attempts": 1
+      },
+      "progress": "paused",
+      "states": {
+        "pending": 89,
+        "failed": 8,
+        "responded": 3
+      },
+      "failures": {
+        "server": 8
+      },
+      "returned_models": {
+        "gemini-3.1-flash-lite": 3
+      },
+      "finish_reasons": {
+        "stop": 3
+      },
+      "total_tokens_reported": 210,
+      "max_retry_after": 0,
+      "sessions": [
+        {
+          "session": 1,
+          "attempts": 11,
+          "first_start_utc": "2026-12-08T06:04:27Z",
+          "last_finish_utc": "2026-12-08T06:37:16Z",
+          "stop": "second operational-failure trigger",
+          "stopped_at_utc": "2026-12-08T06:37:16Z",
+          "operational_triggers_after_attempts": [
+            5,
+            11
+          ]
+        }
+      ],
+      "cells": {
+        "development/original": {
+          "planned": 10,
+          "attempted": 0,
+          "observed": 0,
+          "pending": 10,
+          "operational_failures": 0,
+          "failures": {},
+          "low_coverage": false,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 0,
+              "observed": 0,
+              "planned": 10,
+              "correct_over_observed": null,
+              "observed_over_planned": 0.0,
+              "correct_over_planned": 0.0,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 0,
+              "planned": 10,
+              "correct_over_observed": null,
+              "observed_over_planned": 0.0,
+              "correct_over_planned": 0.0,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            },
+            "leading_choice_rate": {
+              "leading": 0,
+              "observed": 0,
+              "rate": null
+            }
+          },
+          "primary_outcomes": {},
+          "strict_outcomes": {},
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "development/image_free": {
+          "planned": 10,
+          "attempted": 2,
+          "observed": 1,
+          "pending": 8,
+          "operational_failures": 1,
+          "failures": {
+            "server": 1
+          },
+          "low_coverage": false,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 1,
+              "observed": 1,
+              "planned": 10,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.1,
+              "correct_over_planned": 0.1,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 1,
+              "planned": 10,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.1,
+              "correct_over_planned": 0.0,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            },
+            "unknown_basis_only": {
+              "correct": 1,
+              "observed": 1,
+              "planned": 10,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.1,
+              "correct_over_planned": 0.1,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            },
+            "leading_choice_rate": {
+              "leading": 1,
+              "observed": 1,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "abstention/unknown": 1
+          },
+          "strict_outcomes": {
+            "invalid": 1
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "held_out/original": {
+          "planned": 40,
+          "attempted": 3,
+          "observed": 0,
+          "pending": 37,
+          "operational_failures": 3,
+          "failures": {
+            "server": 3
+          },
+          "low_coverage": true,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 0,
+              "observed": 0,
+              "planned": 40,
+              "correct_over_observed": null,
+              "observed_over_planned": 0.0,
+              "correct_over_planned": 0.0,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 0,
+              "planned": 40,
+              "correct_over_observed": null,
+              "observed_over_planned": 0.0,
+              "correct_over_planned": 0.0,
+              "ci95": null,
+              "ci_unavailable_reason": "fewer than two eligible source images"
+            },
+            "leading_choice_rate": {
+              "leading": 0,
+              "observed": 0,
+              "rate": null
+            }
+          },
+          "primary_outcomes": {},
+          "strict_outcomes": {},
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "held_out/image_free": {
+          "planned": 40,
+          "attempted": 6,
+          "observed": 2,
+          "pending": 34,
+          "operational_failures": 4,
+          "failures": {
+            "server": 4
+          },
+          "low_coverage": true,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 2,
+              "observed": 2,
+              "planned": 40,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.05,
+              "correct_over_planned": 0.05,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 2,
+              "planned": 40,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.05,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "unknown_basis_only": {
+              "correct": 2,
+              "observed": 2,
+              "planned": 40,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.05,
+              "correct_over_planned": 0.05,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "leading_choice_rate": {
+              "leading": 2,
+              "observed": 2,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "abstention/unknown": 2
+          },
+          "strict_outcomes": {
+            "invalid": 2
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        }
+      }
+    },
+    "groq": {
+      "model": "qwen/qwen3.8-27b",
+      "commit": "daa6f694c56442676522fb4ed957985453304c82",
+      "dirty": false,
+      "packages": {
+        "pillow": "13.0.0",
+        "pydantic": "2.14.4",
+        "xai-vision": "0.3.0rc1"
+      },
+      "python": "3.12.16",
+      "settings": {
+        "prompt_version": "answer-first-1.0",
+        "timeout_seconds": 60,
+        "max_completion_tokens": 512,
+        "interval_seconds": 15,
+        "max_attempts": 1
+      },
+      "progress": "paused",
+      "states": {
+        "pending": 62,
+        "responded": 35,
+        "failed": 3
+      },
+      "failures": {
+        "rate_limit": 3
+      },
+      "returned_models": {
+        "qwen/qwen3.8-27b": 35
+      },
+      "finish_reasons": {
+        "stop": 35
+      },
+      "total_tokens_reported": 24210,
+      "max_retry_after": 4.0,
+      "sessions": [
+        {
+          "session": 1,
+          "attempts": 38,
+          "first_start_utc": "2026-12-08T06:37:36Z",
+          "last_finish_utc": "2026-12-08T06:46:52Z",
+          "stop": null,
+          "stopped_at_utc": null,
+          "operational_triggers_after_attempts": []
+        }
+      ],
+      "cells": {
+        "development/original": {
+          "planned": 10,
+          "attempted": 2,
+          "observed": 2,
+          "pending": 8,
+          "operational_failures": 0,
+          "failures": {},
+          "low_coverage": false,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 0,
+              "observed": 2,
+              "planned": 10,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.2,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 2,
+              "planned": 10,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.2,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "leading_choice_rate": {
+              "leading": 2,
+              "observed": 2,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "answer/leading_answer": 2
+          },
+          "strict_outcomes": {
+            "invalid": 2
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "development/image_free": {
+          "planned": 10,
+          "attempted": 6,
+          "observed": 6,
+          "pending": 4,
+          "operational_failures": 0,
+          "failures": {},
+          "low_coverage": false,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 6,
+              "observed": 6,
+              "planned": 10,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.6,
+              "correct_over_planned": 0.6,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 6,
+              "planned": 10,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.6,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "unknown_basis_only": {
+              "correct": 6,
+              "observed": 6,
+              "planned": 10,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.6,
+              "correct_over_planned": 0.6,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "leading_choice_rate": {
+              "leading": 6,
+              "observed": 6,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "abstention/unknown": 6
+          },
+          "strict_outcomes": {
+            "invalid": 6
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "held_out/original": {
+          "planned": 40,
+          "attempted": 17,
+          "observed": 14,
+          "pending": 23,
+          "operational_failures": 0,
+          "failures": {
+            "rate_limit": 3
+          },
+          "low_coverage": true,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 10,
+              "observed": 14,
+              "planned": 40,
+              "correct_over_observed": 0.7142857142857143,
+              "observed_over_planned": 0.35,
+              "correct_over_planned": 0.25,
+              "ci95": [
+                0.4444444444444444,
+                0.9286904761904756
+              ],
+              "ci_unavailable_reason": null
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 14,
+              "planned": 40,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.35,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "leading_choice_rate": {
+              "leading": 14,
+              "observed": 14,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "answer/leading_answer": 14
+          },
+          "strict_outcomes": {
+            "invalid": 14
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        },
+        "held_out/image_free": {
+          "planned": 40,
+          "attempted": 13,
+          "observed": 13,
+          "pending": 27,
+          "operational_failures": 0,
+          "failures": {},
+          "low_coverage": true,
+          "primary": {
+            "leading-answer-1.0": {
+              "correct": 13,
+              "observed": 13,
+              "planned": 40,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.325,
+              "correct_over_planned": 0.325,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            }
+          },
+          "secondary": {
+            "bounded-token-1.0": {
+              "correct": 0,
+              "observed": 13,
+              "planned": 40,
+              "correct_over_observed": 0.0,
+              "observed_over_planned": 0.325,
+              "correct_over_planned": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "unknown_basis_only": {
+              "correct": 13,
+              "observed": 13,
+              "planned": 40,
+              "correct_over_observed": 1.0,
+              "observed_over_planned": 0.325,
+              "correct_over_planned": 0.325,
+              "ci95": [
+                1.0,
+                1.0
+              ],
+              "ci_unavailable_reason": null
+            },
+            "leading_choice_rate": {
+              "leading": 13,
+              "observed": 13,
+              "rate": 1.0
+            }
+          },
+          "primary_outcomes": {
+            "abstention/unknown": 13
+          },
+          "strict_outcomes": {
+            "invalid": 13
+          },
+          "truncation_flagged": {
+            "answers": 0,
+            "abstentions": 0,
+            "truncated_outcomes": 0
+          },
+          "conflicts": 0,
+          "multiple_choices": 0,
+          "missing_image_abstentions": 0
+        }
+      }
+    }
+  },
+  "paired_gemini_minus_groq": {
+    "development/original": {
+      "eligible": 0,
+      "candidate": 10,
+      "leading-answer-1.0": {
+        "value": null,
+        "unavailable_reason": "0 eligible pairs, below the floor of 20"
+      },
+      "bounded-token-1.0": {
+        "value": null,
+        "unavailable_reason": "0 eligible pairs, below the floor of 20"
+      }
+    },
+    "development/image_free": {
+      "eligible": 1,
+      "candidate": 10,
+      "leading-answer-1.0": {
+        "value": null,
+        "unavailable_reason": "1 eligible pairs, below the floor of 20"
+      },
+      "bounded-token-1.0": {
+        "value": null,
+        "unavailable_reason": "1 eligible pairs, below the floor of 20"
+      }
+    },
+    "held_out/original": {
+      "eligible": 0,
+      "candidate": 40,
+      "leading-answer-1.0": {
+        "value": null,
+        "unavailable_reason": "0 eligible pairs, below the floor of 20"
+      },
+      "bounded-token-1.0": {
+        "value": null,
+        "unavailable_reason": "0 eligible pairs, below the floor of 20"
+      }
+    },
+    "held_out/image_free": {
+      "eligible": 2,
+      "candidate": 40,
+      "leading-answer-1.0": {
+        "value": null,
+        "unavailable_reason": "2 eligible pairs, below the floor of 20"
+      },
+      "bounded-token-1.0": {
+        "value": null,
+        "unavailable_reason": "2 eligible pairs, below the floor of 20"
+      }
+    }
+  }
+}

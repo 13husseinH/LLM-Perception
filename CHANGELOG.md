@@ -24,6 +24,9 @@
   - The supervisor applies every protocol stop rule, the 15-second spacing and the single pre-registered resume. The resume is refused before 24 hours and when the environment differs from the journal's.
   - The analysis adds the leading-choice rate and a first-session sensitivity analysis to the M8 estimates.
   - Both were tested offline only.
+- Record the M9 first-session live run in `docs/m9-live-results.md`:
+  - **Groq:** every reply began with an answer word, and it abstained on every observed image-free control. Its estimates are low-coverage, because its first session ended at the deadline after 38 attempts.
+  - **Gemini:** stopped by the operational-failure rule after 11 attempts.
 
 ## 0.3.0rc1 (private candidate)
 
