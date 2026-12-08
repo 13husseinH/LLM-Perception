@@ -26,7 +26,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
 | M7 | complete (private candidate `0.3.0rc1`) | complete: [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); [live pipeline validated](docs/m7-live-results.md), not model accuracy | remote_verified | merged ([#23](https://github.com/13husseinH/XAI-Vision/pull/23)) | release/m7-private-candidate; merged M6 and #22 |
 | M8 | live run complete (Gemini stopped early by protocol; its authorized resume was blocked by the protocol's rules) | complete: [live results](docs/m8-live-results.md); no usable accuracy estimate for either provider | remote_verified | merged ([#27](https://github.com/13husseinH/XAI-Vision/pull/27), [#28](https://github.com/13husseinH/XAI-Vision/pull/28), [#29](https://github.com/13husseinH/XAI-Vision/pull/29)) | docs/m8-live-results; merged #28 |
-| M9 | protocol approved; runner support implemented; live run needs separate authorization | runner, supervisor and analysis tested offline with the mock provider; no live run | remote_verified | protocol merged ([#30](https://github.com/13husseinH/XAI-Vision/pull/30)); runner support in a draft PR | feat/m9-runner-support; merged #30 |
+| M9 | first-session live run complete (both providers stopped early; each may be resumed once, with owner approval) | [first-session results](docs/m9-live-results.md): Groq's replies all began with an answer word; all held-out cells low-coverage | remote_verified | merged ([#30](https://github.com/13husseinH/XAI-Vision/pull/30), [#31](https://github.com/13husseinH/XAI-Vision/pull/31)); results in a draft PR | docs/m9-live-results; merged #31 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
@@ -64,7 +64,17 @@ M9 runner support followed on branch `feat/m9-runner-support`:
 - `scripts/supervise_m9.py`, with every stop rule and the resume terms, sessions replayed from the journal;
 - `scripts/analyze_m9.py`, with the leading-choice rate and the first-session sensitivity analysis.
 
-It was tested offline with the mock provider, a scripted in-process adapter and synthetic rows only. The live run needs separate authorization. The protocol's status line still reads "draft", and the protocol text is unchanged since its approval.
+It was tested offline with the mock provider, a scripted in-process adapter and synthetic rows only. It was merged in [#31](https://github.com/13husseinH/XAI-Vision/pull/31) as `daa6f69`, with a separate commit marking the protocol approved. No rule text changed.
+
+The owner confirmed that neither the Gemini project nor the Groq account has a billing method, and authorized the M9 first-session live run at `daa6f69`, with no resume. Published free-tier limits still couldn't be confirmed, and the owner chose to proceed on the protocol's rate-limit stop rules. The run took place on 2026-12-08 ([results](docs/m9-live-results.md)):
+- **Gemini** was stopped by the second operational-failure trigger after 11 attempts: 8 server errors and 3 `unknown` abstentions on controls. Its 89 cases stay pending.
+- **Groq** made 38 attempts, with 35 responses and 3 rate limits. Every reply began with an answer word.
+  - **Images:** held-out image accuracy is 10 / 14, 95% interval 0.44–0.93, low-coverage.
+  - **Controls:** held-out abstention recall is 13 / 13, low-coverage.
+  - **Stop:** after attempt 38, Claude Code stopped the supervisor for low memory. The owner chose to restart it as the same session, but the restart came after the 150-minute deadline, so the deadline rule stopped Groq without another request. Its 62 cases stay pending.
+- No paired comparison reached the 20-pair floor.
+
+Next steps need owner decisions. Each provider may be resumed once under the protocol's resume terms: Gemini from 2026-12-09 06:37:16 UTC and Groq from 2026-12-09 09:07:36 UTC, from the run worktree `../XAI-Vision-m9-live` at `daa6f69` and the same journals. Results stay private.
 
 ## Shared delivery requirements
 
@@ -258,7 +268,7 @@ The three items below are frozen in the approved protocol.
 - [x] Prompt support: `--prompt-version answer-first-1.0`, recorded in each journal's settings. Tested offline with the mock provider and synthetic replies only.
 - [x] Owner approval of the protocol at a named commit, which freezes it. Approved as written in #30 at `a307107`, merged as `f378762` on 2026-12-08.
 - [x] Runner spacing, supervisor (stop rules and resume terms) and analysis support, with offline tests. Verified with the mock provider, a scripted adapter and synthetic rows only. Merge pending.
-- [ ] Live run and results, only after separate authorization.
+- [x] Live run and results, only after separate authorization. First sessions run on 2026-12-08 at `daa6f69` ([results](docs/m9-live-results.md)). Both providers stopped early, and neither has been resumed.
 
 **Acceptance:** the prompt, parser, scoring, spacing, stop rules and resume terms are frozen and approved before any live request. No M7 or M8 response text is used to tune them.
 
