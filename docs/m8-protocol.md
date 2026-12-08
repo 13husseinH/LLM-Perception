@@ -1,6 +1,6 @@
-# M8 pre-registered protocol (draft for approval)
+# M8 pre-registered protocol
 
-**Status:** draft. On 2026-12-06 the owner authorized M8 as a pre-registration and implementation milestone only. That authorization excludes provider calls. This protocol is frozen only when the owner approves it at a named commit. A live run then needs its own authorization. Until both happen, no M8 request may be sent.
+**Status:** approved and frozen. The owner approved this protocol as written at `b1005a0`, the head of [#27](https://github.com/13husseinH/XAI-Vision/pull/27), which was squash-merged as `f5683e9`. The rules below are unchanged since that commit. The live run was authorized separately and ran on 2026-12-07; see the [M8 live results](m8-live-results.md).
 
 M8 asks what M7 could not: how accurately the two models answer, and how often they abstain when no image is supplied. M7 [validated the live pipeline, not model accuracy](m7-live-results.md). M8 keeps its inputs, prompt, models, budget and one-attempt rule. It changes three things, all fixed here before any new response is collected:
 
