@@ -18,6 +18,12 @@
   - It tests an answer-first prompt that also says to answer unknown when no image is provided.
   - It keeps the M8 parser, models, token limit, timeout, budget and stop rules. It proposes 15-second request spacing and one pre-registered resume after certain stops.
 - Add `--prompt-version answer-first-1.0` to the `benchmark` command. Without it, plans and existing journals are unchanged.
+- The owner approved the M9 protocol on 2026-12-08 as merged in #30 (`f378762`).
+- Add `--interval-seconds` to the `benchmark` command for live request spacing, between 6 and 60 seconds. The default stays at 6, so existing journals resume unchanged.
+- Add the M9 supervisor `scripts/supervise_m9.py` and analysis `scripts/analyze_m9.py`:
+  - The supervisor applies every protocol stop rule, the 15-second spacing and the single pre-registered resume. The resume is refused before 24 hours and when the environment differs from the journal's.
+  - The analysis adds the leading-choice rate and a first-session sensitivity analysis to the M8 estimates.
+  - Both were tested offline only.
 
 ## 0.3.0rc1 (private candidate)
 
