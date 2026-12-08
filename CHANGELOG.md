@@ -12,7 +12,8 @@
 - Add the M8 supervisor `scripts/supervise_m8.py` and analysis `scripts/analyze_m8.py`:
   - The supervisor checks the live adapter before a run and applies every protocol stop rule, including the operational-failure pause and the 150-minute deadline.
   - The analysis reports `leading-answer-1.0` as primary and `bounded-token-1.0` as secondary, and accepts only journals recorded with the M8 settings.
-  - Both were tested offline with the mock provider and synthetic rows only. No M8 provider request has been sent.
+  - Both were tested offline with the mock provider and synthetic rows only.
+- Record the M8 live run in `docs/m8-live-results.md`. Gemini was stopped early by the operational-failure rule, and Groq finished. Neither yields a usable accuracy estimate.
 
 ## 0.3.0rc1 (private candidate)
 
