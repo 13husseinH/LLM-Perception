@@ -28,6 +28,7 @@ def execute(
     mock_interval_seconds: float = 0,
     on_commit: Callable[[], None] | None = None,
     timeout_seconds: float = 30,
+    prompt_version: str | None = None,
 ) -> dict:
     manifest, views = load_benchmark(manifest_path)
     profile = adapter.describe()
@@ -38,7 +39,7 @@ def execute(
         raise ValueError("Live M5 requires the confirmed free-tier profile and primary replicate")
     if not 0 <= replicate <= 999 or not 0 <= max_new <= 100:
         raise ValueError("Invalid replicate or request limit")
-    protocol, plan = request_plan(manifest, profile, replicate)
+    protocol, plan = request_plan(manifest, profile, replicate, prompt_version)
     if not 0 <= mock_interval_seconds <= 1 or (external and mock_interval_seconds):
         raise ValueError("Invalid local fixture pacing")
     if not 1 <= timeout_seconds <= 120:

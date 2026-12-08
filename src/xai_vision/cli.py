@@ -113,6 +113,11 @@ def main() -> None:
         default=30,
         help="Per-request timeout; 30 is the M5/M7 setting, 60 the M8 setting",
     )
+    benchmark.add_argument(
+        "--prompt-version",
+        choices=("answer-first-1.0",),
+        help="Replace the manifest's answer instructions; omit for the M5-M8 prompt",
+    )
     publication = sub.add_parser("benchmark-export", help="Export a verified journal offline")
     publication.add_argument("--database", required=True, type=Path)
     publication.add_argument("--output", required=True, type=Path)
@@ -137,6 +142,7 @@ def main() -> None:
                             free_tier_confirmed=args.confirm_free_tier,
                             max_new=args.max_new,
                             timeout_seconds=args.timeout_seconds,
+                            prompt_version=args.prompt_version,
                         )
                     )
                 )

@@ -14,6 +14,10 @@
   - The analysis reports `leading-answer-1.0` as primary and `bounded-token-1.0` as secondary, and accepts only journals recorded with the M8 settings.
   - Both were tested offline with the mock provider and synthetic rows only.
 - Record the M8 live run in `docs/m8-live-results.md`. Gemini was stopped early by the operational-failure rule, and Groq finished. Neither yields a usable accuracy estimate.
+- Draft the M9 pre-registered protocol in `docs/m9-protocol.md`, for owner approval:
+  - It tests an answer-first prompt that also says to answer unknown when no image is provided.
+  - It keeps the M8 parser, models, token limit, timeout, budget and stop rules. It proposes 15-second request spacing and one pre-registered resume after certain stops.
+- Add `--prompt-version answer-first-1.0` to the `benchmark` command. Without it, plans and existing journals are unchanged.
 
 ## 0.3.0rc1 (private candidate)
 
