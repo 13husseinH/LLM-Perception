@@ -29,6 +29,7 @@ def execute(
     on_commit: Callable[[], None] | None = None,
     timeout_seconds: float = 30,
     prompt_version: str | None = None,
+    interval_seconds: float | None = None,
 ) -> dict:
     manifest, views = load_benchmark(manifest_path)
     profile = adapter.describe()
@@ -47,7 +48,17 @@ def execute(
     if float(timeout_seconds).is_integer():
         # Record 30 and 30.0 identically, so existing journals resume.
         timeout_seconds = int(timeout_seconds)
-    interval = 6 if external else mock_interval_seconds
+    if interval_seconds is None:
+        interval: float = 6 if external else mock_interval_seconds
+    elif not external:
+        raise ValueError("Request spacing applies to live providers; the mock uses fixture pacing")
+    elif not 6 <= interval_seconds <= 60:
+        raise ValueError("Request spacing must be between 6 and 60 seconds")
+    else:
+        # Record 15 and 15.0 identically, like the timeout.
+        interval = (
+            int(interval_seconds) if float(interval_seconds).is_integer() else interval_seconds
+        )
     settings = dict(
         protocol=protocol,
         profile=profile,

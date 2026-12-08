@@ -26,6 +26,8 @@ The `benchmark` command takes `--max-completion-tokens` and `--timeout-seconds`.
 
 M9 adds versioned prompts to `benchmark.py`. `--prompt-version answer-first-1.0` keeps the manifest question and replaces its answer instructions, for the draft [M9 protocol](m9-protocol.md). A versioned prompt is recorded in the plan's protocol, so its cases get their own identifiers and a journal can't resume under another prompt. Without the flag, plans are byte-for-byte those of M5 to M8.
 
+The `benchmark` command also takes `--interval-seconds` for live providers: between 6 and 60, defaulting to 6, and recorded like the timeout. The M9 run is driven by `scripts/supervise_m9.py`, which reuses the M8 supervisor's journal reader, failure classes and preflight. It replays sessions from the committed journal, so the single resume after a resumable stop needs no extra state: the resumed session's deadline, failure window and rate-limit count start at its first attempt. `scripts/analyze_m9.py` reuses the M8 estimates and adds the leading-choice rate and a first-session sensitivity analysis.
+
 ## Target system
 
 ```mermaid

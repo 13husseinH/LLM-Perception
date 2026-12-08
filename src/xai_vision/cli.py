@@ -118,6 +118,11 @@ def main() -> None:
         choices=("answer-first-1.0",),
         help="Replace the manifest's answer instructions; omit for the M5-M8 prompt",
     )
+    benchmark.add_argument(
+        "--interval-seconds",
+        type=float,
+        help="Minimum seconds between live request starts; omit for 6, the M5-M8 setting",
+    )
     publication = sub.add_parser("benchmark-export", help="Export a verified journal offline")
     publication.add_argument("--database", required=True, type=Path)
     publication.add_argument("--output", required=True, type=Path)
@@ -143,6 +148,7 @@ def main() -> None:
                             max_new=args.max_new,
                             timeout_seconds=args.timeout_seconds,
                             prompt_version=args.prompt_version,
+                            interval_seconds=args.interval_seconds,
                         )
                     )
                 )

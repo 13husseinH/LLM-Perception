@@ -1,6 +1,6 @@
-# M9 pre-registered protocol (draft for approval)
+# M9 pre-registered protocol
 
-**Status:** draft. On 2026-12-08 the owner authorized M9 as a pre-registration and implementation milestone only. That authorization excludes provider calls. This protocol is frozen only when the owner approves it at a named commit. A live run then needs its own authorization. Until both happen, no M9 request may be sent.
+**Status:** approved and frozen. The owner approved this protocol as written at `a307107`, the head of [#30](https://github.com/13husseinH/XAI-Vision/pull/30), which was squash-merged as `f378762`. The rules below are unchanged since that commit. A live run needs its own authorization.
 
 M9 repeats the M8 measurement with a prompt designed around the M7 and M8 failures. In M8, none of Groq's image replies began with yes, no or unknown, and Groq answered "no" to every image-free control instead of abstaining ([M8 results](m8-live-results.md)). M9 asks the model to put its answer first, and tells it explicitly to answer unknown when no image is provided. The parser, models, token limit, timeout, budget, retries and stop rules stay as in M8, with two changes argued for [below](#changes-from-m8-and-why): wider request spacing and a pre-registered resume rule.
 
@@ -185,7 +185,7 @@ Raw text, envelopes and journals stay private. Approving this protocol authorize
 ## Implementation before a live run
 
 - **Done in this draft:** the `answer-first-1.0` prompt is available to `xai-vision benchmark --prompt-version answer-first-1.0`. The run records the prompt version in its settings, so it gets its own plan identifiers, and a journal can't resume under a different prompt. Without the flag, M5 to M8 plans are unchanged. Tested offline with the mock provider only.
-- **Still needed, as a separate change before any run:**
-  - a configurable request spacing, so the runner can apply 15 seconds;
-  - an M9 supervisor with the stop rules and resume terms above;
-  - an M9 analysis script that adds the leading-choice rate and the first-session sensitivity analysis.
+- **Done in [#31](https://github.com/13husseinH/XAI-Vision/pull/31), before any run:**
+  - a configurable request spacing, so the runner can apply 15 seconds (`--interval-seconds`);
+  - an M9 supervisor with the stop rules and resume terms above (`scripts/supervise_m9.py`);
+  - an M9 analysis script that adds the leading-choice rate and the first-session sensitivity analysis (`scripts/analyze_m9.py`).

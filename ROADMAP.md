@@ -26,7 +26,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
 | M7 | complete (private candidate `0.3.0rc1`) | complete: [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); [live pipeline validated](docs/m7-live-results.md), not model accuracy | remote_verified | merged ([#23](https://github.com/13husseinH/XAI-Vision/pull/23)) | release/m7-private-candidate; merged M6 and #22 |
 | M8 | live run complete (Gemini stopped early by protocol; its authorized resume was blocked by the protocol's rules) | complete: [live results](docs/m8-live-results.md); no usable accuracy estimate for either provider | remote_verified | merged ([#27](https://github.com/13husseinH/XAI-Vision/pull/27), [#28](https://github.com/13husseinH/XAI-Vision/pull/28), [#29](https://github.com/13husseinH/XAI-Vision/pull/29)) | docs/m8-live-results; merged #28 |
-| M9 | protocol drafted; awaiting owner approval | prompt support tested offline with the mock provider; no live run | remote_verified | draft PR | feat/m9-preregistration; merged #29 |
+| M9 | protocol approved; runner support implemented; live run needs separate authorization | runner, supervisor and analysis tested offline with the mock provider; no live run | remote_verified | protocol merged ([#30](https://github.com/13husseinH/XAI-Vision/pull/30)); runner support in a draft PR | feat/m9-runner-support; merged #30 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
@@ -55,7 +55,16 @@ Results [#29](https://github.com/13husseinH/XAI-Vision/pull/29) were merged as `
 
 On 2026-12-08 the owner authorized one resume of Gemini's 92 pending cases. No request was sent, and preflight wasn't run. The protocol says only that "continuing needs the owner's decision". Read against the Gemini journal without contacting the provider, the supervisor still reports the second operational-failure trigger, and the 150-minute deadline from the first request on 2026-12-07 has passed. Either rule stops Gemini before any request. Resuming would need an owner decision that changes how those rules apply. The run worktree `../XAI-Vision-m8-live` stays at `d319b46`. Results stay private.
 
-M9 was authorized on 2026-12-08 as a pre-registration and implementation milestone only, with no provider calls or merge. The draft [M9 protocol](docs/m9-protocol.md) tests an answer-first prompt with an explicit missing-image instruction. It keeps the M8 parser, models, token limit, timeout, budget and stop rules, and proposes 15-second request spacing and one pre-registered resume after certain stops. The prompt is implemented behind `--prompt-version answer-first-1.0`. Spacing, supervisor and analysis support are still needed before a live run, which needs separate approval.
+M9 was authorized on 2026-12-08 as a pre-registration and implementation milestone only, with no provider calls or merge. The draft [M9 protocol](docs/m9-protocol.md) tests an answer-first prompt with an explicit missing-image instruction. It keeps the M8 parser, models, token limit, timeout, budget and stop rules, and proposes 15-second request spacing and one pre-registered resume after certain stops. The prompt is implemented behind `--prompt-version answer-first-1.0`.
+
+On 2026-12-08 the owner approved the M9 protocol as written in [#30](https://github.com/13husseinH/XAI-Vision/pull/30) at `a307107`, including the 15-second spacing and the single pre-registered resume. It was squash-merged as `f378762`. The owner also confirmed that M8 Gemini stays stopped as recorded, with no change to the M8 protocol.
+
+M9 runner support followed on branch `feat/m9-runner-support`:
+- `--interval-seconds` for live request spacing;
+- `scripts/supervise_m9.py`, with every stop rule and the resume terms, sessions replayed from the journal;
+- `scripts/analyze_m9.py`, with the leading-choice rate and the first-session sensitivity analysis.
+
+It was tested offline with the mock provider, a scripted in-process adapter and synthetic rows only. The live run needs separate authorization. The protocol's status line still reads "draft", and the protocol text is unchanged since its approval.
 
 ## Shared delivery requirements
 
@@ -247,8 +256,8 @@ The three items below are frozen in the approved protocol.
 
 - [x] Draft the protocol: the answer-first prompt with an explicit missing-image instruction, the unchanged `leading-answer-1.0` primary parser, a new leading-choice rate, and the M8 models, token limit, timeout, budget, zero retries and stop rules. It argues for 15-second request spacing and one pre-registered resume.
 - [x] Prompt support: `--prompt-version answer-first-1.0`, recorded in each journal's settings. Tested offline with the mock provider and synthetic replies only.
-- [ ] Owner approval of the protocol at a named commit, which freezes it.
-- [ ] Runner spacing, supervisor (stop rules and resume terms) and analysis support, with offline tests.
+- [x] Owner approval of the protocol at a named commit, which freezes it. Approved as written in #30 at `a307107`, merged as `f378762` on 2026-12-08.
+- [x] Runner spacing, supervisor (stop rules and resume terms) and analysis support, with offline tests. Verified with the mock provider, a scripted adapter and synthetic rows only. Merge pending.
 - [ ] Live run and results, only after separate authorization.
 
 **Acceptance:** the prompt, parser, scoring, spacing, stop rules and resume terms are frozen and approved before any live request. No M7 or M8 response text is used to tune them.
