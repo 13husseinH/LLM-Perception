@@ -83,6 +83,8 @@ The owner then authorized the single pre-registered resume for both providers an
 
 M9 is complete and its data collection is closed: the resume is used, and more data would need a new protocol. The final results are in [#33](https://github.com/13husseinH/XAI-Vision/pull/33). Publishing them and starting another milestone each need the owner's decision. Results stay private.
 
+On 2026-12-10 the owner asked for a pre-publication cleanup, batch 1, on branch `docs/pre-publish-cleanup`: a full-history secret scan, the README rewrite, and updates to `SECURITY.md` and `CONTRIBUTING.md`. The README's three images are still TODO placeholders. Changing the repository's visibility is not authorized.
+
 ## Shared delivery requirements
 
 Every milestone includes applicable checks, synchronized docs, security/compatibility review, final diff review, meaningful commits, verified feature-branch push, and PR delivery appropriate to current authorization (prefilled link or actual PR, including merge when requested). Prefer one cohesive PR using the branch in the status table. Document stacked bases and merge order if prerequisites are unmerged. Never begin an unauthorized milestone.
