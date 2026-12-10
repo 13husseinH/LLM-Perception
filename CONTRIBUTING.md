@@ -1,5 +1,21 @@
 # Contributing to XAI-Vision
 
+Bug reports, documentation fixes and code are welcome. For a larger change, such as a new model, dataset, perturbation or metric, open an issue first so we can agree on scope.
+
+## Quick path
+
+1. Fork the repository and create a branch from `main`.
+2. Set up the [development environment](#supported-development-environment).
+3. Make one focused change, with tests and documentation where they apply.
+4. Run the [quality checks](#quality-checks-implemented). They need no API keys, GPU or model downloads.
+5. Open a pull request that says what changed, why, and which checks you ran.
+
+Contributions are accepted under the project's [MIT license](LICENSE). Never commit API keys, private images or raw model responses. Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+The rest of this guide is the detailed reference.
+
+## Background
+
 Read [AGENTS.md](AGENTS.md), [ROADMAP.md](ROADMAP.md), [architecture](docs/architecture.md), and [methodology](docs/methodology.md). These are living documents; keep behavior and documentation synchronized.
 
 ## Supported development environment
@@ -133,9 +149,9 @@ Use the existing Git identity and authenticated GitHub account. Do not add AI co
 
 Describe the problem, resulting behavior, important decisions, actual validation, and limitations. Identify stacked dependencies and merge order. Pending CI is not passing CI. Implementation, validation, delivery, and merge are separate states.
 
-## Extension checklist (interfaces arrive in M1–M5)
+## Extension checklist
 
-Do not invent a parallel framework before the documented interfaces exist.
+Extend the existing interfaces instead of adding a parallel framework.
 
 | Extension | Required evidence |
 | --- | --- |
@@ -150,6 +166,6 @@ Version artifact and metric semantics independently from the package version. Do
 
 Bug reports need reproduction steps, expected/actual behavior, versions, safe configuration, and redacted logs. Check attachments for private images, credentials, and sensitive provider outputs.
 
-For vulnerabilities, use GitHub private reporting if enabled; otherwise request a private route from the maintainer. Do not invent a contact address or post exploitable details publicly. Exposed credentials need revocation; deleting a current file does not remove historical exposure.
+For vulnerabilities, follow [SECURITY.md](SECURITY.md#reporting-a-vulnerability). Do not post exploitable details publicly.
 
 Cite relevant models, datasets, methods, and frameworks. Citation does not replace license compliance. Adapted source needs exact provenance and retained notices. VLMEvalKit remains read-only.

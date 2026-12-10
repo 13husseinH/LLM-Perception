@@ -89,4 +89,4 @@ Redacted Gitleaks scans found zero leaks in the unpacked Windows builds and in t
 
 ## Release decision
 
-The candidate is private. The approved [validation protocol](m7-live-protocol.md) ran in full on both providers: 200 attempts, no retries and a USD 0 budget. [Results](m7-live-results.md) Public distribution, a GitHub release, registry publication and publication of results require separate authorization.
+The candidate is private. The approved [validation protocol](m7-live-protocol.md) ran in full on both providers: 200 attempts, no retries and a USD 0 budget. [Results](m7-live-results.md) The owner cleared the results for publication on 2026-12-10. Public distribution, a GitHub release and registry publication still require separate authorization.

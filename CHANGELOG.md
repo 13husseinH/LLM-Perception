@@ -30,6 +30,9 @@
 - Record the final M9 results in `docs/m9-live-results.md`, after the single pre-registered resume. Both providers finished all 100 cases:
   - **Replies:** every reply began with an answer word, and every observed image-free control was answered unknown.
   - **Held-out image accuracy:** 35 / 37 for Gemini and 27 / 34 for Groq.
+- Rewrite the README with a clearer introduction, a quickstart that needs no keys or downloads, and a summary of the M0 to M9 results. Its three pictures are TODO placeholders until new ones are made.
+- Prepare `SECURITY.md` and `CONTRIBUTING.md` for outside readers, with private vulnerability reporting, supported versions and a short path for a first contribution.
+- Clear the M7, M8 and M9 results for publication. Raw model replies and journals stay private.
 
 ## 0.3.0rc1 (private candidate)
 

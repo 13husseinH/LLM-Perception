@@ -1,61 +1,55 @@
-<p align="center"><img src="docs/assets/banner.svg" alt="XAI-Vision ? Test the evidence. Inspect the change." width="100%" /></p>
+# XAI-Vision
 
-<p align="center">
-  <a href="https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml"><img src="https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-63dfc0" alt="MIT license" /></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.12-3776AB" alt="Python 3.12" /></a>
-  <a href="frontend/package.json"><img src="https://img.shields.io/badge/Node-22-43853D" alt="Node 22" /></a>
-</p>
+[![CI](https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/13husseinH/XAI-Vision/actions/workflows/ci.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-63dfc0)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](pyproject.toml)
 
-**Reproducible visual interventions. Inspectable model responses.** XAI-Vision tests classifier sensitivity and generated answers under controlled visual conditions. Run local classifier analysis in the web viewer or reproducible classifier and multimodal experiments from the CLI.
+> **TODO (image 1 of 3): project banner.** Replaces `docs/assets/banner.svg`.
 
-It measures observable sensitivity?not internal reasoning or causal proof. The longer-term goal is controlled visual-evidence testing and reliability diagnostics for vision and multimodal models.
+**Does a vision model use the image, or would it have answered anyway?**
 
-## See what changes
+XAI-Vision tests this by changing the evidence. It asks a model about an image, then masks, blurs, alters or removes the part that matters and asks again. A model that relies on the image should change its answer when the evidence changes, and say "unknown" when the evidence is gone.
 
-![Actual M1 experiment: generated source, known-dependency mock, and ResNet18 signed region heatmaps](docs/assets/demo/comparison.png)
+In our first pilot, Gemini answered all 36 answerable questions correctly. It also answered all 12 questions that came with no image at all. An accuracy score alone would have missed that.
 
-Actual M1 outputs, not illustrative scores. Each model was evaluated on 18 region interventions. **Blue means masking increased the original-class probability; red means it decreased.** Overlapping regions are averaged on a fixed scale, with no smoothing or per-image contrast enhancement.
+> **TODO (image 2 of 3): one question under each condition** (original, evidence removed, unrelated area masked, no image), with the model's answer under each. Replaces `docs/assets/m2/gemini/conditions.png`.
 
-The deterministic mock depends only on left-half red intensity. ResNet18 predicts *nematode* on this abstract scene?a useful reminder that sensitivity is not accuracy. The mock uses the original view; ResNet18 resizes and crops it. [Inspect the recorded evidence](docs/m1-experiments.md#readme-evidence), [ResNet region table](docs/assets/demo/classifier-demo-regions.csv), or [mock region table](docs/assets/demo/mock-demo-regions.csv).
+## What you can do with it
 
-## What works today
+- **Test multimodal models** on controlled scenes or 50 museum photographs, each paired with a no-image control. Gemini and Groq have been run live. OpenAI and Anthropic adapters are tested only against a local HTTP server.
+- **Test image classifiers** (ResNet18, MobileNet V3 Small) by masking regions and measuring how the predicted class's probability moves.
+- **Keep failures visible.** Wrong answers, abstentions, unreadable replies, rate limits and timeouts are counted separately, and every rate shows its denominator.
+- **Stop and resume.** Benchmark runs are journaled in SQLite, so an interrupted run continues without resending a request.
+- **Compare runs** in a local dashboard, or export JSON, CSV and HTML.
 
-- **One engine, two entry points:** installed CLI and FastAPI/React viewer.
-- **Correct classifier semantics:** fixed original target, signed probability changes, prediction flips and explicit pixel-space fills.
-- **Reproducible local runs:** seeded interventions, source checksums, exact input pixels, raw logits/probabilities, configuration and environment metadata.
-- **Inspectable results:** coverage-aware signed heatmaps, region CSVs and versioned JSON/JSONL artifacts.
-- **Affordable development:** deterministic mock, offline tests, optional CPU ResNet18/MobileNet V3 Small integration.
-- **Multimodal evidence experiments:** 24 balanced synthetic scenes, exact condition annotations, bounded answers, distinct abstentions/failures, fresh repetitions and offline metric recomputation. [M2 experiment guide](docs/m2-experiments.md).
+Everything runs on your machine. Images go to an external provider only if you configure one and confirm it explicitly.
 
-```mermaid
-flowchart LR
-    A[Image + configuration] --> B[Recorded model view]
-    B --> C[Original + seeded interventions]
-    C --> D[Classifier responses]
-    D --> E[Signed metrics + raw artifacts]
-    E --> F[CLI reports / Web viewer]
-```
+## Quickstart
 
-## Quick start
-
-Requires **Python 3.12** and **uv 0.13.10**. Node 22.12+ within Node 22 is needed only for the web UI.
+You need [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.10 or a later 0.13 release, and Python 3.12, which uv can install for you. These steps need no API key, GPU or model download.
 
 ```text
-uv sync --locked --group dev --extra classifiers
-uv run --locked xai-vision generate --output data/demo
-uv run --locked --extra classifiers xai-vision run --config examples/classifier.json
+git clone https://github.com/13husseinH/XAI-Vision.git
+cd XAI-Vision
+uv sync --locked
+uv run --locked python -m xai_vision.cli multimodal --output results/first-run
 ```
 
-Inspect `results/classifier-demo/`. First use may download official pretrained weights; images remain local. For a no-download experiment, use `examples/mock.json` instead. Outputs are never silently overwritten: use a new output directory for another run.
+Open `results/first-run/report.html` to see each scene under every condition. The "model" here is a simple pixel reader that shows how the pipeline works, so its scores say nothing about real models. Each run needs a new output folder.
 
-On Windows, if Application Control blocks a generated console launcher, use the equivalent `uv run --locked --extra classifiers python -m xai_vision.cli ...`.
-
-For the web viewer, start the backend and frontend in separate terminals:
+**Compare two recorded model runs** from the museum benchmark:
 
 ```text
-uv run --locked --extra classifiers uvicorn backend.main:app --host 127.0.0.1 --port 8000 --limit-concurrency 8
+uv run --locked python -m xai_vision.cli benchmark-compare docs/assets/m5/gemini docs/assets/m5/groq
 ```
+
+**Open the dashboard.** This also needs Node 22.12 or a later Node 22 release. Start the backend:
+
+```text
+uv run --locked uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Then start the frontend in a second terminal and open <http://localhost:5173/dashboard>:
 
 ```text
 cd frontend
@@ -63,34 +57,53 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:5173. Windows PowerShell users can use `npm.cmd`. Accepts single-frame JPEG/PNG within [resource limits](SECURITY.md). This is a local development application, not a hardened public inference service.
+> **TODO (image 3 of 3): dashboard screenshot**, with a museum photograph beside its no-image control. Takes the place of the M1 heatmap figure, `docs/assets/demo/comparison.png`.
 
-## Test multimodal evidence
+**Go further:**
+- [Run a real classifier](docs/m1-experiments.md) (downloads official PyTorch weights)
+- [Connect Gemini, Groq or OpenAI](docs/m2-experiments.md#external-providers)
+- [Run the museum benchmark](docs/m5-benchmark.md)
+- [Tour the dashboard](docs/m6-dashboard.md)
 
-```text
-uv run --locked python -m xai_vision.cli multimodal --output results/m2-mock
-```
+## Results so far
 
-Open `results/m2-mock/report.html` to inspect original, relevant-removal, equal-area irrelevant, image-free and counterfactual conditions. The default is a transparent pixel-reading fixture: **no external calls, credentials or model downloads**. Primary results and fresh repeats are reported separately, with explicit denominators and operational coverage.
+The latest experiment, M9, asked whether a vessel in a museum photograph is taller than it is wide. Each question was also asked without the photograph, where the right answer is "unknown". These are the 40 held-out photographs:
 
-Optional OpenAI, Groq and Gemini profiles require the `multimodal` extra and explicit external-transmission/budget settings. [Provider setup and limits](docs/m2-experiments.md#external-providers) · [Actual validation evidence](docs/m2-validation.md). Mock correctness establishes pipeline behavior; it is not a model-quality claim.
+| Model | Correct with the image | 95% interval | Said "unknown" without it |
+| --- | ---: | --- | ---: |
+| Gemini `gemini-3.1-flash-lite` | 35 of 37 | 86–100% | 36 of 36 |
+| Groq `qwen/qwen3.8-27b` | 27 of 34 | 65–92% | 40 of 40 |
 
-![Recorded Gemini pilot: controlled inputs and the unsupported image-free answer](docs/assets/m2/gemini/conditions.png)
+Denominators are the replies received. The remaining requests hit server errors or rate limits and were not retried. The sample is too small to rank the two models. [Full M9 results](docs/m9-live-results.md)
 
-In the recorded Gemini pilot, all **36 answerable primary cases were correct**, yet the model answered without evidence in **12 of 24 unanswerable cases**—all image-free inputs. All 60 primary requests returned responses. The repeated subset had one timeout, retained alongside a separate successful follow-up; Groq's independent run had eight quota failures. [Inspect outcomes, denominators and limitations](docs/m2-validation.md). These tiny synthetic experiments do not establish real-world reliability or a model ranking.
+### How the project got here
 
-## Controlled perturbations (M3)
+| Milestone | What it added | What it showed |
+| --- | --- | --- |
+| [M0](docs/m0-validation.md) | Locked tooling, tests and CI | The original classifier app gave the same predictions after modernization. |
+| [M1](docs/m1-validation.md) | Classifier engine, CLI and signed region effects | Masking moved the test model only where it was built to look. ResNet18 called an abstract scene a *nematode*: sensitivity is not accuracy. |
+| [M2](docs/m2-validation.md) | Multimodal tests on synthetic scenes | Gemini got 36 of 36 answerable questions right, but also answered all 12 with no image. Groq abstained on all 22 unanswerable questions it returned a reply to. |
+| [M3](docs/m3-validation.md) | Blur, noise, segmentation and matched control masks | The same pattern: with no image, Gemini answered 12 of 12 and Groq abstained 12 of 12. Groq lost 59 of 120 requests to rate limits. |
+| [M4](docs/m4-validation.md) | Reliability metrics with uncertainty intervals | Only 41 M3 requests could be compared across both models, too selective a set for a ranking. |
+| [M5](docs/m5-validation.md) | Benchmark of 50 CC0 museum photographs, with resume | Scores were near zero. Most replies broke the strict one-word format or were cut off, and Groq answered "no" to every question without an image. |
+| [M6](docs/m6-dashboard.md) | Local comparison dashboard | No new model results. |
+| [M7](docs/m7-live-results.md) | Release candidate and a pre-registered live run | All 200 requests ran as planned. Scores still measured reply format, not visual judgment. |
+| [M8](docs/m8-live-results.md) | New answer parser and a higher token limit | No usable accuracy estimate. Server errors stopped Gemini early, and none of Groq's image replies began with an answer. |
+| [M9](docs/m9-live-results.md) | Prompt that asks for the answer first | All 183 replies began with an answer, giving the first usable accuracy estimates (above). |
 
-Run `uv run --locked python -m xai_vision.cli multimodal --config examples/m3-mock.json` for region/segmentation masks, two matched control areas, blur, noise and counterfactuals. Inspect `results/m3-mock/report.html` for evidence status, changed support and area strata. [Experiment guide](docs/m3-experiments.md) / [Model support matrix](docs/model-support.md).
+From M7 on, the questions, scoring and stopping rules were fixed in writing before each live run.
 
-## Scope and contributing
+## What the results don't show
 
-M4 adds offline reliability reports with metric denominators, operational failures, eligible pair counts and source-image bootstrap intervals. The [M4 validation report](docs/m4-validation.md) includes a reproducible command and the results for the published [M3 provider comparison](docs/m3-validation.md).
+- **Not how a model reasons.** XAI-Vision measures how answers respond to changes in the image, not internal reasoning or causes.
+- **Not general accuracy.** The tests are small: synthetic shapes and 50 museum photographs chosen for clear outlines. The photograph labels come from a single review by an AI coding assistant, with no independent human check.
+- **Not a leaderboard.** Each model was asked each museum question once per run, on free-tier accounts with rate limits and outages.
 
-M5 adds a frozen benchmark of 50 CC0 museum photographs, transactional SQLite resume and portable JSON/CSV results. [Run the museum benchmark](docs/m5-benchmark.md).
+[Methodology](docs/methodology.md) covers the definitions and assumptions.
 
-Open the local dashboard at `/dashboard` to inspect an image beside its control, filter failures, compare saved runs, and download JSON, CSV or HTML. Both recorded M5 runs are included. [Dashboard setup and walkthrough](docs/m6-dashboard.md)
+## Project information
 
-[Development setup and checks](CONTRIBUTING.md) ? [Experiment guide](docs/m1-experiments.md) ? [Methodology](docs/methodology.md) ? [Architecture](docs/architecture.md) ? [Roadmap](ROADMAP.md) ? [M1 validation](docs/m1-validation.md)
-
-MIT licensed. VLMEvalKit is a read-only architectural reference, not a runtime dependency or fork. Model and dataset rights are separate from source licensing. CI badges/logs for a private repository may require sign-in.
+- **Status:** pre-release (`0.3.0rc1`). It's a local development tool, not a hardened public service. See [SECURITY.md](SECURITY.md) before exposing it to a network.
+- **Contributing:** start with [CONTRIBUTING.md](CONTRIBUTING.md). The [architecture](docs/architecture.md) and [roadmap](ROADMAP.md) give the background.
+- **Citing:** use [CITATION.cff](CITATION.cff), and name the version or commit you used.
+- **License:** [MIT](LICENSE) for the code. The museum photographs are CC0 from the [Cleveland Museum of Art](https://www.clevelandart.org/open-access-api). Model weights and provider services have their own terms.

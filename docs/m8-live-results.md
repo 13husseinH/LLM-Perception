@@ -6,7 +6,7 @@
 >   - **Images:** none of its 31 image responses began with yes, no or unknown, so the pre-registered parser scored every one invalid. Its 0% held-out image accuracy reflects reply format, not visual judgment.
 >   - **Image-free controls:** it answered "no" to all 50 instead of abstaining, so its abstention recall is 0 of 40 held-out controls.
 >
-> No paired comparison reached the 20-pair floor. These results are private, and publication was not requested.
+> No paired comparison reached the 20-pair floor. The owner cleared these results for publication on 2026-12-10. Raw model replies and journals stay private.
 
 The owner approved the [M8 protocol](m8-protocol.md) as written in [#27](https://github.com/13husseinH/XAI-Vision/pull/27) (head `b1005a0`, merged as `f5683e9`), and authorized this run on 2026-12-07 at `d319b46`, which added the runner support in [#28](https://github.com/13husseinH/XAI-Vision/pull/28). The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m8/analysis.json)
 
