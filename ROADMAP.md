@@ -26,7 +26,7 @@ Full milestone completion requires implementation and mandatory validation compl
 | M6 | complete | [Local dashboard workflows](docs/m6-dashboard.md) verified, [latest CI](https://github.com/13husseinH/XAI-Vision/pull/20/checks) | remote_verified | [PR #20 live merge state](https://github.com/13husseinH/XAI-Vision/pull/20) | feat/m6-comparison-dashboard; merged M5 |
 | M7 | complete (private candidate `0.3.0rc1`) | complete: [Windows, Linux and M5 reproduction verified](docs/m7-candidate.md); [live pipeline validated](docs/m7-live-results.md), not model accuracy | remote_verified | merged ([#23](https://github.com/13husseinH/XAI-Vision/pull/23)) | release/m7-private-candidate; merged M6 and #22 |
 | M8 | live run complete (Gemini stopped early by protocol; its authorized resume was blocked by the protocol's rules) | complete: [live results](docs/m8-live-results.md); no usable accuracy estimate for either provider | remote_verified | merged ([#27](https://github.com/13husseinH/XAI-Vision/pull/27), [#28](https://github.com/13husseinH/XAI-Vision/pull/28), [#29](https://github.com/13husseinH/XAI-Vision/pull/29)) | docs/m8-live-results; merged #28 |
-| M9 | complete (both providers finished all 100 cases after the single pre-registered resume) | complete: [live results](docs/m9-live-results.md); every held-out cell is above the 20-response floor | remote_verified | merged ([#30](https://github.com/13husseinH/XAI-Vision/pull/30), [#31](https://github.com/13husseinH/XAI-Vision/pull/31), [#32](https://github.com/13husseinH/XAI-Vision/pull/32)); final results in a draft PR | docs/m9-final-results; merged #32 |
+| M9 | complete (both providers finished all 100 cases after the single pre-registered resume) | complete: [live results](docs/m9-live-results.md); every held-out cell is above the 20-response floor | remote_verified | merged ([#30](https://github.com/13husseinH/XAI-Vision/pull/30), [#31](https://github.com/13husseinH/XAI-Vision/pull/31), [#32](https://github.com/13husseinH/XAI-Vision/pull/32)); final results in [#33](https://github.com/13husseinH/XAI-Vision/pull/33) | docs/m9-final-results; merged #32 |
 
 Maintain milestone checkboxes and one concise active handoff, not a work transcript. A checkbox is not proof: verify code, commits and checks. Keep completed summaries with implementation/validation evidence and delivery references. Do not require a commit to contain its own hash; Git is authoritative for current head/remote state.
 
@@ -81,7 +81,7 @@ The owner then authorized the single pre-registered resume for both providers an
 - **Controls:** held-out abstention recall is 36 / 36 for Gemini and 40 / 40 for Groq.
 - **Paired:** Gemini minus Groq on held-out images is +0.13 (0.03–0.26) over 31 pairs. M9 is descriptive and not powered to rank the providers.
 
-M9 is complete and its data collection is closed: the resume is used, and more data would need a new protocol. Merging the final results, publishing them and starting another milestone each need the owner's decision. Results stay private.
+M9 is complete and its data collection is closed: the resume is used, and more data would need a new protocol. The final results are in [#33](https://github.com/13husseinH/XAI-Vision/pull/33). Publishing them and starting another milestone each need the owner's decision. Results stay private.
 
 ## Shared delivery requirements
 
