@@ -1,8 +1,10 @@
 # M8 pre-registered protocol
 
-**Status:** approved and frozen. The owner approved this protocol as written at `b1005a0`, the head of [#27](https://github.com/13husseinH/XAI-Vision/pull/27), which was squash-merged as `f5683e9`. The rules below are unchanged since that commit. The live run was authorized separately and ran on 2026-12-07; see the [M8 live results](m8-live-results.md).
+**Pre-registered on 2026-12-06,** before any M8 response was collected. The run took place on 2026-12-07: [M8 results](m8-results.md).
 
-M8 asks what M7 could not: how accurately the two models answer, and how often they abstain when no image is supplied. M7 [validated the live pipeline, not model accuracy](m7-live-results.md). M8 keeps its inputs, prompt, models, budget and one-attempt rule. It changes three things, all fixed here before any new response is collected:
+Since the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f5683e9/docs/m8-protocol.md), only the title, introduction, disclosure wording, links and notes about approving the run have been edited. The rules, thresholds, prompt and fixtures are unchanged. "The owner" below is the project maintainer, who holds both provider accounts.
+
+M8 asks what M7 could not: how accurately the two models answer, and how often they abstain when no image is supplied. M7 [validated the live pipeline, not model accuracy](m7-results.md). M8 keeps its inputs, prompt, models, budget and one-attempt rule. It changes three things, all fixed here before any new response is collected:
 
 - the primary answer parser;
 - the completion-token limit and how truncated replies are scored;
@@ -12,7 +14,7 @@ M8 asks what M7 could not: how accurately the two models answer, and how often t
 
 The rules come from the frozen prompt and from synthetic replies written for this document. No M7 response, journal or response export was opened, rescored or used to test them. The [synthetic fixtures](#synthetic-fixtures) below are the only replies the parser was developed against.
 
-Disclosure: the author of this draft also prepared the M7 results, so knows the aggregate summary published in [docs/m7-live-results.md](m7-live-results.md). That summary motivated the three M8 items listed in the [roadmap](../ROADMAP.md). It was not used to choose the matching rules, the token limit or the thresholds below, and no rule has been evaluated against M7 data. This protocol does not authorize rescoring M7 with the new parser.
+Disclosure: the author of this protocol also prepared the M7 results, so knew the aggregate summary published in the [M7 results](m7-results.md). That summary motivated the three changes above. It was not used to choose the matching rules, the token limit or the thresholds below, and no rule has been evaluated against M7 data. M7 is not rescored with the new parser.
 
 ## Inputs, models and settings
 
@@ -209,7 +211,7 @@ The 40% threshold is set so that a provider is stopped before its expected held-
 
 After any stop, preserve the journals, report coverage and outcomes for the attempts made, and keep unsent cases pending. Continuing needs the owner's decision.
 
-Raw text, envelopes and journals stay private. Approving this protocol authorizes no transmission. A separate run authorization is required.
+Raw text, envelopes and journals stay private.
 
 ## Synthetic fixtures
 

@@ -1,14 +1,16 @@
 # M9 pre-registered protocol
 
-**Status:** approved and frozen. The owner approved this protocol as written at `a307107`, the head of [#30](https://github.com/13husseinH/XAI-Vision/pull/30), which was squash-merged as `f378762`. The rules below are unchanged since that commit. A live run needs its own authorization.
+**Pre-registered on 2026-12-08,** before any M9 response was collected. The run took place on 2026-12-08 and 2026-12-10 (UTC): [M9 results](m9-results.md).
 
-M9 repeats the M8 measurement with a prompt designed around the M7 and M8 failures. In M8, none of Groq's image replies began with yes, no or unknown, and Groq answered "no" to every image-free control instead of abstaining ([M8 results](m8-live-results.md)). M9 asks the model to put its answer first, and tells it explicitly to answer unknown when no image is provided. The parser, models, token limit, timeout, budget, retries and stop rules stay as in M8, with two changes argued for [below](#changes-from-m8-and-why): wider request spacing and a pre-registered resume rule.
+Since the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f378762/docs/m9-protocol.md), only the title, introduction, disclosure wording, links and notes about approving the run have been edited. A closing checklist of runner features to build before the run was also removed. The rules, thresholds, prompt and fixtures are unchanged. "The owner" below is the project maintainer, who holds both provider accounts.
+
+M9 repeats the M8 measurement with a prompt designed around the M7 and M8 failures. In M8, none of Groq's image replies began with yes, no or unknown, and Groq answered "no" to every image-free control instead of abstaining ([M8 results](m8-results.md)). M9 asks the model to put its answer first, and tells it explicitly to answer unknown when no image is provided. The parser, models, token limit, timeout, budget, retries and stop rules stay as in M8, with two changes argued for [below](#changes-from-m8-and-why): wider request spacing and a pre-registered resume rule.
 
 ## How these rules were chosen
 
-The prompt and the settings come from the aggregate results published in [docs/m7-live-results.md](m7-live-results.md), [docs/m8-live-results.md](m8-live-results.md) and [docs/assets/m8/analysis.json](assets/m8/analysis.json): counts of parser outcomes, finish reasons, rate limits and reported token totals. No M7 or M8 response text, envelope or response export was opened, rescored or used to write the prompt, and the prompt has not been tried on any model. The [synthetic fixtures](#synthetic-fixtures) below are the only replies the prompt and parser were checked against.
+The prompt and the settings come from the aggregate results published in the [M7 results](m7-results.md), the [M8 results](m8-results.md) and the [M8 analysis output](assets/m8/analysis.json): counts of parser outcomes, finish reasons, rate limits and reported token totals. No M7 or M8 response text, envelope or response export was opened, rescored or used to write the prompt, and the prompt has not been tried on any model. The [synthetic fixtures](#synthetic-fixtures) below are the only replies the prompt and parser were checked against.
 
-Disclosure: the author of this draft also prepared the M7 and M8 results.
+Disclosure: the author of this protocol also prepared the M7 and M8 results.
 
 ## Inputs, models and settings
 
@@ -43,7 +45,7 @@ Disclosure: the author of this draft also prepared the M7 and M8 results.
 
 ## Changes from M8 and why
 
-Everything not listed here is unchanged from the approved [M8 protocol](m8-protocol.md), frozen at `b1005a0`.
+Everything not listed here is unchanged from the [M8 protocol](m8-protocol.md).
 
 1. **Prompt:** `answer-first-1.0`, as above. This is the intervention M9 tests.
 2. **Request spacing: at least 15 seconds between starts, for both providers.**
@@ -180,12 +182,4 @@ A provider stopped by the operational-failure rule, by the 150-minute deadline o
 
 Any other stop is final, and so is a stop in the resumed session. Collecting the remaining cases would need a new protocol.
 
-Raw text, envelopes and journals stay private. Approving this protocol authorizes no transmission. A separate run authorization is required.
-
-## Implementation before a live run
-
-- **Done in this draft:** the `answer-first-1.0` prompt is available to `xai-vision benchmark --prompt-version answer-first-1.0`. The run records the prompt version in its settings, so it gets its own plan identifiers, and a journal can't resume under a different prompt. Without the flag, M5 to M8 plans are unchanged. Tested offline with the mock provider only.
-- **Done in [#31](https://github.com/13husseinH/XAI-Vision/pull/31), before any run:**
-  - a configurable request spacing, so the runner can apply 15 seconds (`--interval-seconds`);
-  - an M9 supervisor with the stop rules and resume terms above (`scripts/supervise_m9.py`);
-  - an M9 analysis script that adds the leading-choice rate and the first-session sensitivity analysis (`scripts/analyze_m9.py`).
+Raw text, envelopes and journals stay private.

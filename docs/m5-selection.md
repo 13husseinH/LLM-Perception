@@ -1,6 +1,8 @@
-# Museum vessel proportions, protocol v1
+# Museum benchmark selection protocol
 
-This preregistration precedes candidate selection and model execution. The task evaluates visible shape in collection photographs. It does not measure knowledge of an object's physical dimensions.
+**Pre-registered on 2026-12-06,** before any photograph was selected or any model was run. The rules below are unchanged from the [registered text](https://github.com/13husseinH/XAI-Vision/blob/1a86ffc/docs/m5-selection.md). [Benchmark guide](museum-benchmark.md) · [M5 results](m5-results.md)
+
+The task evaluates visible shape in collection photographs. It does not measure knowledge of an object's physical dimensions.
 
 ## Source and rights
 

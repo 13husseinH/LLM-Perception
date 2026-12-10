@@ -29,8 +29,9 @@ it publicly without authentication, ingress limits, timeouts, and a deployment r
 The classifier API runs locally. First use downloads official torchvision weights;
 no uploaded image is sent to an external model provider. The opt-in multimodal and
 benchmark commands send prompts with synthetic images or the bundled museum photographs
-to the selected provider, only with explicit external transmission authorization and bounded free-tier or approved spending policy. Never
-load unreviewed model code or untrusted serialized checkpoints. Do not disable TLS verification.
+to the selected provider, and only after you explicitly confirm external use and a free
+tier or spending limit. Never load unreviewed model code or untrusted serialized
+checkpoints. Do not disable TLS verification.
 
 Provider credentials stay in the process environment or an ignored local `.env`
 loaded explicitly by uv. Keep keys out of command-line arguments, frontend variables,
@@ -38,7 +39,7 @@ JSON experiment configuration, logs and reports. `.env` is plaintext: restrict l
 access and keep it out of shared backups. Never dump the environment or enable SDK/HTTP
 debug logging when sharing diagnostics. Raw successful responses are private local
 artifacts and need review before export; error bodies and authorization headers are
-excluded from normal errors and artifacts. See [setup](docs/m2-experiments.md#external-providers).
+excluded from normal errors and artifacts. See [setup](docs/multimodal-experiments.md#external-providers).
 
 ## Checks and repository controls
 
@@ -50,13 +51,6 @@ redacted output. Narrow documented false positives only; never bypass real findi
 Use `uv run --locked pip-audit` and `npm audit` in `frontend/` when reviewing dependency
 updates. These network-backed advisory checks supplement locked installs and tests;
 do not apply forced fixes blindly. Dependabot covers uv, npm and pinned Actions.
-
-Maintainers: before merging, require the Python (Ubuntu and Windows), Frontend and Secret scan
-checks, and resolve open discussions. Block force pushes to `main` and its deletion. Branch
-protection, secret scanning, push protection and private vulnerability reporting depend on the
-repository's visibility and plan, so check that each is available and turned on in the
-repository settings. Changing settings or visibility, paying for a feature and rewriting history
-each need the owner's explicit authorization.
 
 Local and CI Gitleaks need no commercial license. CI uses read-only permissions and pinned
 action commits, and untrusted PR code receives no secrets.

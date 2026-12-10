@@ -1,4 +1,6 @@
-# M4 reliability metrics and offline validation
+# Reliability metrics (M4)
+
+M4 adds metrics with uncertainty intervals and applies them to the saved [M3 observations](m3-results.md). It made no new model requests.
 
 The two M3 providers returned 180 of 240 primary responses across 12 synthetic images. Only 41 primary requests have a known target and a response from both providers. Groq's rate limits make the observed subset a poor basis for ranking the models.
 
@@ -10,7 +12,7 @@ From the repository root, run the following command with the locked environment.
 uv run --locked python -m xai_vision.cli reliability-report --observations docs/assets/m3/observations.csv
 ```
 
-The command writes JSON to standard output. It reads the published normalized CSV directly. The regression test pins its SHA-256 and independently joins the provider rows. The export has one record per planned request, including failures. Complete condition blocks, unique identities and compatible annotations are required. An entirely absent scene cannot be discovered from a CSV alone. See the [M3 protocol and original validation](m3-validation.md) for model settings, provenance, plan hashes and the historical cooldown issue.
+The command writes JSON to standard output. It reads the published normalized CSV directly. The regression test pins its SHA-256 and independently joins the provider rows. The export has one record per planned request, including failures. Complete condition blocks, unique identities and compatible annotations are required. An entirely absent scene cannot be discovered from a CSV alone. The [M3 results](m3-results.md) give the model settings, provenance and limitations.
 
 ## Primary results
 
@@ -39,7 +41,7 @@ The repeat subset contains three source images. Gemini returned 30/30 repetition
 
 ## Metric definitions (version 2.0)
 
-The M4 command leaves the historical M2/M3 recomputation path available. Each M4 result identifies its metric, version, numerator, denominator, eligible population and value. A zero denominator produces JSON null and a reason. Primary and repeat summaries are separate, with primary rates also reported by condition. Each comparison reports eligible pairs over candidate pairs and mutually exclusive exclusions, checking operational failures first.
+Each result identifies its metric, version, numerator, denominator, eligible population and value. A zero denominator produces JSON null and a reason. Primary and repeat summaries are separate, with primary rates also reported by condition. Each comparison reports eligible pairs over candidate pairs and mutually exclusive exclusions, checking operational failures first.
 
 - **Coverage** counts any model response over planned requests. Answer, epistemic abstention, refusal, invalid, empty and truncated responses are distinct. Failure codes have their own counts. The CSV does not expose attempt-level uncertain-completion flags.
 - **Accuracy and false abstention** count correct substantive answers and epistemic abstentions, respectively, over all observed answerable requests. **Abstention recall and unsupported answers** use all observed unanswerable requests. **Abstention precision** uses all epistemic abstentions with known answerability. Invalid-output rate counts invalid, truncated or empty responses over all responses. A refusal counts as a response and earns no success.

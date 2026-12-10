@@ -1,10 +1,14 @@
-# Local benchmark dashboard
+# Dashboard
 
-Open <http://localhost:5173/dashboard> to explore the saved Gemini and Groq museum runs. A checkout includes the 50 exact input photographs, reviewed boxes, labels and portable M5 results. The dashboard reads these files locally. Its experiment launcher uses an offline fixture and requires no API key.
+Use the dashboard to explore the saved Gemini and Groq runs from [M5](m5-results.md).
+
+![The dashboard showing a museum photograph beside its image-free control](assets/dashboard.png)
+
+A checkout includes the 50 exact input photographs, reviewed boxes, labels and portable M5 results. The dashboard reads these files locally. Its experiment launcher uses an offline fixture and requires no API key.
 
 ## Start the dashboard
 
-Use the supported Python, Node and uv versions in the contributor guide. Run the backend from the repository root in a single worker.
+Use the Python, Node and uv versions in the [contributor guide](../CONTRIBUTING.md#set-up). Run the backend from the repository root in a single worker.
 
 ```sh
 uv sync --locked
@@ -18,6 +22,8 @@ cd frontend
 npm ci
 npm run dev
 ```
+
+Then open <http://localhost:5173/dashboard>.
 
 ## Inspect a recorded failure
 
@@ -33,7 +39,7 @@ npm run dev
 
 ## Compare and export
 
-Choose **Compare**, then select the first and second runs. The signed difference is first minus second, measured on cases where both returned a response. For the saved M5 runs the held-out image comparison uses 24 of 40 candidate pairs. The held-out control comparison uses 40 of 40. Coverage and per-run denominators remain visible alongside the difference. Quota failures change the population available for comparison. Identical image-free prompts and one attempt per condition limit interpretation. [M5 validation and limitations](m5-validation.md)
+Choose **Compare**, then select the first and second runs. The signed difference is first minus second, measured on cases where both returned a response. For the saved M5 runs the held-out image comparison uses 24 of 40 candidate pairs. The held-out control comparison uses 40 of 40. Coverage and per-run denominators remain visible alongside the difference. Quota failures change the population available for comparison. Identical image-free prompts and one attempt per condition limit interpretation. [M5 results and limitations](m5-results.md)
 
 An incompatible selection displays its reason and withholds the paired estimate. Both snapshots must be finished, with matching protocol fields, case identities, labels, image digests, generation and image settings, metric definitions and bootstrap settings. Separate provider and thinking settings remain visible as configuration differences.
 
@@ -61,7 +67,3 @@ Routes below are relative to `http://127.0.0.1:8000/api/v1`. Requests must have 
 | POST `/jobs` | Start with `{"model":"mock-abstain"}` or `{"model":"mock-constant"}`. Returns HTTP 202 on admission |
 | GET `/jobs`, GET `/jobs/{id}` | Status and committed count |
 | POST `/jobs/{id}/cancel` | Request cancellation or return the terminal state |
-
-## Verification
-
-The API tests read the committed M5 exports, exercise valid and incompatible pairs, check privacy and escaping, and run the shared engine to both cancellation and completion. React tests cover selection, failures, recovery, progress and downloads. Chromium tests use the local API and Vite, with external browser requests blocked. They exercise both saved providers, fixture jobs, a real download, keyboard recovery and a narrow viewport. On the original workstation, all 181 returned responses matched the local journals. The remaining 19 observations were recorded rate limits. [Development and test commands](../CONTRIBUTING.md)

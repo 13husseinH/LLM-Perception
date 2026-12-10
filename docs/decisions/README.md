@@ -1,6 +1,6 @@
-# Architectural decision records
+# Decision records
 
-ADRs preserve the rationale for significant architectural, scientific-contract, compatibility, dependency, and infrastructure choices. They complement the current [architecture](../architecture.md) and delivery [roadmap](../../ROADMAP.md); do not create an ADR for every implementation detail.
+These records explain the reasons for significant design choices. The [architecture](../architecture.md) describes the current system.
 
 Use sequential identifiers and this template:
 
@@ -19,7 +19,7 @@ Use sequential identifiers and this template:
 ## Consequences
 ```
 
-The initial five decisions were accepted by the user on 2026-11-27. Acceptance authorizes the design, not execution of unrequested milestones. These are living records: routine clarifications may be made, but significant changes require a new decision and any approval required by [AGENTS.md](../../AGENTS.md). Preserve superseded decisions and link both records.
+To change a significant decision, add a new record and link the two. Keep the superseded one.
 
 ## Index
 

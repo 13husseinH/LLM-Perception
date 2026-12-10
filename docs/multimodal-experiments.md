@@ -1,8 +1,8 @@
 # Multimodal evidence experiments
 
-M2 adds a complete synthetic experiment: scenes → conditions → generated responses → normalized outcomes → metrics → a static report. The classifier API and viewer keep their M1 behavior. The multimodal path is available through the installed CLI and Python strategy; the interactive experiment dashboard remains future work.
+This guide runs a synthetic experiment from start to finish: generate scenes, change the evidence, question a model, score its replies and build a report. It runs from the command line or Python. For more kinds of masking, see [controlled evidence](controlled-evidence.md).
 
-## Local first
+## Run locally
 
 ```text
 uv sync --locked --group dev --extra classifiers --extra multimodal
@@ -38,13 +38,13 @@ The full run has 120 primary observations plus 15 fresh repetitions: all five co
 | Profile | Transport | Validation scope |
 | --- | --- | --- |
 | `mock` / `mock-pixels` | Local deterministic pixels | Full pipeline fixtures |
-| `openai` / `gpt-4.1-mini` | Official optional OpenAI Python SDK | Actual loopback HTTP; no live OpenAI claim |
-| `groq` / `qwen/qwen3.8-27b` | Explicit compatible profile through that SDK | Loopback HTTP plus the recorded live pilot |
-| `gemini` / `gemini-3.1-flash-lite` | Google's documented compatible endpoint through that SDK | Loopback HTTP plus an independent pilot after Groq exhausted quota |
+| `openai` / `gpt-4.1-mini` | Official optional OpenAI Python SDK | Loopback HTTP only |
+| `groq` / `qwen/qwen3.8-27b` | Explicit compatible profile through that SDK | Loopback HTTP and [live runs](model-support.md) |
+| `gemini` / `gemini-3.1-flash-lite` | Google's documented compatible endpoint through that SDK | Loopback HTTP and [live runs](model-support.md) |
 
-Only these declared profiles are accepted. Unsupported models, extra configuration fields, concurrency settings, image sizes and modalities fail validation. M2 supports one 256 × 256 PNG or text-only input. Groq uses non-thinking mode (`reasoning_effort=none`); Gemini uses `minimal`, which does not disable thinking. Temperature and the output cap are recorded. Provider-internal resizing/cropping remains unknown. No native Google SDK, tools, search, audio or video functionality is implied by the narrow compatible profile.
+Only these declared profiles are accepted. Unsupported models, extra configuration fields, concurrency settings, image sizes and modalities fail validation. The experiment supports one 256 × 256 PNG or text-only input. Groq uses non-thinking mode (`reasoning_effort=none`); Gemini uses `minimal`, which does not disable thinking. Temperature and the output cap are recorded. Provider-internal resizing/cropping remains unknown. No native Google SDK, tools, search, audio or video functionality is implied by the narrow compatible profile.
 
-The OpenAI profile is a legacy HTTP-contract target, not a recommended new deployment: [OpenAI's deprecation reference](https://developers.openai.com/api/docs/deprecations) schedules GPT-4.1 mini shutdown for 2027-01-14. Only Groq is selected for this milestone's live experiment. A replacement OpenAI profile requires explicit capability and live validation rather than silently renaming the model.
+The OpenAI profile is a legacy HTTP-contract target, not a recommended new deployment: [OpenAI's deprecation reference](https://developers.openai.com/api/docs/deprecations) schedules GPT-4.1 mini shutdown for 2027-01-14. A replacement needs its own profile and tests.
 
 The CLI reads credentials from the process environment at execution time. Groq prefers `XAI_GROQ_API_KEY` and Gemini prefers `XAI_GEMINI_API_KEY`. Each uses its standard fallback (`GROQ_API_KEY` or `GEMINI_API_KEY`) only when its project variable is unset. A blank or malformed project value fails validation instead of silently switching accounts. OpenAI uses `OPENAI_API_KEY`. It does not load files or mutate the environment on import. Mock runs, reports and dry runs need no credentials. Missing, blank, whitespace-containing, non-ASCII and legacy `replace-locally` placeholder values fail before client creation; errors name the supported variables without showing their values. Validation deliberately avoids provider-specific key prefixes/lengths; the provider checks authenticity.
 
@@ -54,9 +54,9 @@ For optional dotenv support, copy the root `.env.example` to ignored `.env`, fil
 uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli multimodal --config results/m2-live-config.json
 ```
 
-[uv's dotenv support](https://docs.astral.sh/uv/concepts/configuration-files/#environment-variable-files) needs no Python dependency. Existing process variables take precedence, even if empty or invalid; unset a stale variable to use its file value. Plain `uv run` does not load `.env` unless `UV_ENV_FILE` is configured; `--no-env-file` disables loading. For Groq and Gemini, a project key loaded from the file takes precedence over an inherited standard fallback. Leave the commented project-key line in `.env.example` unset when using only the standard fallback. No private launcher or alias mapping is needed.
+[uv's dotenv support](https://docs.astral.sh/uv/concepts/configuration-files/#environment-variable-files) needs no Python dependency. Existing process variables take precedence, even if empty or invalid; unset a stale variable to use its file value. Plain `uv run` does not load `.env` unless `UV_ENV_FILE` is configured; `--no-env-file` disables loading. For Groq and Gemini, a project key loaded from the file takes precedence over an inherited standard fallback. Leave the commented project-key line in `.env.example` unset when using only the standard fallback.
 
-On Windows, restart the terminal and Codex after changing user environment variables so new processes inherit them. Alternatively, refresh the desired variable in the current shell without displaying it (the application itself uses portable process-environment lookup, not the Windows registry):
+On Windows, restart the terminal after changing user environment variables so new processes inherit them. Alternatively, refresh the desired variable in the current shell without displaying it (the application itself uses portable process-environment lookup, not the Windows registry):
 
 ```powershell
 $env:XAI_GROQ_API_KEY = [Environment]::GetEnvironmentVariable('XAI_GROQ_API_KEY', 'User')
@@ -94,4 +94,4 @@ Each run records configuration, provider profile, package/runtime and source ide
 - Consistency compares paired valid substantive original/irrelevant answers; pair coverage is always reported. It does not prove correctness.
 - Invalid-output rate combines invalid tokens, empty responses and truncation; refusals are counted separately. Zero denominators are unavailable with a reason.
 
-Full methodology, uncertainty estimation and richer perturbations remain M3/M4 work. The small synthetic sample and three repeated source images do not justify real-world generalization or a model ranking. See [M2 validation](m2-validation.md) for measured evidence and [ADR 0006](decisions/0006-multimodal-pilot.md) for design decisions.
+The small synthetic sample doesn't support real-world claims or a model ranking. See the [M2 results](m2-results.md), the [reliability metrics](reliability-metrics.md) and the [design decision](decisions/0006-multimodal-pilot.md).

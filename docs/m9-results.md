@@ -1,4 +1,4 @@
-# M9 live results
+# M9 results
 
 > **What M9 shows:** with the answer-first prompt, both providers completed all 100 planned cases over two sessions, and every held-out cell is above the 20-response reporting floor.
 > - **Answer first:** all 183 replies (Gemini 91, Groq 92) began with yes, no or unknown. In M8, none of Groq's image replies did.
@@ -6,9 +6,9 @@
 > - **Image-free controls:** every observed control was answered unknown, held out 36 / 36 for Gemini and 40 / 40 for Groq.
 > - **Paired difference:** on the 31 held-out images both providers answered, Gemini's accuracy was 0.13 higher (0.03–0.26). M9 is descriptive and not powered to rank the providers.
 >
-> Each provider used its single pre-registered resume, so M9 data collection is closed. Comparisons with M8 are exploratory. The owner cleared these results for publication on 2026-12-10. Raw model replies and journals stay private.
+> Each provider used its single pre-registered resume, so M9 data collection is closed. Comparisons with M8 are exploratory. Raw model replies and journals stay private.
 
-The owner approved the [M9 protocol](m9-protocol.md) as written in [#30](https://github.com/13husseinH/XAI-Vision/pull/30) (head `a307107`, merged as `f378762`). The runner support followed in [#31](https://github.com/13husseinH/XAI-Vision/pull/31), merged as `daa6f69`. The first sessions ran on 2026-12-08 and were reported in [#32](https://github.com/13husseinH/XAI-Vision/pull/32). The owner then authorized the single resume, which ran on 2026-12-10 UTC from the same commit, environment and journals. The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m9/analysis.json)
+The [M9 protocol](m9-protocol.md) was fixed before the run. The first sessions ran on 2026-12-08, and the single resume on 2026-12-10 (UTC), from the same commit (`daa6f69`), environment and journals. The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m9/analysis.json)
 
 | Provider | Session | UTC window | Attempted | Returned | Rate limits | Server errors | Why it ended |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -85,8 +85,8 @@ Groq's first-session image accuracy is close to the pooled estimate. Gemini's im
   2. After the pause, 3 attempts returned responses and 3 were server errors.
   3. Attempt 11 made it 8 operational failures in the last 20 attempts. That was the second trigger, which stopped Gemini at 06:37:16 UTC.
 - **Groq:**
-  - **Host stop:** Claude Code stopped the supervisor after attempt 38 because the workstation was low on memory. This was not a protocol stop. No request was in flight and no case was left claimed.
-  - **Deadline:** the owner chose to restart it as the same session. The restart, at 13:22:25 UTC, came after the 09:07:36 UTC deadline, so the supervisor stopped Groq without sending a request.
+  - **Host stop:** the coding tool hosting the supervisor stopped it after attempt 38 because the workstation was low on memory. This was not a protocol stop. No request was in flight and no case was left claimed.
+  - **Deadline:** the supervisor was restarted as the same session. The restart, at 13:22:25 UTC, came after the 09:07:36 UTC deadline, so the supervisor stopped Groq without sending a request.
 
 **Resumed sessions, 2026-12-10.** Both started more than 24 hours after their first session stopped. Both sent every pending case, no stop rule fired, and neither supervisor was interrupted or restarted.
 - **Gemini:** 89 attempts, with one server error (attempt 23).
@@ -97,7 +97,7 @@ Consumed cases were never retried or replaced. The 17 failed cases stay unobserv
 ## Interpretation and limitations
 
 - **The answer-first prompt did what it was designed to do.** Every reply began with an answer word, and every observed control was answered unknown. In M8, none of Groq's 31 image replies began with an answer word, and it answered "no" to all 50 controls. This comparison is exploratory: the runs differ in prompt, spacing and date.
-- **Answers depend on the image.** Both providers answered most held-out images correctly and answered unknown when the image was missing. That is sensitivity to visual evidence, not proof of how a model reasons.
+- **Answers depended on whether an image was supplied.** Both providers answered most held-out images correctly and answered unknown when the image was missing. The prompt told them to answer unknown if no image was provided, so the controls also measure instruction following. None of this shows how a model reasons.
 - **Errors lean one way (post hoc).** All 9 held-out image errors (Gemini 2, Groq 7) were "no" for a vessel labeled taller than wide. This breakdown was not pre-registered, isn't in `analysis.json` and rests on 9 cases.
 - **The provider difference is small-sample.** It rests on 31 pairs and 4 net cases. Its interval excludes zero, but M9 was not powered to rank the providers.
 - **Missing cases aren't random.** All 8 of Groq's rate limits were on image requests, and 8 of Gemini's 9 server errors came in its first session. Counting every unobserved held-out image as wrong gives 35 / 40 for Gemini and 27 / 40 for Groq.
@@ -120,8 +120,8 @@ Consumed cases were never retried or replaced. The 17 failed cases stay unobserv
 - **Pre-flight provider contact:** one `GET /models` per provider before each session, each listing the requested model. These were metadata calls, not inference, and don't count as attempts.
   - First sessions: 2026-12-08 06:04:12 UTC (Gemini) and 06:04:15 UTC (Groq).
   - Resumed sessions: 2026-12-10 04:45:36 UTC (Gemini) and 04:45:38 UTC (Groq).
-- **Billing:** the owner confirmed before the first sessions, and again before the resume, that neither the Gemini project nor the Groq account has a billing method.
-- **Free-tier limits:** the published pages didn't confirm them on 2026-12-08, and they weren't rechecked for the resume. The owner chose to proceed both times, relying on the protocol's rate-limit stop rules. Actual cost is unavailable, and expected cost is USD 0.
+- **Billing:** the project maintainer confirmed before the first sessions, and again before the resume, that neither the Gemini project nor the Groq account has a billing method.
+- **Free-tier limits:** the published pages didn't confirm them on 2026-12-08, and they weren't rechecked for the resume. Both sessions relied on the protocol's rate-limit stop rules. Actual cost is unavailable, and expected cost is USD 0.
 - **Journals:** one private journal per provider at `results/m9-v1/{gemini,groq}.sqlite`, with supervisor logs alongside.
   - The resume appended to the first-session journals. A comparison with copies made before the resume shows every first-session record unchanged.
   - Raw text, envelopes and journals stay private.

@@ -1,4 +1,4 @@
-# M8 live results
+# M8 results
 
 > **What M8 shows:** neither provider yields a usable accuracy estimate.
 > - **Gemini** was stopped by the protocol's operational-failure rule after 8 of 100 attempts. Six were server errors and one was a timeout, so it returned one response. Its estimates are unavailable or low-coverage.
@@ -6,9 +6,9 @@
 >   - **Images:** none of its 31 image responses began with yes, no or unknown, so the pre-registered parser scored every one invalid. Its 0% held-out image accuracy reflects reply format, not visual judgment.
 >   - **Image-free controls:** it answered "no" to all 50 instead of abstaining, so its abstention recall is 0 of 40 held-out controls.
 >
-> No paired comparison reached the 20-pair floor. The owner cleared these results for publication on 2026-12-10. Raw model replies and journals stay private.
+> No paired comparison reached the 20-pair floor. Raw model replies and journals stay private.
 
-The owner approved the [M8 protocol](m8-protocol.md) as written in [#27](https://github.com/13husseinH/XAI-Vision/pull/27) (head `b1005a0`, merged as `f5683e9`), and authorized this run on 2026-12-07 at `d319b46`, which added the runner support in [#28](https://github.com/13husseinH/XAI-Vision/pull/28). The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m8/analysis.json)
+The [M8 protocol](m8-protocol.md) was fixed before the run, which took place on 2026-12-07 from commit `d319b46`. The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m8/analysis.json)
 
 | Provider | UTC window | Planned / attempted | Returned | Rate limits | Server errors | Timeouts | Stop |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -65,7 +65,7 @@ This holds under both parsers. The provider difference is unresolved.
 2. The supervisor paused Gemini for 30 minutes, until 18:43:22 UTC.
 3. Attempt 8 started at 18:43:24 and returned another server error. The last five attempts were still all operational failures, so the rule fired a second time and stopped Gemini.
 
-The 92 unsent cases stay pending in the journal. Continuing Gemini needs the owner's decision and must not top up or replace the 8 consumed cases.
+The 92 unsent cases were never run.
 
 **Groq.**
 - It completed its plan. All 19 rate limits fell on image requests, 3 in development and 16 held out. No two were consecutive.
@@ -74,7 +74,7 @@ The 92 unsent cases stay pending in the journal. Continuing Gemini needs the own
 
 ## Failure-window decision
 
-On 2026-12-07 the owner confirmed the literal reading of the operational-failure rule: the 20-attempt window and the consecutive count are not reset after the 30-minute pause. The decision was recorded in [#28](https://github.com/13husseinH/XAI-Vision/pull/28) before this run, and the protocol text is unchanged.
+Before the run, the project maintainer confirmed the literal reading of the operational-failure rule: the 20-attempt window and the consecutive count are not reset after the 30-minute pause. The decision was recorded in [#28](https://github.com/13husseinH/XAI-Vision/pull/28) before this run, and the protocol text is unchanged.
 
 It decided Gemini's outcome. Attempt 8 fired the rule a second time only because the pre-pause failures stayed in the count. Had the count restarted after the pause, one server error wouldn't have triggered it, and Gemini would have continued.
 
@@ -95,7 +95,7 @@ It decided Gemini's outcome. Attempt 8 fired the rule a second time only because
 - **Pre-flight provider contact:**
   - One `GET /models` per provider, at 18:11:11 UTC (Gemini, 67 models) and 18:11:13 UTC (Groq, 11 models). Both listed the requested model.
   - These were metadata calls, not inference, and don't count as attempts.
-- **Billing:** on 2026-12-07 the owner confirmed that neither the Gemini project nor the Groq account has a billing method, and that both are free tier.
-- **Free-tier limits:** couldn't be confirmed from published pages. The owner chose to proceed and rely on the protocol's rate-limit stop rules. Actual cost is unavailable, and expected cost is USD 0.
+- **Billing:** on 2026-12-07 the project maintainer confirmed that neither the Gemini project nor the Groq account has a billing method, and that both are free tier.
+- **Free-tier limits:** couldn't be confirmed from published pages, so the run relied on the protocol's rate-limit stop rules. Actual cost is unavailable, and expected cost is USD 0.
 - **Journals:** one new private journal per provider at `results/m8-v1/{gemini,groq}.sqlite`, with supervisor logs alongside. Raw text, envelopes and journals stay private. The M5 and M7 journals were neither opened nor modified.
 - **Reproduction:** run `python -I scripts/analyze_m8.py results/m8-v1/gemini.sqlite results/m8-v1/groq.sqlite` from the checkout. It reproduces `assets/m8/analysis.json` once Windows line endings are converted to LF.

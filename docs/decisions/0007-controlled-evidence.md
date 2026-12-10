@@ -1,6 +1,6 @@
 # 0007 — Versioned controls and conservative answerability
 
-- Status: Accepted within authorized M3 implementation
+- Status: Accepted
 - Date: 2026-12-02
 - Related milestones: M3
 - Supersedes / superseded by: None; extends ADR 0006 without reinterpreting M2
@@ -23,4 +23,4 @@ Changing the M2 protocol would invalidate historical comparisons. Treating blur 
 
 ## Consequences
 
-The new protocol is broader but remains synthetic. Upper/lower location and semantic-content confounds are documented; equal area is not causal identification. The largest mask has only one valid control position. Exact translation search is intentionally bounded to 256x256 total pixel count. Provider response behavior and hidden preprocessing can differ. No learned-model claim follows from the pixel fixture. Two real configurations must complete the documented M3 validation before merge; historical M2 pilots cannot substitute for that requirement.
+The new protocol is broader but remains synthetic. Upper/lower location and semantic-content confounds are documented; equal area is not causal identification. The largest mask has only one valid control position. Exact translation search is intentionally bounded to 256x256 total pixel count. Provider response behavior and hidden preprocessing can differ. No learned-model claim follows from the pixel fixture. The protocol needed live runs on two real configurations, which the M2 pilots couldn't replace. Those are the [M3 results](../m3-results.md).

@@ -23,4 +23,4 @@ These tools provide reproducibility and meaningful checks without duplicate auth
 
 ## Consequences
 
-M0 verifies commands and platform compatibility. Targets expand only after validation. Use one CI secret-scanning path plus local staged scanning; private-repository platform security features are optional recommendations subject to availability and authorization. No tooling is installed by this documentation decision.
+M0 verifies commands and platform compatibility. Targets expand only after validation. Use one CI secret-scanning path plus local staged scanning; private-repository platform security features are optional recommendations subject to availability.

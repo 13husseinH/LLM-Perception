@@ -1,6 +1,6 @@
 # Scientific methodology
 
-This accepted specification defines the scientific populations and estimands. See the [M4 metric definitions and offline validation](m4-validation.md) for the implemented versions, tested populations and empirical limits.
+This page defines what XAI-Vision measures and how results should be read. [Reliability metrics](reliability-metrics.md) gives the implemented metric versions, and the [results history](results.md) covers the experiments so far.
 
 ## Purpose and limits
 
@@ -44,7 +44,7 @@ Record coordinate system, canonical image, geometric transforms, half-open box `
 
 Ordinary interventions occur in pixel space before normalization. Normalized tensor zero is not black: for ImageNet normalization it corresponds to RGB means (0.485, 0.456, 0.406). Explicit legacy model-view conditions remain separately identified. Do not clamp normalized noise as though it were raw [0,1] pixels.
 
-M1 corrects those legacy defects: interventions use float32 RGB [0,1] model-view pixels before normalization, seeded PCG64 noise around the global view-channel mean, signed fixed-target deltas, half-open boxes and an unsmoothed coverage-mean display on a fixed [-1,1] scale. The HTTP `importance` field alone retains explicitly labeled legacy positive-drop semantics; use `signed_delta`. [M1 experiments](m1-experiments.md) specifies preprocessing, seeds, file formats and migration.
+Classifier interventions use float32 RGB [0,1] model-view pixels before normalization, seeded PCG64 noise around the global view-channel mean, signed fixed-target deltas, half-open boxes and an unsmoothed coverage-mean display on a fixed [-1,1] scale. The HTTP `importance` field alone retains explicitly labeled legacy positive-drop semantics; use `signed_delta`. The [classifier guide](classifier-experiments.md) specifies preprocessing, seeds and file formats.
 
 The displayed heatmap is H(p) = sum(delta_R for tested regions R containing p) / count(R containing p), zero when uncovered. Alpha is 0.85 * abs(H); positive is red, negative blue. A visible legend uses probability units. Regions of different sizes overlap: this is a summary of region interventions, not unique per-pixel attribution or an independently validated explanation.
 
@@ -60,7 +60,7 @@ Masking a region does not automatically make a question unanswerable: residual s
 
 For each sample/condition record answerability, allowed answers where answerable, abstention policy where unanswerable, evidence/provenance, and annotation confidence/adjudication state. Unknown annotation status is not unanswerable. After evidence removal, rewarding only the original answer may reward guessing.
 
-M3 implements these controls in `controlled-evidence-1.0`: masks and changed support are persisted, equal-shape controls avoid evidence, and two opaque-removal areas are reported separately. Blur/noise/segmentation have uncertain answerability and remain outside answerability-dependent denominators, including abstention precision. They remain in coverage/outcome counts, with explicit exclusion counts. Counterfactuals have known altered answers and unchanged pixels outside evidence. See [M3 protocol details and remaining confounds](m3-experiments.md).
+The `controlled-evidence-1.0` protocol implements these controls: masks and changed support are persisted, equal-shape controls avoid evidence, and two opaque-removal areas are reported separately. Blur/noise/segmentation have uncertain answerability and remain outside answerability-dependent denominators, including abstention precision. They remain in coverage/outcome counts, with explicit exclusion counts. Counterfactuals have known altered answers and unchanged pixels outside evidence. See the [protocol details and remaining confounds](controlled-evidence.md).
 
 ## Generative observations and normalization
 
