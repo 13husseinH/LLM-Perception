@@ -27,6 +27,9 @@
 - Record the M9 first-session live run in `docs/m9-live-results.md`:
   - **Groq:** every reply began with an answer word, and it abstained on every observed image-free control. Its estimates are low-coverage, because its first session ended at the deadline after 38 attempts.
   - **Gemini:** stopped by the operational-failure rule after 11 attempts.
+- Record the final M9 results in `docs/m9-live-results.md`, after the single pre-registered resume. Both providers finished all 100 cases:
+  - **Replies:** every reply began with an answer word, and every observed image-free control was answered unknown.
+  - **Held-out image accuracy:** 35 / 37 for Gemini and 27 / 34 for Groq.
 
 ## 0.3.0rc1 (private candidate)
 
