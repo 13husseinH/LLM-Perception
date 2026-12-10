@@ -6,7 +6,7 @@
 > - **Image-free controls:** every observed control was answered unknown, held out 36 / 36 for Gemini and 40 / 40 for Groq.
 > - **Paired difference:** on the 31 held-out images both providers answered, Gemini's accuracy was 0.13 higher (0.03–0.26). M9 is descriptive and not powered to rank the providers.
 >
-> Each provider used its single pre-registered resume, so M9 data collection is closed. Comparisons with M8 are exploratory. These results are private, and publication was not requested.
+> Each provider used its single pre-registered resume, so M9 data collection is closed. Comparisons with M8 are exploratory. The owner cleared these results for publication on 2026-12-10. Raw model replies and journals stay private.
 
 The owner approved the [M9 protocol](m9-protocol.md) as written in [#30](https://github.com/13husseinH/XAI-Vision/pull/30) (head `a307107`, merged as `f378762`). The runner support followed in [#31](https://github.com/13husseinH/XAI-Vision/pull/31), merged as `daa6f69`. The first sessions ran on 2026-12-08 and were reported in [#32](https://github.com/13husseinH/XAI-Vision/pull/32). The owner then authorized the single resume, which ran on 2026-12-10 UTC from the same commit, environment and journals. The protocol, parsers and stop rules ran unchanged. [Analysis output](assets/m9/analysis.json)
 

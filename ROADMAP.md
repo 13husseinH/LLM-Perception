@@ -32,7 +32,7 @@ Maintain milestone checkboxes and one concise active handoff, not a work transcr
 
 ### Active handoff
 
-M7 is complete and was squash-merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23) on 2026-12-06. It prepared private candidate `0.3.0rc1`. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux, and all eight M5 export files matched exactly on regeneration. The approved live protocol ran at `ceae587`. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. These runs validate the live pipeline, not model accuracy. Strict scores reflect answer formatting and truncation, and image-free abstention may be under-counted. The results stay private. Tagging, releasing, publishing results and changing repository visibility each require separate authorization. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
+M7 is complete and was squash-merged in [#23](https://github.com/13husseinH/XAI-Vision/pull/23) on 2026-12-06. It prepared private candidate `0.3.0rc1`. The same wheel and sdist passed clean installation and offline CLI checks on Windows and Linux, and all eight M5 export files matched exactly on regeneration. The approved live protocol ran at `ceae587`. It made all 200 planned attempts with no retries and a USD 0 budget, and no stop condition fired. These runs validate the live pipeline, not model accuracy. Strict scores reflect answer formatting and truncation, and image-free abstention may be under-counted. Tagging, releasing and changing repository visibility each require separate authorization. [Candidate evidence](docs/m7-candidate.md) · [Live protocol](docs/m7-live-protocol.md) · [Live results](docs/m7-live-results.md)
 
 M8 was authorized on 2026-12-06 as a pre-registration and implementation milestone. The owner approved the [M8 protocol](docs/m8-protocol.md) as written in [#27](https://github.com/13husseinH/XAI-Vision/pull/27) (head `b1005a0`), which was squash-merged as `f5683e9`. It covers:
 - the primary parser `leading-answer-1.0`, with strict `bounded-token-1.0` kept as a secondary metric;
@@ -53,7 +53,7 @@ The owner then confirmed that neither the Gemini project nor the Groq account ha
 
 Results [#29](https://github.com/13husseinH/XAI-Vision/pull/29) were merged as `50d89b2`, with the protocol's status line updated to record its approval at `b1005a0`.
 
-On 2026-12-08 the owner authorized one resume of Gemini's 92 pending cases. No request was sent, and preflight wasn't run. The protocol says only that "continuing needs the owner's decision". Read against the Gemini journal without contacting the provider, the supervisor still reports the second operational-failure trigger, and the 150-minute deadline from the first request on 2026-12-07 has passed. Either rule stops Gemini before any request. Resuming would need an owner decision that changes how those rules apply. The run worktree `../XAI-Vision-m8-live` stays at `d319b46`. Results stay private.
+On 2026-12-08 the owner authorized one resume of Gemini's 92 pending cases. No request was sent, and preflight wasn't run. The protocol says only that "continuing needs the owner's decision". Read against the Gemini journal without contacting the provider, the supervisor still reports the second operational-failure trigger, and the 150-minute deadline from the first request on 2026-12-07 has passed. Either rule stops Gemini before any request. Resuming would need an owner decision that changes how those rules apply. The run worktree `../XAI-Vision-m8-live` stays at `d319b46`.
 
 M9 was authorized on 2026-12-08 as a pre-registration and implementation milestone only, with no provider calls or merge. The draft [M9 protocol](docs/m9-protocol.md) tests an answer-first prompt with an explicit missing-image instruction. It keeps the M8 parser, models, token limit, timeout, budget and stop rules, and proposes 15-second request spacing and one pre-registered resume after certain stops. The prompt is implemented behind `--prompt-version answer-first-1.0`.
 
@@ -81,9 +81,13 @@ The owner then authorized the single pre-registered resume for both providers an
 - **Controls:** held-out abstention recall is 36 / 36 for Gemini and 40 / 40 for Groq.
 - **Paired:** Gemini minus Groq on held-out images is +0.13 (0.03–0.26) over 31 pairs. M9 is descriptive and not powered to rank the providers.
 
-M9 is complete and its data collection is closed: the resume is used, and more data would need a new protocol. The final results are in [#33](https://github.com/13husseinH/XAI-Vision/pull/33). Publishing them and starting another milestone each need the owner's decision. Results stay private.
+M9 is complete and its data collection is closed: the resume is used, and more data would need a new protocol. The final results are in [#33](https://github.com/13husseinH/XAI-Vision/pull/33). Starting another milestone needs the owner's decision.
 
-On 2026-12-10 the owner asked for a pre-publication cleanup, batch 1, on branch `docs/pre-publish-cleanup`: a full-history secret scan, the README rewrite, and updates to `SECURITY.md` and `CONTRIBUTING.md`. The README's three images are still TODO placeholders. Changing the repository's visibility is not authorized.
+On 2026-12-10 the owner asked for a pre-publication cleanup in [#34](https://github.com/13husseinH/XAI-Vision/pull/34):
+- **Batch 1:** a full-history secret scan, the README rewrite, and updates to `SECURITY.md` and `CONTRIBUTING.md`.
+- **Batch 2:** a scan of past GitHub Actions logs, and clearing the M7, M8 and M9 results for publication. Raw model replies and journals stay private.
+
+The README's three images are still TODO placeholders. Changing the repository's visibility is not authorized.
 
 ## Shared delivery requirements
 
@@ -238,7 +242,7 @@ Tasks:
 
 **Objective/scope:** credible installable release and empirical evidence. Dependency: M6 and approved experiment resources. Components: release artifacts, packaging, reports, support matrix and optional CPU container.
 
-- [x] Freeze/run release protocol on approved real models; publish actual results, uncertainty, limitations and provenance when publication is authorized. The [frozen protocol](docs/m7-live-protocol.md) ran on 2026-12-06 and [validated the live pipeline](docs/m7-live-results.md), not model accuracy. Publication has not been authorized, so the results stay private.
+- [x] Freeze/run release protocol on approved real models; publish actual results, uncertainty, limitations and provenance when publication is authorized. The [frozen protocol](docs/m7-live-protocol.md) ran on 2026-12-06 and [validated the live pipeline](docs/m7-live-results.md), not model accuracy. The owner cleared the results for publication on 2026-12-10.
 - [x] Audit rights/notices, sensitive artifacts, dependencies and security boundaries.
 - [x] Validate clean Windows/Linux package install, built-package CLI and documented examples.
 - [x] Finalize platform/model validation matrix and measured performance/resource guidance.
