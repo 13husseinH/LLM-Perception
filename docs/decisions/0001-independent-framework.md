@@ -1,26 +1,11 @@
-# 0001 — Independent framework with selective upstream reuse
+# 0001: Independent framework
 
-- Status: Accepted
-- Date: 2026-11-27
-- Related milestones: M0 onward
-- Supersedes / superseded by: None
+Accepted, 2026-11-27
 
-## Context
+**Context.** [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) supports many multimodal benchmarks, but has more dependencies and assumptions than XAI-Vision needs.
 
-VLMEvalKit offers broad multimodal evaluation support, but its dependency footprint, dataset coupling, import behavior, and execution assumptions exceed XAI-Vision's needs.
+**Decision.** Keep XAI-Vision independent. Use VLMEvalKit only as a reference. Adapted source needs a clear reason, a record of its origin and license compliance.
 
-## Decision
+**Alternatives.** Fork VLMEvalKit, depend on it, or copy major parts.
 
-Keep XAI-Vision independent. Treat VLMEvalKit as a read-only reference. Permit narrowly justified source adaptation with provenance and license compliance. Prefer artifact interoperability over runtime coupling.
-
-## Alternatives considered
-
-Fork VLMEvalKit; depend directly on its package; copy major subsystems.
-
-## Rationale
-
-Controlled visual-evidence testing is the differentiator. Independence keeps scientific semantics, security boundaries, and resource requirements manageable.
-
-## Consequences
-
-We maintain a small adapter/runner layer. Adapted code requires notices and exact upstream tracking. A future runtime integration requires an approved superseding decision, not accidental dependency growth. MIT project licensing does not relicense Apache-2.0 portions; dataset and weight rights are separate.
+**Consequences.** XAI-Vision maintains its own small set of adapters and runners. A runtime dependency on VLMEvalKit would need a new decision. The MIT license doesn't relicense adapted code, datasets or model weights.

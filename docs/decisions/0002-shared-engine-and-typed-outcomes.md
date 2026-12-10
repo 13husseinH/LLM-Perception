@@ -1,26 +1,11 @@
-# 0002 — Shared engine with distinct classifier and generative contracts
+# 0002: Separate classifier and generative results
 
-- Status: Accepted
-- Date: 2026-11-27
-- Related milestones: M1 onward
-- Supersedes / superseded by: None
+Accepted, 2026-11-27
 
-## Context
+**Context.** Classifiers return probabilities and generative models return text. The original service also mixed inference, scoring and display.
 
-The current service combines inference, scoring, rendering, and API preparation. Classifiers and generative models expose fundamentally different outputs.
+**Decision.** Move scoring into a package shared by the command line and API. Use separate record types for classifier results, generated replies and failures.
 
-## Decision
+**Alternatives.** Keep extending the service, use one "confidence" field for all models, or score separately in the web app and command line.
 
-Separate the engine from API/frontend. Use distinct classifier and generative observations, normalized answer outcomes, and operational failures. CLI and API call the same engine.
-
-## Alternatives considered
-
-Extend the current service indefinitely; use a universal confidence field; maintain separate web and CLI evaluation implementations.
-
-## Rationale
-
-Shared logic supports reproducibility and testing. Typed outcomes prevent fabricated confidence, failure-as-answer behavior, and duplicated metrics.
-
-## Consequences
-
-M1 requires a controlled refactor with compatibility wrappers. Task-specific strategies remain necessary; common orchestration does not imply identical output semantics.
+**Consequences.** A failed request can't be mistaken for an answer. Each model type needs its own experiment code. The existing web API is kept through wrappers.

@@ -1,26 +1,11 @@
-# 0004 — Locked environments and a small shared quality toolchain
+# 0004: Locked tooling
 
-- Status: Accepted
-- Date: 2026-11-27
-- Related milestones: M0
-- Supersedes / superseded by: None
+Accepted, 2026-11-27
 
-## Context
+**Context.** Python dependencies were not locked and there were no automated quality checks.
 
-Python dependencies lack a transitive lock, frontend dependencies are tracked, and project quality checks are absent.
+**Decision.** Use uv and npm with lockfiles. Check code with Ruff, mypy, pytest, ESLint, Prettier, Vitest and Gitleaks. Support Python 3.12 and Node 22.
 
-## Decision
+**Alternatives.** A requirements file, Poetry, several Python formatters, or another JavaScript package manager.
 
-Use pyproject.toml and uv.lock; retain npm and package-lock.json. Use Ruff, mypy, pytest/coverage, ESLint, Prettier, Vitest, and pre-commit with Gitleaks. Initial validation targets are CPython 3.12 and Node 22, with compatible patch versions verified in M0.
-
-## Alternatives considered
-
-Requirements-only management; Poetry; overlapping Python formatters; JavaScript package-manager migration.
-
-## Rationale
-
-These tools provide reproducibility and meaningful checks without duplicate authorities or unnecessary migrations. Local/CI settings share authoritative configuration.
-
-## Consequences
-
-M0 verifies commands and platform compatibility. Targets expand only after validation. Use one CI secret-scanning path plus local staged scanning; private-repository platform security features are optional recommendations subject to availability and authorization. No tooling is installed by this documentation decision.
+**Consequences.** Local and CI checks share the same configuration. New platforms are supported only after testing. One secret scanner runs before commits and in CI.
