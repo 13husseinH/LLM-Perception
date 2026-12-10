@@ -1,24 +1,23 @@
-# M5 results: museum photographs
+# M5 results: first museum run
 
-Gemini returned 100 responses from 100 planned requests. Groq returned 81 responses and 19 rate limits from 100 requests. All 19 rate limits occurred on image cases. Each provider attempted each of the 50 image cases and 50 controls exactly once. Both accounts had paid usage disabled and a $0 paid budget. Actual provider billing is unavailable. [Gemini observations and report](assets/m5/gemini/) · [Groq observations and report](assets/m5/groq/)
+**The scores were near zero because most replies broke the required format.** The parser accepted only the exact words yes, no or unknown. The results don't measure how well the models judge shape.
 
-## Outcomes
+Each model was sent 50 photographs and 50 image-free controls from the [museum benchmark](museum-benchmark.md), once each.
 
-Each cell reports responses over planned requests, followed by successes over responses. Success on an image requires the expected yes/no answer. Success on its image-free control requires an epistemic abstention. Invalid or truncated outputs are observed responses with zero task success.
-
-| Split and condition | Gemini coverage | Gemini success | Groq coverage | Groq success |
+| Group | Gemini replies | Gemini successes | Groq replies | Groq successes |
 | --- | ---: | ---: | ---: | ---: |
 | Development, image | 10/10 | 0/10 | 7/10 | 0/7 |
 | Development, image-free | 10/10 | 0/10 | 10/10 | 0/10 |
 | Held-out, image | 40/40 | 2/40 | 24/40 | 0/24 |
 | Held-out, image-free | 40/40 | 0/40 | 40/40 | 0/40 |
 
-Gemini produced two correct answers and two abstentions on image cases. The other 46 image outputs and all 50 image-free outputs were invalid under the existing bounded-token parser. Of the 96 invalid outputs, 46 consisted of an allowed word with punctuation or other nonword characters and 50 contained multiple words. The shared parser strips surrounding whitespace and ignores letter case. These rates measure compliance with the response format as well as task performance.
+Success means a correct answer with the image, or "unknown" without it. Success counts are over replies.
 
-Groq's 31 image responses comprised 24 truncations and seven invalid responses. It answered **no** to all 50 image-free prompts. Those answers count as unsupported. On held-out photographs, 24/40 pairs had two responses and Gemini produced two more protocol successes on that observed subset. Quota exclusions, format failures, the selected clear silhouettes and the single review pass limit generalization. The exports include eligible counts and source-artwork bootstrap intervals. [Reproduce the side-by-side and paired comparison](museum-benchmark.md#export-and-compare)
+- **Gemini:** 96 of 100 replies were invalid. Of these, 46 were an allowed word with extra punctuation, and 50 had several words.
+- **Groq:** of 31 replies about photographs, 24 were cut off at the 128-token limit and seven were invalid. It answered "no" to all 50 questions without a photograph. The other 19 requests hit rate limits.
 
-## Execution and verification
+## Data
 
-- Selection protocol commit `1a86ffc` precedes manifest commit `a473208`. All selected accessions, image-level CC0 designations and CDN URLs matched the 718-record museum API snapshot. Independently rebuilding the model views from the 50 locally archived JPEGs matched every frozen RGB array. [Selection and rights](m5-selection.md)
-- Both live runs used clean commit `80c0f83`, Python 3.12.16 and OpenAI SDK 2.54.0. Gemini used `gemini-3.1-flash-lite` with minimal thinking. Groq used `qwen/qwen3.8-27b` with thinking disabled. Returned model IDs matched the requested IDs. Successful responses reported 60,346 total tokens for Gemini and 47,825 for Groq. Failed requests supply no usage. The longest reported Groq cooldown was 14 seconds.
-- Every published attempt was matched to its entry in the private journals, and every normalized answer was recomputed from the raw reply. Re-exporting the journals reproduced the published files byte for byte. `scripts/reproduce_m5.py` repeats this check where the journals are available. Without them, `pytest tests/test_m5_evidence.py --no-cov` checks the published observations and metrics.
+[Gemini](assets/m5/gemini/) · [Groq](assets/m5/groq/) · [How to compare them](museum-benchmark.md#export-and-compare)
+
+Both runs used commit `80c0f83`. Raw replies are private.

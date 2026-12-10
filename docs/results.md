@@ -1,39 +1,30 @@
-# Project status and results
+# Results
 
-XAI-Vision is pre-release software (`0.3.0rc1`). The classifier engine, synthetic experiments, museum benchmark and dashboard all work locally. Data collection for the latest experiment, M9, is closed, and no further run is scheduled.
+Each experiment has a number. M1 tested classifiers, M2 to M4 used synthetic scenes, and M5 onward used museum photographs. M0 and M6 were software work only.
 
-Experiments are numbered by project stage. M0 and M6 added tooling and the dashboard, so they have no results to report. M4 reanalyzed the M3 data.
+| Experiment | Result |
+| --- | --- |
+| [M9](m9-results.md): answer-first prompt | Held-out accuracy was 35 of 37 for Gemini and 27 of 34 for Groq. Every reply without a photograph was "unknown". |
+| [M8](m8-results.md): new parser, longer replies | No usable accuracy estimate. Provider failures stopped Gemini after 8 requests. None of Groq's image replies began with an answer. |
+| [M7](m7-results.md): first pre-registered live run | All 200 requests ran as planned. Scores reflected reply format, not visual judgment. |
+| [M5](m5-results.md): first museum run | Scores were near zero because most replies broke the one-word format or were cut off. |
+| [M4](reliability-metrics.md): reanalysis of M3 | Only 41 requests could be compared across both models. |
+| [M3](m3-results.md): ten kinds of evidence change | Without an image, Gemini answered 12 of 12 questions and Groq abstained on 12 of 12. |
+| [M2](m2-results.md): synthetic pilot | Gemini got 36 of 36 answerable questions right, but also answered all 12 without an image. Groq abstained on all 22 unanswerable questions it replied to. |
+| [M1](classifier-experiments.md#recorded-example): classifier masking | Masks moved the test model's prediction where expected. ResNet18 also responded to masks. |
 
-## Results history
+"Gemini" is `gemini-3.1-flash-lite`. "Groq" is `qwen/qwen3.8-27b`, served by Groq. Prompts, scoring and dates differ between experiments, so their numbers are not directly comparable.
 
-| Stage | Question | Outcome |
-| --- | --- | --- |
-| [M1](classifier-experiments.md#recorded-example) | Do region masks move a classifier's prediction where expected? | Yes for a test model built to depend on one region. ResNet18 also responded to masks, but labeled the abstract scene "nematode": sensitivity is not accuracy. |
-| [M2](m2-results.md) | Do multimodal models abstain when the evidence is removed? | On synthetic scenes, Gemini got 36 of 36 answerable questions right, but also answered all 12 sent without an image. Groq abstained on all 22 unanswerable questions it replied to. |
-| [M3](m3-results.md) | Does that hold with more kinds of masking and matched controls? | The image-free pattern repeated: Gemini answered 12 of 12 and Groq abstained on 12 of 12. Groq lost 59 of 120 main requests to rate limits. |
-| [M4](reliability-metrics.md) | Can M3 support a comparison between the models? | No. Only 41 requests had a known answer and a reply from both models, too selective a set for a ranking. |
-| [M5](m5-results.md) | Can the models judge the shape of vessels in real photographs? | Not answered. Most replies broke the strict one-word format or were cut off, so scores were near zero. |
-| [M7](m7-results.md) | Does the full protocol run as registered against live providers? | Yes: all 200 requests were sent once. The scores again measured reply format, not visual judgment. |
-| [M8](m8-results.md) | Do a more tolerant parser and a higher token limit fix the scoring? | No usable accuracy estimate. Server errors and a timeout stopped Gemini early, and none of Groq's image replies began with an answer. |
-| [M9](m9-results.md) | Does asking for the answer first make replies scorable? | All 183 replies began with an answer. Held-out accuracy was 35 of 37 for Gemini and 27 of 34 for Groq. Every control reply was "unknown". |
+## Limitations
 
-The models, prompts, parsers and dates differ between stages, so compare numbers across rows with care. M9 was not powered to rank the two models.
+- **Behavior, not reasoning.** The tests show how answers change with the image, not how a model reaches them.
+- **Narrow task.** The museum benchmark asks one question about 50 photographs chosen for clear outlines. It doesn't measure general accuracy.
+- **Unchecked labels.** An AI coding assistant labeled the photographs in a single pass. No person has independently checked them.
+- **Instruction following.** The M9 prompt told the models to answer "unknown" if no image was provided. Those scores partly measure whether they followed that instruction.
+- **Missing replies.** Accuracy counts only the replies received. Failed requests were not retried. If every missing held-out image reply in M9 counted as wrong, the scores would be 35 of 40 and 27 of 40.
+- **Small samples.** Each museum question was asked once per run. The results don't support ranking the models.
+- **M8 and M9 differ in more than the prompt.** Request spacing and dates also changed, so the improvement can't be credited to the prompt alone.
 
-## Pre-registered protocols
+## Data
 
-The rules for selecting the museum photographs were fixed before any were chosen. From M7 on, each run's prompt, scoring and stopping rules were fixed before its first request.
-
-- [Museum photograph selection](m5-selection.md)
-- [M7 protocol](m7-protocol.md)
-- [M8 protocol](m8-protocol.md)
-- [M9 protocol](m9-protocol.md)
-
-## What is published
-
-The repository contains the benchmark inputs, the analysis code, and normalized observations or summary results for each live experiment. Raw museum replies and run journals are kept private. The published files are enough to recompute the M3 and M5 metrics and M7's primary estimates. Recomputing M7's exploratory table, M8 or M9 requires the private journals.
-
-## Open questions
-
-- The photograph labels need an independent human check.
-- The benchmark has one question type, and each case was asked once per run. Repeated requests and more varied questions would be needed for broader claims.
-- The OpenAI and Anthropic adapters have not been run against the live services.
+The repository includes the benchmark inputs, analysis code and published results. Raw museum replies are private. The M3 and M5 metrics and M7's primary estimates can be recomputed from the published files. M7's exploratory table, M8 and M9 need the private replies.

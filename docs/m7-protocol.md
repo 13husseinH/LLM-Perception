@@ -1,17 +1,17 @@
 # M7 pre-registered protocol
 
-**Pre-registered on 2026-12-06.** The text was frozen in commit `ceae587` at 18:00 UTC, and the first request was sent at 18:40 UTC. [M7 results](m7-results.md)
+Fixed in commit `ceae587` at 18:00 UTC on 2026-12-06, 40 minutes before the first request. [Results](m7-results.md)
 
-Since then, only the title, introduction, links and notes about approving the run have been edited. The inputs, settings, stop rules and analysis are unchanged. The frozen commit belongs to [pull request #23](https://github.com/13husseinH/XAI-Vision/pull/23), which was squash-merged after the run, so `main` received the [earlier text](https://github.com/13husseinH/XAI-Vision/blob/583e4ae/docs/m7-live-protocol.md) and the results together.
+The rules are unchanged from that [text](https://github.com/13husseinH/XAI-Vision/blob/583e4ae/docs/m7-live-protocol.md). It was merged into `main` together with the results, so the history of `main` alone doesn't show the order. [Pull request #23](https://github.com/13husseinH/XAI-Vision/pull/23) does.
 
-M7 sends the frozen M5 request plan to each model again, as a fresh run on free-tier accounts with paid usage disabled.
+M7 sends the [M5](m5-results.md) requests to each model again, as a new run.
 
 | Provider | Exact requested model | Thinking | Images | Image-free controls | Maximum attempts | Estimated paid cost | Maximum paid cost |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Gemini | `gemini-3.1-flash-lite` | minimal | 50 | 50 | 100 | USD 0 | USD 0 |
 | Groq | `qwen/qwen3.8-27b` | none | 50 | 50 | 100 | USD 0 | USD 0 |
 
-The total cap is 200 requests and USD 0, conditional on both approved accounts actually enforcing free-tier-only use at execution. M5 recorded 60,346 Gemini tokens and 47,825 Groq tokens on returned responses. Failed attempts had no reported usage. These historical totals provide scale, not a price quote or proof of current entitlement. Verify model availability and account billing settings before starting. Stop for review if either model or free-tier access is unavailable. Substitutions need a revised protocol.
+The total cap is 200 requests and USD 0, conditional on both approved accounts actually enforcing free-tier-only use at execution. Verify model availability and account billing settings before starting. Stop for review if either model or free-tier access is unavailable. Substitutions need a revised protocol.
 
 ## Inputs and execution
 

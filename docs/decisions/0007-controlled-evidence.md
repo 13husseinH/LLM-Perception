@@ -1,26 +1,16 @@
-# 0007 — Versioned controls and conservative answerability
+# 0007: Controlled evidence
 
-- Status: Accepted
-- Date: 2026-12-02
-- Related milestones: M3
-- Supersedes / superseded by: None; extends ADR 0006 without reinterpreting M2
+Accepted, 2026-12-02. Extends [0006](0006-multimodal-pilot.md).
 
-## Context
+**Context.** The pilot had only one kind of mask. Earlier inputs and metrics had to stay comparable.
 
-M2 supplies a complete synthetic experiment but only fixed panel controls. M3 requires richer interventions, explicit evidence status, area strata and provider breadth. Historical inputs and metrics must remain interpretable.
+**Decision.**
 
-## Decision
+- Add `controlled-evidence-1.0` as a new protocol and leave the pilot's unchanged.
+- Add blur, noise, segmentation and a second mask size. Give each gray evidence mask a control of the same shape.
+- Record answerability as uncertain when a change may leave evidence visible. Exclude those cases from accuracy and abstention rates.
+- Use Anthropic's own SDK for its models.
 
-Add `controlled-evidence-1.0` alongside the unchanged M2 generation path. Use reusable binary support operations, equal-shape translations without clipping/forbidden overlap, two opaque-removal areas, blur, additive pixel noise, target segmentation and constructed counterfactuals. Preserve exact masks, parameters and post-PNG changed support.
+**Alternatives.** Change the pilot protocol, treat blur and segmentation as fully removing the evidence, or mask random pixels. These would break comparisons, assume unknown answers or change the mask's shape.
 
-Evidence can be retained, removed, uncertain or deterministically altered. Unknown answerability is null, never false. Blur/noise and target silhouettes may leak answers; retain those responses but exclude them from answerability-dependent denominators. Record exclusions and fixed intended-area strata with aggregate metric version 1.1. Counterfactual changes stay inside the evidence region and carry a new known answer and pair identity.
-
-Use the official optional Anthropic SDK with native Messages payloads, an explicit Haiku 4.5 snapshot, disabled thinking and bounded generation. Share transport failure/retry contracts with existing profiles. Reuse M2 Google compatibility. No native Google SDK, GPU environment or generic URL dispatch is needed.
-
-## Alternatives considered
-
-Changing the M2 protocol would invalidate historical comparisons. Treating blur or segmentation as fully removed evidence would assign unsupported ground truth. Random independent pixels would match area while changing geometry; translated masks preserve shape. A generic hosted endpoint would expand credential and capability boundaries unnecessarily.
-
-## Consequences
-
-The new protocol is broader but remains synthetic. Upper/lower location and semantic-content confounds are documented; equal area is not causal identification. The largest mask has only one valid control position. Exact translation search is intentionally bounded to 256x256 total pixel count. Provider response behavior and hidden preprocessing can differ. No learned-model claim follows from the pixel fixture. The protocol needed live runs on two real configurations, which the M2 pilots couldn't replace. Those are the [M3 results](../m3-results.md).
+**Consequences.** The scenes are still synthetic. Control masks still differ in position and content, and the largest has only one possible position.

@@ -1,55 +1,51 @@
-# Museum vessel benchmark
+# Museum benchmark
 
-Each of the 50 photographs has two planned observations per model. The original asks whether the visible vessel is taller than it is wide. The same prompt without the photograph calls for an abstention. Ten photographs form the development split and 40 form the held-out split. Each split contains equal numbers of tall and wide vessels.
+The benchmark has 50 photographs of vessels from the Cleveland Museum of Art. For each one, the model is asked whether the vessel is taller than it is wide, once with the photograph and once without. Without it, the expected answer is "unknown".
 
-The benchmark has been used in [M5](m5-results.md), [M7](m7-results.md), [M8](m8-results.md) and [M9](m9-results.md). The default prompt, token limit and timeout are those of M5 and M7. M8 and M9 set the options recorded in their protocols.
+Ten photographs are for development and 40 are held out. Each group has equal numbers of tall and wide vessels.
 
-## Reproduce a run offline
-
-From the repository root, use the locked environment. The manifest and the 50 exact model views are in the checkout. The first command stops after three mock requests. The second resumes the same journal. Running it again after completion issues zero additional requests.
+## Run offline
 
 ```text
-uv run --locked python -m xai_vision.cli benchmark --manifest benchmarks/cma-vessel-v1/manifest.json --database results/m5-demo.sqlite --max-new 3
-uv run --locked python -m xai_vision.cli benchmark --manifest benchmarks/cma-vessel-v1/manifest.json --database results/m5-demo.sqlite
-uv run --locked python -m xai_vision.cli benchmark-export --database results/m5-demo.sqlite --output results/m5-demo-export
+uv run --locked python -m xai_vision.cli benchmark --manifest benchmarks/cma-vessel-v1/manifest.json --database results/demo.sqlite
+uv run --locked python -m xai_vision.cli benchmark-export --database results/demo.sqlite --output results/demo-export
 ```
 
-The default adapter is the always-abstain fixture. To run a fresh offline repetition, give it a new journal path and `--replicate 1`. Observation IDs include the replicate. The 50 image-free observations share a request fingerprint because their wire inputs are identical. Each has its own sample ID, observation ID and execution attempt.
+This uses a test model that always abstains. If a run is interrupted, repeat the first command to continue it.
 
-## Provenance and review
+## Run with a provider
 
-Selection rules were committed at `1a86ffc`. The manifest and views were frozen at `a473208`. The audit records all 718 candidate IDs in the prespecified hash order. The 25th wide vessel filled the second quota at position 233. A single visual review by an AI coding assistant inspected the model views and estimated axis-aligned silhouette boxes. There was no independent human annotation pass. Coordinates are fractions of the padded 256-pixel canvas in left, top, right, bottom order. Labels describe visible proportions in this view. The selection excludes ambiguous silhouettes. [Selection protocol](m5-selection.md) · [Manifest and item-level provenance](../benchmarks/cma-vessel-v1/manifest.json) · [Candidate order](../benchmarks/cma-vessel-v1/candidate-order.csv)
-
-The Cleveland Museum of Art designated each selected record and its web photograph CC0. The manifest credits the museum and records the accession, artwork page, original URL and both SHA-256 digests. The checked-in PNGs are resized, padded derivatives. Originals are archived locally as `data/m5-originals/<artwork ID>.jpg`. A fresh checkout includes the complete inference inputs. To audit original bytes separately, obtain the listed JPEGs from the museum and run the following command. [Museum open-access policy](https://www.clevelandart.org/open-access-api) · [Usage terms](https://www.clevelandart.org/terms-and-conditions)
+Set up a [provider key](multimodal-experiments.md#external-providers), and check that your account can't be charged. Then:
 
 ```text
-uv run --locked python scripts/verify_m5_sources.py --originals data/m5-originals
+uv run --env-file .env --locked --extra multimodal python -m xai_vision.cli benchmark --manifest benchmarks/cma-vessel-v1/manifest.json --database results/gemini.sqlite --provider gemini --confirm-free-tier
 ```
 
-The verifier checks each source hash, reconstructs each view from its original, and compares decoded RGB arrays. The loader independently checks the manifest, selection order and PNG hashes before inference. The manifest SHA-256 is `4eacfc151110a37cba2e5c13aa9a93d54bfac68828402e4d4bc0bf257ec12d9b`.
+Use `--provider groq` for Groq. This sends the photographs and questions to the provider.
 
-## Live execution and recovery
+| Option | Default | M9 setting |
+| --- | ---: | ---: |
+| `--max-completion-tokens` | 128 | 512 |
+| `--timeout-seconds` | 30 | 60 |
+| `--interval-seconds` | 6 | 15 |
+| `--prompt-version` | Original prompt | `answer-first-1.0` |
 
-A live run uses one fixed Gemini or Groq model at temperature zero, with one journal per run and at most 100 attempts. The runner sends one request at a time, never retries a case, and honors provider cooldowns across restarts. By default it allows 128 output tokens and a 30-second timeout, and starts requests at least six seconds apart. Use accounts with paid usage disabled: the runner can't check provider billing.
-
-The CLI accepts `--provider gemini` or `--provider groq` together with `--confirm-free-tier` for a live run. These transmit the prompt and, for original conditions only, the frozen PNG bytes. Credentials resolve at the entry point using the existing provider environment variables. Resume with the **same database**. A different database starts an independent run and consumes additional quota.
-
-SQLite commits the full plan before inference, commits a claim and attempt ID before transmission, then stores the raw successful payload and parsed observation or a typed failure. A second worker using the same journal is rejected. Ctrl+C records cancellation and preserves committed observations. On recovery a claimed request has uncertain completion and is terminal. A timeout, transport error or rate limit also consumes its one attempt. Every remaining pending case can run on resume. This provides local replay protection even when the provider's final state is unknowable.
-
-The journal stores the model profile, exact prompt, dataset and plan hashes, replicate, code and package identities, timings, usage and provider cooldown. Changed inputs or settings invalidate reuse. Row and metadata checksums, plan reconciliation and SQLite's integrity check detect corruption. Opening a v1 journal preserves a sibling `.v1-backup` and transactionally adds record checksums. The current journal schema is v2. Keep the database and its `.lock` file on the same local filesystem.
+Each case is sent once and never retried. To resume, use the same database and settings. A new database starts a new run.
 
 ## Export and compare
 
-`benchmark-export` creates an immutable directory containing JSON and CSV observations, a JSON report and file checksums. The directory appears after all files are ready. Re-exporting the same snapshot verifies byte equality. Choose a new directory for a later snapshot. Model answers and raw provider envelopes remain in the local SQLite file. The export contains normalized outcomes and a SHA-256 of the canonical raw JSON for each response. Match the observation and attempt IDs back to the journal to inspect the original response.
-
-The report gives separate rates for development and held-out images and for each condition. Coverage uses planned requests. Accuracy and image-free abstention use observed responses. End-to-end success includes failures in the denominator. The [estimator](reliability-metrics.md) resamples by source artwork with 2,000 seeded bootstrap draws. The 50 identical image-free prompts probe behavior under repeated requests. Image-level intervals there do not measure variation in prompt wording.
+Exports contain the parsed outcomes and metrics, not the raw replies. To compare the two recorded M5 runs:
 
 ```text
 uv run --locked python -m xai_vision.cli benchmark-compare docs/assets/m5/gemini docs/assets/m5/groq
 ```
 
-Comparison verifies the export checksums, protocol, labels, case identities, requested generation settings and image policy. It reports the first provider minus the second on common observed pairs and counts exclusions. Provider-specific thinking settings appear in the profiles. Interpret differences in the context of coverage and the selected museum collection.
+The result is the first run minus the second, on cases where both models replied. Runs with different questions, labels or settings are rejected.
 
-## Extending the benchmark
+Exports and comparisons use the strict one-word parser. The M8 and M9 results used `leading-answer-1.0`, through `scripts/analyze_m8.py` and `scripts/analyze_m9.py`.
 
-Give a new collection or changed protocol its own manifest version and selection rules before reviewing examples. Record item-level rights, stable case and source IDs, splits, original and transformed hashes, visible evidence and condition-specific labels. Extend the explicit loader and admission tests for that version. Define new output settings or normalization in the request plan before gathering responses. Existing frozen journals and reports retain their recorded versions.
+## Provenance and review
+
+The [selection rules](m5-selection.md) were fixed before any photograph was chosen. An AI coding assistant then reviewed the candidates in a fixed order and labeled the first 25 clearly tall and 25 clearly wide vessels. No person has independently checked the labels.
+
+The museum released every photograph under [CC0](https://www.clevelandart.org/open-access-api). The [manifest](../benchmarks/cma-vessel-v1/manifest.json) lists each artwork, source, label and checksum. The [candidate list](../benchmarks/cma-vessel-v1/candidate-order.csv) shows the review order.

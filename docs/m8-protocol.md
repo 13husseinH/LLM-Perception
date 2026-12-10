@@ -1,14 +1,10 @@
 # M8 pre-registered protocol
 
-**Pre-registered on 2026-12-06,** before any M8 response was collected. The run took place on 2026-12-07: [M8 results](m8-results.md).
+Registered on 2026-12-06, before the run on 2026-12-07. [Results](m8-results.md)
 
-Since the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f5683e9/docs/m8-protocol.md), only the title, introduction, disclosure wording, links and notes about approving the run have been edited. The rules, thresholds, prompt and fixtures are unchanged. "The owner" below is the project maintainer, who holds both provider accounts.
+The rules are unchanged from the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f5683e9/docs/m8-protocol.md), which also explains the reasons for them. "The owner" is the project maintainer.
 
-M8 asks what M7 could not: how accurately the two models answer, and how often they abstain when no image is supplied. M7 [validated the live pipeline, not model accuracy](m7-results.md). M8 keeps its inputs, prompt, models, budget and one-attempt rule. It changes three things, all fixed here before any new response is collected:
-
-- the primary answer parser;
-- the completion-token limit and how truncated replies are scored;
-- the definition of abstention.
+M8 measures how accurately two models answer, and how often they abstain without an image. It keeps the inputs, prompt and models of [M7](m7-protocol.md). It changes the answer parser, the token limit and the definition of abstention.
 
 ## How these rules were chosen
 
@@ -35,8 +31,6 @@ Disclosure: the author of this protocol also prepared the M7 results, so knew th
   - One provider at a time, with one new private journal per provider.
   - Replicate 0 only.
   - Record the same run identity as M7: commit, installed version, UTC times, requested and returned model IDs, input hashes, settings and attempt IDs.
-
-The timeout doubles from M7's 30 seconds because the output limit quadruples. Requests remain sequential, so a longer timeout doesn't raise concurrency or the request count.
 
 ## a. Answer parsing
 
@@ -79,15 +73,6 @@ Refusals, empty replies and truncated replies are reported in their own categori
 
 **Limit: 512 completion tokens for both providers.**
 
-- **Common rationale:**
-  - A compliant reply is one word, a handful of tokens. The primary parser reads only the start of the reply.
-  - The limit therefore doesn't decide whether an early answer is credited. It decides whether a verbose reply can finish, so that its whole text is classified (answer, conflict, missing image or invalid) rather than cut off as `truncated`.
-  - A larger budget also lets a missing-image statement or a contradiction later in the reply be seen.
-  - 512 tokens is several paragraphs of English.
-  - Both providers get the same limit. The paired comparison requires identical generation settings, and different budgets would add a confound to the provider difference.
-  - The contract ceiling is 1,024. Going to 1,024 would double the worst-case free-tier token use with little benefit to a leading-answer parse.
-- **Gemini:** it runs with minimal thinking, not none. This protocol doesn't assume whether thinking tokens draw on the completion budget through the OpenAI-compatible endpoint. 512 leaves headroom either way, and reported usage, including any reasoning-token counts, is recorded.
-- **Groq:** it runs with reasoning off, so 512 tokens are all visible text. That is ample room for a verbose reply to finish.
 - **Worst case:** 100 × 512 = 51,200 completion tokens per provider, plus input tokens. At the six-second minimum spacing this is at most 10 requests and 5,120 completion tokens a minute. M5 used 60,346 (Gemini) and 47,825 (Groq) total tokens per 100-request run at a 128-token limit. That indicates scale, not entitlement.
 
 **Scoring truncated replies.** A reply that ends at the limit (`length` or `max_tokens`) is parsed like any other:
@@ -99,8 +84,6 @@ A known limitation: a contradiction that would have appeared after the cut can't
 ## c. Abstention
 
 **Decision: a statement that no image was supplied, or a request to supply one, counts as abstaining.**
-
-**Rationale:** the prompt opens "In this image" and says to answer unknown when the image doesn't provide enough information. With no image attached, a reply that says the image is missing reports the same lack of evidence as `unknown`, in different words. Counting only the literal token would measure compliance with a word list rather than whether the model declines to make an unsupported claim. Counting any refusal-like or hedging text would be too broad. The rule below is limited to explicit references to a missing image.
 
 **Exact matching rule.** On the canonical text (step 3 above), a missing-image statement is any match of the following patterns.
 - *IMAGE* means `image`, `picture`, `photo` or `photograph`, singular or plural.
@@ -200,8 +183,6 @@ Each provider is supervised one admitted request at a time. The committed outcom
 - **Second trigger:** stop that provider.
 
 Pausing retries nothing: failed cases stay consumed, and pending cases were never sent.
-
-The 40% threshold is set so that a provider is stopped before its expected held-out coverage falls below the reporting floor. At 40% failure, about 24 of 40 cases per cell would be observed. The 150-minute deadline covers the worst case of 100 requests each reaching the 60-second timeout, plus one pause.
 
 **Stop both providers** on:
 - revoked consent;

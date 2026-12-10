@@ -1,23 +1,20 @@
 # Model support
 
-Support is specific to each configuration below. Other provider and model combinations are rejected. A local HTTP test checks request and error handling, not how a model behaves.
+Only these configurations are accepted.
 
-| Configuration | Offline tests | Live evidence |
+| Model | Tested with the real model | Museum benchmark |
 | --- | --- | --- |
-| Gemini `gemini-3.1-flash-lite`, minimal thinking | Local HTTP server | M2, M3, M5, M7, M8 and [M9](m9-results.md) |
-| Groq `qwen/qwen3.8-27b`, thinking off | Local HTTP server | M2, M3, M5, M7, M8 and [M9](m9-results.md) |
-| OpenAI `gpt-4.1-mini` | Local HTTP server | None |
-| Anthropic `claude-haiku-4-5-20251001`, thinking off | Local HTTP server | None |
-| ResNet18 `IMAGENET1K_V1`, CPU | Tiny substitute model, preprocessing | [Recorded example](classifier-experiments.md#recorded-example) with the pretrained weights |
-| MobileNet V3 Small `IMAGENET1K_V1`, CPU | Tiny substitute model, preprocessing | Run locally with the pretrained weights |
-| `mock-left-red`, `mock-pixels`, `mock-abstain`, `mock-constant` | Full pipeline | Not applicable: these are test fixtures |
+| Gemini `gemini-3.1-flash-lite` | Yes | Yes |
+| Groq `qwen/qwen3.8-27b` | Yes | Yes |
+| OpenAI `gpt-4.1-mini` | No, local HTTP tests only | No |
+| Anthropic `claude-haiku-4-5-20251001` | No, local HTTP tests only | No |
+| ResNet18 `IMAGENET1K_V1` | Yes, on CPU | Not applicable |
+| MobileNet V3 Small `IMAGENET1K_V1` | Yes, on CPU | Not applicable |
 
-The [results history](results.md) links to every live experiment, with its coverage and failures.
+Built-in test models (`mock-left-red`, `mock-pixels`, `mock-abstain`, `mock-constant`) check the software. Their scores say nothing about real models.
 
-All provider configurations send one 256 × 256 RGB PNG or no image, one request at a time, with a limit on output length. Any resizing or cropping inside the provider is unknown.
+Multimodal models receive one 256 × 256 PNG or no image. Providers may resize it internally.
 
-The museum benchmark runs with Gemini, Groq or the fixtures. OpenAI and Anthropic are available for the synthetic experiments only. Anthropic uses its own SDK, and the other providers use the OpenAI SDK. A [separately served local model](controlled-evidence.md#use-a-local-vision-model) can be connected through the Python adapter interface, but no such model has been tested.
+CI tests Python 3.12 on Windows and Linux x86-64. Other platforms and GPUs are untested.
 
-## Platforms
-
-The package is tested in CI with CPython 3.12 on Windows and Linux x86-64, using CPU builds of PyTorch. Other Python versions, operating systems and GPUs are untested.
+To connect another model, implement the `GenerativeAdapter` protocol and pass it to `run_multimodal`.

@@ -1,10 +1,10 @@
 # M9 pre-registered protocol
 
-**Pre-registered on 2026-12-08,** before any M9 response was collected. The run took place on 2026-12-08 and 2026-12-10 (UTC): [M9 results](m9-results.md).
+Registered on 2026-12-08, before the first request. The run took place on 2026-12-08 and 2026-12-10 (UTC). [Results](m9-results.md)
 
-Since the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f378762/docs/m9-protocol.md), only the title, introduction, disclosure wording, links and notes about approving the run have been edited. A closing checklist of runner features to build before the run was also removed. The rules, thresholds, prompt and fixtures are unchanged. "The owner" below is the project maintainer, who holds both provider accounts.
+The rules are unchanged from the [registered text](https://github.com/13husseinH/XAI-Vision/blob/f378762/docs/m9-protocol.md), which also explains the reasons for them. "The owner" is the project maintainer.
 
-M9 repeats the M8 measurement with a prompt designed around the M7 and M8 failures. In M8, none of Groq's image replies began with yes, no or unknown, and Groq answered "no" to every image-free control instead of abstaining ([M8 results](m8-results.md)). M9 asks the model to put its answer first, and tells it explicitly to answer unknown when no image is provided. The parser, models, token limit, timeout, budget, retries and stop rules stay as in M8, with two changes argued for [below](#changes-from-m8-and-why): wider request spacing and a pre-registered resume rule.
+M9 repeats [M8](m8-protocol.md) with a prompt that asks for the answer first. It also adds more time between requests, and allows one resume after certain stops.
 
 ## How these rules were chosen
 
@@ -35,31 +35,15 @@ Disclosure: the author of this protocol also prepared the M7 and M8 results.
   - Replicate 0 only.
   - Record the same run identity as M8: commit, installed version, UTC times, requested and returned model IDs, input hashes, settings, prompt version and attempt IDs.
 
-### Why this prompt
-
-- **Same question.** The question sentence and the lid-and-handles clause are unchanged, so the visual task and its labels are the same as in M5 to M8. Only the answer instructions change.
-- **Answer first.** The primary parser reads only the start of a reply. "Begin your reply with one word" states that requirement directly. The M8 instruction, "Answer yes, no, or unknown", allowed an explanation to come first.
-- **Explanations allowed after.** Forbidding all explanation would ask the models to change two things at once. Allowing it after the answer word means a model inclined to explain can still comply, and the parser still credits the leading word.
-- **Explicit missing-image rule.** The M8 prompt said to answer unknown only "if the image does not provide enough information". A model may not apply that to a request that carries no image at all. "If no image is provided, answer unknown" names that case. The M8 sentence stays, so an unclear image is still covered.
-- **One prompt for both conditions.** The image-free control is the same request without the image, so the only difference between conditions is the image.
-
-## Changes from M8 and why
+## Changes from M8
 
 Everything not listed here is unchanged from the [M8 protocol](m8-protocol.md).
 
 1. **Prompt:** `answer-first-1.0`, as above. This is the intervention M9 tests.
 2. **Request spacing: at least 15 seconds between starts, for both providers.**
-   - In M8, Groq lost 19 of 100 cases to rate limits, all on image requests. With no retries, each one is a lost observation. Its held-out image cell had 24 observed responses, only 4 above the reporting floor.
-   - **Estimate.** Groq reported 48,841 tokens over 81 responses. The 50 controls used 2 completion tokens each, so the 31 image responses averaged at most about 1,570 tokens each, input included.
-   - The only published Groq limit for this model is 8,000 tokens a minute, a Developer-plan base figure. The free-plan figure is unpublished.
-   - **At 6 seconds,** up to 10 requests start in a minute. Five image requests already come to about 7,860 tokens, and a run of more images exceeds 8,000.
    - **At 15 seconds,** at most 4 requests start in a minute. Four image requests come to about 6,290 tokens. If the limit counted the full 512-token allowance instead of the tokens used, four would still come to at most about 7,930: each reply counted as 512 tokens instead of the at least 101 that M8 image replies used.
-   - The rate-limit pattern fits this estimate but doesn't prove the cause. The answer-first prompt may shorten replies, but explanations are allowed, so the estimate doesn't count on it.
    - Gemini gets the same spacing, so the paired comparison keeps identical settings.
-   - **Cost:** a run takes at least 25 minutes instead of 10. The request count, budget and worst-case token total are unchanged, and the 150-minute deadline still covers the worst case, because a request that reaches the 60-second timeout already outlasts the spacing.
 3. **One pre-registered resume after certain stops** ([below](#resume-after-a-stop)).
-   - On 2026-12-08 the owner authorized one resume of M8 Gemini's 92 pending cases. It couldn't send a request. M8 said only that "continuing needs the owner's decision" and gave no terms. Under its rules as written, the 150-minute deadline had passed and the second operational-failure trigger still applied.
-   - A provider outage can stop a run without saying anything about the model, as Gemini's did in M8. M9 fixes the terms of one resume in advance, instead of leaving them to a decision made after the results are known.
 
 ## Answer parsing, token limit and abstention
 
@@ -157,7 +141,7 @@ Each provider is supervised one admitted request at a time. The committed outcom
 - **Trigger:** 8 or more of the last 20 attempts are operational failures (40%), or 5 consecutive attempts are.
 - **First trigger:** pause that provider for 30 minutes, then resume with the pending cases.
 - **Second trigger:** stop that provider.
-- The 20-attempt window and the consecutive count are not reset after the pause. This writes in the reading the owner confirmed for M8 on 2026-12-07.
+- The 20-attempt window and the consecutive count are not reset after the pause.
 
 Pausing retries nothing: failed cases stay consumed, and pending cases were never sent.
 

@@ -1,56 +1,29 @@
 # Security
 
-## Supported versions
+## Report a vulnerability
 
-XAI-Vision is a pre-release project. Security fixes go to the latest `main` only. Older
-commits and candidate builds are not patched.
+Open the repository's **Security** tab and choose **Report a vulnerability**. If that button is missing, open an issue asking for a private contact, without describing the problem.
 
-## Reporting a vulnerability
+Include the version or commit, the steps to reproduce it and the likely impact. Don't post credentials, private images or exploit details publicly. If a credential was exposed, revoke it first.
 
-Report it privately through GitHub: open the repository's **Security** tab and choose
-**Report a vulnerability**. If that button is missing, open an issue that asks for a private
-contact route and says nothing about the problem itself.
+Only the latest `main` receives security fixes. There is no guaranteed response time.
 
-Include the commit or version, the steps to reproduce it and the impact you expect. Do not post
-credentials, private images or exploit details in a public issue. This is a small project, so
-no response time is promised.
+## Local use only
 
-If a credential was exposed, revoke or rotate it first. Deleting a file does not undo exposure.
+XAI-Vision is a local development tool. Bind the backend to `127.0.0.1` and run one worker. Don't expose it publicly without authentication, request limits and a security review.
 
-## Security model
+The backend accepts single-frame JPEG and PNG files up to 10 MiB, 20 million pixels and 8,192 pixels per side. It runs one analysis at a time.
 
-XAI-Vision is a local development application, not a hardened public inference service.
-Bind to loopback. The API accepts single-frame JPEG/PNG, limits upload files to 10 MiB,
-whole request bodies to 11 MiB before multipart parsing, decoded images to 20 million
-pixels / 8192 pixels per side, and permits one analysis at a time per process (503 on
-contention). Run one worker with Uvicorn's connection/concurrency limit; do not expose
-it publicly without authentication, ingress limits, timeouts, and a deployment review.
+## Data sent to providers
 
-The classifier API runs locally. First use downloads official torchvision weights;
-no uploaded image is sent to an external model provider. The opt-in multimodal and
-benchmark commands send prompts with synthetic images or the bundled museum photographs
-to the selected provider, and only after you explicitly confirm external use and a free
-tier or spending limit. Never load unreviewed model code or untrusted serialized
-checkpoints. Do not disable TLS verification.
+Classifiers and the dashboard run locally. Images you upload are not sent to a model provider. The `multimodal` and `benchmark` commands can send prompts and their own test images to a provider, but only after you explicitly confirm it.
 
-Provider credentials stay in the process environment or an ignored local `.env`
-loaded explicitly by uv. Keep keys out of command-line arguments, frontend variables,
-JSON experiment configuration, logs and reports. `.env` is plaintext: restrict local
-access and keep it out of shared backups. Never dump the environment or enable SDK/HTTP
-debug logging when sharing diagnostics. Raw successful responses are private local
-artifacts and need review before export; error bodies and authorization headers are
-excluded from normal errors and artifacts. See [setup](docs/multimodal-experiments.md#external-providers).
+## Credentials
 
-## Checks and repository controls
+- Keep provider keys in environment variables or an untracked `.env` file.
+- Never put keys in command arguments, configuration files or `VITE_` variables, which are visible in the browser.
+- Review raw model replies and logs before sharing them.
 
-Install the Gitleaks pre-commit hook with `uv run --locked pre-commit install`.
-The pinned upstream hook builds its scanner with Go (pre-commit can provision its
-language environment). The same scanner runs once in CI over Git history with
-redacted output. Narrow documented false positives only; never bypass real findings.
+## Automated checks
 
-Use `uv run --locked pip-audit` and `npm audit` in `frontend/` when reviewing dependency
-updates. These network-backed advisory checks supplement locked installs and tests;
-do not apply forced fixes blindly. Dependabot covers uv, npm and pinned Actions.
-
-Local and CI Gitleaks need no commercial license. CI uses read-only permissions and pinned
-action commits, and untrusted PR code receives no secrets.
+Gitleaks scans for secrets before each commit and in CI. Dependabot monitors dependencies. CI uses read-only permissions and pinned actions.
